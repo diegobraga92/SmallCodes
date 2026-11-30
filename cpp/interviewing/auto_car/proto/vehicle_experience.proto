@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package vehicle.experience.v1;
+
+// This file defines a communication contract.
+// The `v1` package name makes future API evolution easier to manage.
+service VehicleExperience {
+  // A unary RPC: one request produces one response.
+  rpc GetTripStatus(GetTripStatusRequest) returns (GetTripStatusResponse);
+
+  // A client can subscribe to a stream of status updates.
+  rpc WatchTripStatus(WatchTripStatusRequest)
+      returns (stream TripStatusUpdate);
+}
+
+message GetTripStatusRequest {
+  string trip_id = 1;
+}
+
+message GetTripStatusResponse {
+  TripStatusUpdate status = 1;
+}
+
+message WatchTripStatusRequest {
+  string trip_id = 1;
+}
+
+message TripStatusUpdate {
+  string trip_id = 1;
+
+  // Keep field numbers stable. Do not reuse a removed field number.
+  TripState state = 2;
+
+  // Unix time in milliseconds, for illustration.
+  int64 timestamp_ms = 3;
+}
+
+enum TripState {
+  TRIP_STATE_UNSPECIFIED = 0;
+  TRIP_STATE_IDLE = 1;
+  TRIP_STATE_INITIALIZING = 2;
+  TRIP_STATE_ACTIVE = 3;
+  TRIP_STATE_COMPLETED = 4;
+  TRIP_STATE_ERROR = 5;
+}

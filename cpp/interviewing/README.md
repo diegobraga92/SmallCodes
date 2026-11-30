@@ -11,13 +11,15 @@ practice guide) and *Senior Engineer Interview Preparation* (Topics 3, 4, 7).
 | File | Contents |
 |------|----------|
 | [`exercises.md`](exercises.md) | Merged, prioritised C++ exercise catalogue (core systems, language drills, algorithms) with API sketches. |
+| [`theory_drills.md`](theory_drills.md) | Time-boxed theory-fixation drills — at least one per `Refreshers/` chapter, in 15–90 minute blocks. |
 | [`practice_plan.md`](practice_plan.md) | The day-by-day 30-day preparation plan (Weeks 1–4). |
-| [`resume_deep_dives.md`](resume_deep_dives.md) | Resume anchors + the repeatable project-story structure. |
 | [`readiness_scorecard.md`](readiness_scorecard.md) | Readiness checklist and status interpretation. |
 
 ## How to use
 
 - Start with [`exercises.md`](exercises.md) §D ("Suggested first pass"), then work §A/B/C by priority.
+- Use [`theory_drills.md`](theory_drills.md) for theory: a 15-minute warm-up before a coding
+  session, a longer drill when a chapter feels shaky.
 - Follow [`practice_plan.md`](practice_plan.md) as a sequence, but adjust based on mock-interview results.
 - Treat each deliverable as **evidence of readiness** — not merely time spent studying.
 - For project stories, distinguish your personal contribution from team outcomes and
@@ -48,3 +50,14 @@ practice guide) and *Senior Engineer Interview Preparation* (Topics 3, 4, 7).
 | Patterns (observer, factory, plugin) | [`Examples/observer.cpp`](../Examples/observer.cpp), [`Refreshers/26_design_patterns.cpp`](../Refreshers/26_design_patterns.cpp) |
 | SOLID / refactoring | [`Refreshers/18_solid.cpp`](../Refreshers/18_solid.cpp) |
 | Algorithms practice | [`../Algorithms/`](../Algorithms/README.md) |
+
+## Theory coverage
+
+Every chapter in [`Refreshers/`](../Refreshers) is exercised by something in this folder:
+
+- **One drill per chapter** — [`theory_drills.md`](theory_drills.md) maps all 35 numbered
+  chapters (plus `MFC/` and `_cpp_review.cpp`) to drill IDs in its coverage matrix, and its
+  reverse index goes from `Refreshers/NN_*.cpp` back to the drills.
+- **Interview-shaped practice** for the chapters carrying the most senior signal stays in
+  tables A–C of [`exercises.md`](exercises.md).
+- **Budget:** the full theory track is ≈40 focused hours; the P0/P1 subset is ≈20 hours.

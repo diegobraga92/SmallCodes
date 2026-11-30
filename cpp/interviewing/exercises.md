@@ -20,6 +20,10 @@ For each 30–60 minute session:
 
 That last step is what separates senior from mid-level candidates.
 
+Before the session, spend 5 minutes on a **recall warm-up** from
+[`theory_drills.md`](theory_drills.md) §W: reconstruct one rule or snippet from memory,
+then diff it against the chapter. §F below explains the full theory track.
+
 ## Priority legend
 
 | Priority | Meaning |
@@ -84,6 +88,15 @@ sessions rather than a forced interview-length limit.
 | P2 | Expression evaluator | Parse `"3 + 4 * 2"`; separate parsing/evaluation, `std::variant` tokens, error strategy. | 45–60 min | — |
 | P3 | Minimal `unique_ptr` / `shared_ptr` | Ownership + control blocks; reimplementation usually low priority. | 45–60 min | [`13_smart_pointers.cpp`](../Refreshers/13_smart_pointers.cpp) |
 | P3 | C++20 coroutine mini-task | Specialized; defer unless target roles emphasise coroutines/async runtimes. | 60+ min | [`15_async.cpp`](../Refreshers/15_async.cpp) |
+| P1 | Types, sizes, and overflow | `static_assert` on `sizeof`/`numeric_limits`, endianness probe, checked arithmetic, signed-overflow UB. | 15–30 min | [`00_basic_types.cpp`](../Refreshers/00_basic_types.cpp) — drill W01, S01 |
+| P1 | Const correctness | const/non-const `operator[]`, `mutable` caches, `constexpr` ctors, `const_cast` hazards. | 15–30 min | [`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) — drill W04 |
+| P1 | Compilation, linkage, ODR | `-E` output, `inline`/`static`/anonymous namespace, two-TU build, `nm` symbol check. | 30–45 min | [`05_compilation.cpp`](../Refreshers/05_compilation.cpp) — drill W11, D03 |
+| P2 | Ranges and lazy views | The same pipeline as a loop, as eager `transform`, and as `views`; timings, dangling-view traps, projections. | 30–45 min | [`32_ranges_views.cpp`](../Refreshers/32_ranges_views.cpp) — drill D05 |
+| P2 | Exception guarantees | Strong/basic/nothrow; transactional `push`; a `Throwing` test type; `noexcept` boundaries. | 30–45 min | [`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) — drill S12 |
+| P2 | Testing practice | Fixture + `TEST_P` + death test + gmock; property-based invariants; one seeded bug found by a fuzzer. | 30–45 min | [`25_testing.cpp`](../Refreshers/25_testing.cpp) — drill D11, P05 |
+
+> The last six rows are theory-fixation drills; their step-by-step
+> Build/Break/Explain versions live in [`theory_drills.md`](theory_drills.md).
 
 ## C. Algorithms & data structures (senior-scoped)
 
@@ -108,6 +121,24 @@ advanced topics (lock-free queues, custom async executors) for separate learning
 | Systems / infrastructure | TCP framing, circuit breaker, rate limiter, TTL store, allocators. |
 | Low-level C++ | Dynamic array, type erasure, atomic SPSC queue, memory/concurrency debugging. |
 | Distributed systems | Consistent hashing, event processing, retries, timer scheduling. |
+
+## F. Theory-fixation drills
+
+[`theory_drills.md`](theory_drills.md) complements tables A–C: it has a time-boxed drill
+for **every** chapter in [`../Refreshers/`](../Refreshers), so no theory topic is left
+without something to build.
+
+| Block | Length | Drills | Use it for |
+|-------|--------|--------|------------|
+| **W** warm-up | 15 min | 14 | Single-rule recall: types, enums, constness, casts, overloads, linkage, `static_assert`. |
+| **S** standard | 30 min | 12 | One small utility built and tested: checked math, tokenizer, Rule-of-Five audit, exception guarantees. |
+| **D** deep | 45–60 min | 14 | Two chapters combined: vector-lite, CMake targets, ranges, concepts, PIMPL/ABI, cache effects. |
+| **X** systems | 60–90 min | 10 | POSIX/`fork`/`mmap`/signals, IPC, TCP framing, `dlopen`, TSan, futures. |
+| **P** peripheral | 90+ min | 5 | Coroutines, allocators, package managers, Win32/MFC, fuzzing. |
+
+Each drill follows the same five steps: recall from memory → build → **break** the
+invariant on purpose → explain aloud → write one productionisation line. If the full
+~40 hours will not fit, take the 20-hour P0/P1 route listed in the same file.
 
 ---
 

@@ -1,4 +1,4 @@
-//// Traits, define shared behavior through singatures
+//// Traits, define shared behavior through signatures
 // Defining Traits
 trait Drawable {
     fn draw(&self);  // Required method

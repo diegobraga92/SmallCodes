@@ -8,9 +8,17 @@ software engineering. **Market:** Remote international companies.
 > Adjust the sequence based on your mock-interview results. Each *Deliverable* is
 > evidence of readiness — not merely time spent studying.
 
+> **Daily convention:** open every day with a 30-minute theory block from
+> [`theory_drills.md`](theory_drills.md) — one W drill (15 min) or S drill (30 min), written
+> from memory first. The drill clusters named at the top of each week map onto the days
+> below; day numbering is unchanged.
+
 ---
 
 ## Week 1 — Reactivate your technical skills
+
+**Theory drills:** W01–W14, two per day — types, enums, constness, casts, overloads,
+linkage, includes/ADL, structured bindings, traits.
 
 ### Day 1 — Baseline assessment + career inventory
 - Solve one medium algorithm problem in 40 minutes using your preferred interview language.
@@ -63,6 +71,9 @@ software engineering. **Market:** Remote international companies.
 
 ## Week 2 — Systems depth and production engineering
 
+**Theory drills:** S01, S05, S08, S12, D01, D02 — checked math, `string_view` tokenizer,
+Rule of Five, exception guarantees, vector-lite, forwarding.
+
 ### Day 8 — Concurrency fundamentals
 - Review mutexes, condition variables, atomics, memory ordering, deadlocks, race conditions, and false sharing.
 - Implement a thread-safe bounded queue in C++ or Rust.
@@ -109,6 +120,9 @@ software engineering. **Market:** Remote international companies.
 
 ## Week 3 — Backend design and interview execution
 
+**Theory drills:** S09, S10, D07, D08, D09, D10 — inheritance/slicing, operator sets,
+concepts, patterns, PIMPL/NVI, refactoring by SRP/DIP.
+
 ### Day 15 — System design I: event-driven job processing
 - Design a job-processing platform with queues, retries, dead-letter queues, idempotency, circuit breakers, and observability.
 - Draw on your FastAPI/Celery contract work.
@@ -153,6 +167,9 @@ software engineering. **Market:** Remote international companies.
 ---
 
 ## Week 4 — Interview readiness and applications
+
+**Theory drills:** D03, D04, D05, D11, D12, D14 — CMake targets, build matrix, ranges,
+GoogleTest, C ABI, cache/branch measurement.
 
 ### Day 22 — Fix the biggest technical weakness
 - Choose one topic based on mock results rather than preference.
@@ -207,3 +224,11 @@ software engineering. **Market:** Remote international companies.
 - Avoid cramming a new advanced topic.
 
 **Deliverable:** Readiness assessment and a sustainable ongoing routine.
+
+---
+
+## After Day 30 — keep the theory warm
+
+Days 1–30 cover drill weeks 1–4 of [`theory_drills.md`](theory_drills.md). The systems (X)
+and peripheral (P) blocks, plus the week-6 re-derivation pass, belong after the loop: run
+them at **5 × 45 minutes per week**, and re-run any drill unaided at D+2 and D+7.

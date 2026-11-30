@@ -16,6 +16,19 @@ difference; the total is not an absolute measure of ability.
 - [ ] Reason about races, deadlocks, and memory ordering.
 - [ ] Diagnose a production latency or reliability issue.
 
+## Theory fixation
+- [ ] Name the value category of an expression and choose `std::move`/`std::forward` correctly.
+- [ ] Predict whether a clash happens at compile time or link time, and explain why (ODR, linkage).
+- [ ] State the exception guarantee of code you just wrote — and prove it with a throwing type.
+- [ ] Pick a memory ordering for a flag or counter and justify it.
+- [ ] Keep a public header ABI-stable (PIMPL, versioned struct, `extern "C"` boundary).
+- [ ] Explain when a ranges pipeline is lazy and when laziness costs performance.
+- [ ] Compare default, pool, arena, and PMR allocation for one concrete workload.
+
+> Train these with [`theory_drills.md`](theory_drills.md): W04–W06 and S08/D02 for the first
+> two, S12 for guarantees, X08 for ordering, D09/D12/X07 for ABI, D05 for ranges, P02 for
+> allocators.
+
 ## System design
 - [ ] Lead a 45-minute design discussion.
 - [ ] Explain scaling, failure recovery, and backpressure.

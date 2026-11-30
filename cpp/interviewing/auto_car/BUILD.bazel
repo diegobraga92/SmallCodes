@@ -1,0 +1,21 @@
+cc_library(
+    name = "vehicle_service",
+    srcs = [
+        "src/trip_state_machine.cpp",
+        "src/vehicle_service.cpp",
+    ],
+    hdrs = [
+        "include/event_queue.h",
+        "include/retry_policy.h",
+        "include/trip_state_machine.h",
+        "include/vehicle_service.h",
+    ],
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "vehicle_service_demo",
+    srcs = ["src/main.cpp"],
+    deps = [":vehicle_service"],
+)
