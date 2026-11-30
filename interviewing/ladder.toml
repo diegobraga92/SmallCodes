@@ -1,0 +1,1207 @@
+# ============================================================================
+# ladder.toml — single source of truth for the two exercise ladders.
+# ============================================================================
+#
+# One row per numbered artefact.  The number IS the directory prefix:
+#
+#     rust/interviewing/001 --- fizzbuzz/
+#     cpp/interviewing/001 --- move_semantics_rule_of_five/
+#
+# Rules:
+#   * `num` is three digits, unique per language, and never reused once shipped.
+#   * Gaps are legal (a withdrawn item keeps its number reserved via `action = "dropped"`).
+#   * Numbers are assigned by increasing difficulty: T0 is a warm-up, the last tier
+#     is genuine senior design work.  Within a tier the order is
+#     deterministic -> stateful -> concurrent -> I/O -> design.
+#   * `action` records provenance, not current state:
+#       move     = lifted from an existing directory/crate (renamed only)
+#       refactor = lifted, but the code needs tests/API work to meet the contract
+#       merge    = two or more existing directories collapse into one number
+#       new      = nothing existed; implement from scratch (a `source` may name a seed)
+#       dropped  = number reserved, never to be used
+#   * Whether a directory exists is *derived* (verify.py / gen_index.py), never declared.
+#   * Drill ids refer to `<lang>/interviewing/theory_drills.md`.  An empty list means
+#     "no drill mapped yet", not "no drill exists".
+#
+# Regenerate the indexes with:  python3 interviewing/gen_index.py
+# Validate the tree with:       python3 interviewing/verify.py
+# ============================================================================
+
+[meta]
+schema = 1
+updated = "2026-11-30"
+rust_root = "rust/interviewing"
+cpp_root = "cpp/interviewing"
+
+# ----------------------------------------------------------------------------
+# Rust — 62 items, 001 (FizzBuzz) ... 062 (TCP mailbox server)
+# ----------------------------------------------------------------------------
+
+# --- T0 warm-up: syntax, loops, integer edge cases -------------------------
+
+[[rust]]
+num = "001"
+slug = "fizzbuzz"
+title = "FizzBuzz"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "fizzbuzz"
+drills = ["W01"]
+
+[[rust]]
+num = "002"
+slug = "reverse_string"
+title = "Reverse a string (UTF-8 aware)"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "reverse_string"
+drills = ["W02"]
+
+[[rust]]
+num = "003"
+slug = "vowel_counter"
+title = "Count vowels"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "vowel_counter"
+drills = []
+
+[[rust]]
+num = "004"
+slug = "max_value"
+title = "Max of a slice without indexing"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "max_val"
+drills = ["W10"]
+
+[[rust]]
+num = "005"
+slug = "palindrome_check"
+title = "Palindrome check"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "palindrome_check"
+drills = []
+
+[[rust]]
+num = "006"
+slug = "prime_check"
+title = "Prime check"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "prime_check"
+drills = []
+
+[[rust]]
+num = "007"
+slug = "fibonacci"
+title = "Fibonacci: iterative and memoised"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "fibonacci"
+drills = ["W01"]
+
+[[rust]]
+num = "008"
+slug = "two_sum"
+title = "Two-sum indices"
+tier = "T0 warm-up"
+prio = "P2"
+box = "15-30 min"
+action = "move"
+source = "two_sum"
+drills = []
+
+# --- T1 core language: ownership, errors, iterators, lifetimes -------------
+
+[[rust]]
+num = "009"
+slug = "zero_copy_csv_parser"
+title = "Zero-copy CSV line parser"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "move"
+source = "zero_copy_csv"
+drills = ["S03", "W02"]
+
+[[rust]]
+num = "010"
+slug = "newtype_and_tryfrom"
+title = "Validated domain newtype via TryFrom"
+tier = "T1 core language"
+prio = "P1"
+box = "30-45 min"
+action = "move"
+source = "tryfrom"
+drills = ["S01", "S02", "X09"]
+
+[[rust]]
+num = "011"
+slug = "text_index_lifetimes"
+title = "Borrowing word index (explicit lifetimes)"
+tier = "T1 core language"
+prio = "P2"
+box = "40-60 min"
+action = "move"
+source = "textfinder"
+drills = ["W04", "W05", "X01"]
+
+[[rust]]
+num = "012"
+slug = "custom_iterator"
+title = "Custom Iterator implementation"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "move"
+source = "custom_iter"
+drills = ["W07", "S05"]
+
+[[rust]]
+num = "013"
+slug = "iterator_adapter_lifetimes"
+title = "Iterator adapter with lifetimes"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "refactor"
+source = "custom_iter"
+drills = ["W11", "S05", "X01"]
+
+[[rust]]
+num = "014"
+slug = "interior_mutability_cache"
+title = "Interior-mutability cache (get_or_init)"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["W06"]
+
+[[rust]]
+num = "015"
+slug = "shared_state_primitives"
+title = "Rc/RefCell vs Arc/Mutex, chosen deliberately"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S08", "W06"]
+
+[[rust]]
+num = "016"
+slug = "config_loader"
+title = "Config loader with flag > env > file precedence"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "move"
+source = "config_loader"
+drills = ["D12"]
+
+[[rust]]
+num = "017"
+slug = "miri_and_clippy_lab"
+title = "Miri and clippy diagnosis lab"
+tier = "T1 core language"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["W14", "X06"]
+
+[[rust]]
+num = "018"
+slug = "expression_evaluator"
+title = "Expression evaluator (3 + 4 * 2)"
+tier = "T1 core language"
+prio = "P1"
+box = "45-60 min"
+action = "new"
+source = ""
+drills = ["W10"]
+
+# --- T2 data structures: containers on top of the primitives ---------------
+
+[[rust]]
+num = "019"
+slug = "lru_cache"
+title = "LRU cache with O(1) get/put"
+tier = "T2 structures"
+prio = "P0"
+box = "30-45 min"
+action = "move"
+source = "mini_lru"
+drills = ["D01"]
+
+[[rust]]
+num = "020"
+slug = "ring_buffer"
+title = "Ring buffer with overwrite semantics"
+tier = "T2 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["D02"]
+
+[[rust]]
+num = "021"
+slug = "ttl_kv_store"
+title = "TTL key-value store with deterministic clock"
+tier = "T2 structures"
+prio = "P1"
+box = "40-60 min"
+action = "move"
+source = "inmem_kv_store"
+drills = ["S07"]
+
+[[rust]]
+num = "022"
+slug = "generic_cache_with_expiration"
+title = "Generic keyed cache with expiration"
+tier = "T2 structures"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S07"]
+
+[[rust]]
+num = "023"
+slug = "streaming_median"
+title = "Streaming median with two heaps"
+tier = "T2 structures"
+prio = "P1"
+box = "30-45 min"
+action = "move"
+source = "stream_median"
+drills = []
+
+[[rust]]
+num = "024"
+slug = "binary_search_tree"
+title = "Generic binary search tree with inorder iterator"
+tier = "T2 structures"
+prio = "P1"
+box = "45-60 min"
+action = "move"
+source = "bin_search_tree"
+drills = ["S05"]
+
+[[rust]]
+num = "025"
+slug = "top_k_frequent"
+title = "Top-K frequent elements"
+tier = "T2 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["W10"]
+
+[[rust]]
+num = "026"
+slug = "merge_k_sorted_streams"
+title = "Merge k sorted streams"
+tier = "T2 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["W10"]
+
+[[rust]]
+num = "027"
+slug = "graph_bfs_dfs"
+title = "Graph with BFS and DFS"
+tier = "T2 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = []
+
+[[rust]]
+num = "028"
+slug = "deduplicator_bounded_memory"
+title = "Streaming deduplicator with bounded memory"
+tier = "T2 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["P03"]
+
+# --- T3 concurrency: sharing, blocking, scheduling --------------------------
+
+[[rust]]
+num = "029"
+slug = "threadsafe_counter"
+title = "Thread-safe counter: atomic vs mutex"
+tier = "T3 concurrency"
+prio = "P1"
+box = "20-30 min"
+action = "move"
+source = "threadsafe_counter"
+drills = ["S08", "X03"]
+
+[[rust]]
+num = "030"
+slug = "bounded_blocking_queue"
+title = "Bounded blocking queue (Mutex + Condvar)"
+tier = "T3 concurrency"
+prio = "P0"
+box = "45-60 min"
+action = "move"
+source = "bounded_blocking_q"
+drills = ["S04", "X04"]
+
+[[rust]]
+num = "031"
+slug = "thread_pool"
+title = "Thread pool with graceful shutdown"
+tier = "T3 concurrency"
+prio = "P0"
+box = "45-60 min"
+action = "move"
+source = "mini_thread_pool"
+drills = ["D02", "X03"]
+
+[[rust]]
+num = "032"
+slug = "producer_consumer"
+title = "Producer-consumer with many consumers"
+tier = "T3 concurrency"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S04", "X04"]
+
+[[rust]]
+num = "033"
+slug = "simple_logger"
+title = "Thread-safe levelled logger"
+tier = "T3 concurrency"
+prio = "P1"
+box = "30-45 min"
+action = "move"
+source = "simple_logger"
+drills = []
+
+[[rust]]
+num = "034"
+slug = "event_bus_observer"
+title = "Event bus with subscribe/publish"
+tier = "T3 concurrency"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S06"]
+
+[[rust]]
+num = "035"
+slug = "timer_heap_scheduler"
+title = "Timer heap scheduler (schedule/cancel/expire)"
+tier = "T3 concurrency"
+prio = "P2"
+box = "45-60 min"
+action = "new"
+source = ""
+drills = ["D04"]
+
+[[rust]]
+num = "036"
+slug = "debouncer"
+title = "Debouncer"
+tier = "T3 concurrency"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["X05"]
+
+[[rust]]
+num = "037"
+slug = "metrics_collector"
+title = "Metrics collector: counters, gauges, histograms"
+tier = "T3 concurrency"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["D11", "S08"]
+
+[[rust]]
+num = "038"
+slug = "consistent_hashing_ring"
+title = "Consistent hashing ring with vnodes"
+tier = "T3 concurrency"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = []
+
+# --- T4 protocols, parsing, resilience -------------------------------------
+
+[[rust]]
+num = "039"
+slug = "tlv_binary_protocol"
+title = "TLV binary protocol encoder/decoder"
+tier = "T4 protocols"
+prio = "P0"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["W01"]
+
+[[rust]]
+num = "040"
+slug = "backup_manifest_diff"
+title = "Backup manifest diff"
+tier = "T4 protocols"
+prio = "P0"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S11"]
+
+[[rust]]
+num = "041"
+slug = "length_prefixed_tcp_framing"
+title = "Length-prefixed TCP framing"
+tier = "T4 protocols"
+prio = "P1"
+box = "45-60 min"
+action = "new"
+source = ""
+drills = ["X01"]
+
+[[rust]]
+num = "042"
+slug = "retry_backoff_jitter"
+title = "Retry with backoff and jitter"
+tier = "T4 protocols"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["W11", "S09"]
+
+[[rust]]
+num = "043"
+slug = "token_bucket_rate_limiter"
+title = "Token bucket rate limiter"
+tier = "T4 protocols"
+prio = "P1"
+box = "30-45 min"
+action = "move"
+source = "rate_limiter"
+drills = ["S08"]
+
+[[rust]]
+num = "044"
+slug = "circuit_breaker"
+title = "Circuit breaker (closed/open/half-open)"
+tier = "T4 protocols"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["D05"]
+
+[[rust]]
+num = "045"
+slug = "parallel_file_scanner"
+title = "Parallel file scanner with error aggregation"
+tier = "T4 protocols"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["D13"]
+
+[[rust]]
+num = "046"
+slug = "versioned_api_payload"
+title = "Versioned API payload handling"
+tier = "T4 protocols"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S06"]
+
+[[rust]]
+num = "047"
+slug = "http_client_abstraction"
+title = "HTTP client trait with a mock"
+tier = "T4 protocols"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S06"]
+
+# --- T5 unsafe, FFI and ownership boundaries --------------------------------
+
+[[rust]]
+num = "048"
+slug = "lockfree_spsc_queue"
+title = "Lock-free SPSC queue"
+tier = "T5 unsafe"
+prio = "P2"
+box = "60+ min"
+action = "new"
+source = ""
+drills = ["X02", "X06"]
+
+[[rust]]
+num = "049"
+slug = "safe_wrapper_over_ffi"
+title = "Safe wrapper around an unsafe OS API"
+tier = "T5 unsafe"
+prio = "P2"
+box = "30-45 min"
+action = "refactor"
+source = "windows_os"
+drills = ["D06", "X07", "X10", "P04"]
+
+# --- T6 async and runtimes ---------------------------------------------------
+
+[[rust]]
+num = "050"
+slug = "async_worker_pool"
+title = "Async worker pool with bounded work"
+tier = "T6 async"
+prio = "P1"
+box = "45-60 min"
+action = "move"
+source = "async_file_proc"
+drills = ["S09", "D03"]
+
+[[rust]]
+num = "051"
+slug = "async_job_runner_tokio"
+title = "Async job runner with Semaphore"
+tier = "T6 async"
+prio = "P1"
+box = "45-60 min"
+action = "new"
+source = ""
+drills = ["S09", "S10", "X05"]
+
+[[rust]]
+num = "052"
+slug = "graceful_shutdown_service"
+title = "Graceful shutdown of a worker system"
+tier = "T6 async"
+prio = "P1"
+box = "45-60 min"
+action = "refactor"
+source = "system_backend_prep"
+drills = ["D04", "S10"]
+
+[[rust]]
+num = "053"
+slug = "mini_async_executor"
+title = "Mini async executor"
+tier = "T6 async"
+prio = "P3"
+box = "60+ min"
+action = "new"
+source = ""
+drills = ["P01", "X08"]
+
+# --- T7 backend and services -------------------------------------------------
+
+[[rust]]
+num = "054"
+slug = "simple_router"
+title = "Simple router in Axum and Actix"
+tier = "T7 backend"
+prio = "P0"
+box = "30-45 min"
+action = "merge"
+source = "simple_router_axum"
+drills = ["D09", "P05"]
+
+[[rust]]
+num = "055"
+slug = "crud_endpoint"
+title = "CRUD endpoint with validation and tests"
+tier = "T7 backend"
+prio = "P0"
+box = "40-60 min"
+action = "refactor"
+source = "simple_router_axum"
+drills = ["D09"]
+
+[[rust]]
+num = "056"
+slug = "jwt_auth"
+title = "JWT authentication with Axum"
+tier = "T7 backend"
+prio = "P0"
+box = "45-60 min"
+action = "merge"
+source = "axum_jwt"
+drills = ["P05"]
+
+[[rust]]
+num = "057"
+slug = "sql_backend_endpoint"
+title = "SQL-backed endpoint (SQLx, in-memory test DB)"
+tier = "T7 backend"
+prio = "P0"
+box = "45-60 min"
+action = "refactor"
+source = "system_backend_prep"
+drills = ["D10"]
+
+[[rust]]
+num = "058"
+slug = "repository_dependency_injection"
+title = "Repository trait with dependency injection"
+tier = "T7 backend"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S06"]
+
+[[rust]]
+num = "059"
+slug = "typestate_state_machine"
+title = "Typestate / enum state machine"
+tier = "T7 backend"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S12", "D05"]
+
+[[rust]]
+num = "060"
+slug = "trait_object_plugin_system"
+title = "Trait-object plugin system"
+tier = "T7 backend"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["W08", "S06"]
+
+[[rust]]
+num = "061"
+slug = "ddd_domain_module"
+title = "Domain-driven module with valid transitions"
+tier = "T7 backend"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["W12"]
+
+# --- T8 I/O and servers -----------------------------------------------------
+
+[[rust]]
+num = "062"
+slug = "tcp_mailbox_server"
+title = "TCP mailbox server with a shared queue"
+tier = "T8 servers"
+prio = "P2"
+box = "45-60 min"
+action = "move"
+source = "mailbox"
+drills = ["X01"]
+
+# ----------------------------------------------------------------------------
+# C++ — 41 items, 001 (Rule of Five) ... 041 (coroutine mini-task)
+# ----------------------------------------------------------------------------
+
+# --- T0 value semantics, RAII and error modelling ----------------------------
+
+[[cpp]]
+num = "001"
+slug = "move_semantics_rule_of_five"
+title = "Move semantics and the Rule of Five"
+tier = "T0 value semantics"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = "Refreshers/09_move_and_copyelision.cpp"
+drills = ["S08", "W10"]
+
+[[cpp]]
+num = "002"
+slug = "raii_file_wrapper"
+title = "RAII file descriptor wrapper"
+tier = "T0 value semantics"
+prio = "P0"
+box = "30-45 min"
+action = "new"
+source = "Examples/Performance/file_raii.cpp;Examples/ffi_raii_inference_handle.cpp"
+drills = ["X01", "W10"]
+
+[[cpp]]
+num = "003"
+slug = "scope_guard"
+title = "Scope guard"
+tier = "T0 value semantics"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S03"]
+
+[[cpp]]
+num = "004"
+slug = "safe_division_expected"
+title = "Safe division with std::expected"
+tier = "T0 value semantics"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = "Refreshers/24_exceptions.cpp"
+drills = ["S02", "S11"]
+
+[[cpp]]
+num = "005"
+slug = "minimal_unique_ptr"
+title = "Minimal unique_ptr"
+tier = "T0 value semantics"
+prio = "P3"
+box = "45-60 min"
+action = "new"
+source = "Examples/Performance/shared_ptr.cpp;Examples/ptr_wrapper.cpp"
+drills = ["W10", "S10"]
+
+[[cpp]]
+num = "006"
+slug = "config_loader"
+title = "Config loader"
+tier = "T0 value semantics"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = "Refreshers/12_modern_utilities.cpp"
+drills = ["S05"]
+
+# --- T1 structures and algorithms -------------------------------------------
+
+[[cpp]]
+num = "007"
+slug = "dynamic_vector_lite"
+title = "std::vector-like dynamic array"
+tier = "T1 structures"
+prio = "P1"
+box = "45-60 min"
+action = "new"
+source = "Examples/generic_container.cpp"
+drills = ["D01", "S12"]
+
+[[cpp]]
+num = "008"
+slug = "lru_cache"
+title = "LRU cache with O(1) get/put"
+tier = "T1 structures"
+prio = "P0"
+box = "30-45 min"
+action = "new"
+source = "Refreshers/08_containers.cpp"
+drills = ["S04"]
+
+[[cpp]]
+num = "009"
+slug = "ttl_kv_store"
+title = "TTL key-value store"
+tier = "T1 structures"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = "Refreshers/08_containers.cpp"
+drills = ["S04", "S05"]
+
+[[cpp]]
+num = "010"
+slug = "ring_buffer"
+title = "Ring buffer with wraparound"
+tier = "T1 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = "Examples/circ_buffer.cpp;Examples/Performance/circ_buf_thread_safe.cpp"
+drills = ["S04"]
+
+[[cpp]]
+num = "011"
+slug = "merge_k_sorted_streams"
+title = "Merge k sorted streams"
+tier = "T1 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S04"]
+
+[[cpp]]
+num = "012"
+slug = "streaming_median"
+title = "Streaming median"
+tier = "T1 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S04"]
+
+[[cpp]]
+num = "013"
+slug = "top_k_frequent"
+title = "Top-K frequent elements"
+tier = "T1 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S04"]
+
+[[cpp]]
+num = "014"
+slug = "generic_binary_search"
+title = "Generic iterator-based binary search"
+tier = "T1 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S06"]
+
+[[cpp]]
+num = "015"
+slug = "flatten_nested_vector"
+title = "Flatten a nested vector"
+tier = "T1 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["D14", "S04"]
+
+[[cpp]]
+num = "016"
+slug = "stl_compatible_iterator"
+title = "STL-compatible custom iterator"
+tier = "T1 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = "Examples/file_int_iter.cpp"
+drills = ["S06"]
+
+# --- T2 abstraction: templates, type erasure, parsing -----------------------
+
+[[cpp]]
+num = "017"
+slug = "type_erasure_mini_function"
+title = "Type-erased callable (mini std::function)"
+tier = "T2 abstraction"
+prio = "P2"
+box = "45-60 min"
+action = "new"
+source = "Refreshers/23_advanced_templates.cpp"
+drills = ["D02", "S03"]
+
+[[cpp]]
+num = "018"
+slug = "sfinae_to_concepts"
+title = "SFINAE to concepts"
+tier = "T2 abstraction"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = "Examples/template_sfinae.cpp"
+drills = ["D07", "W14"]
+
+[[cpp]]
+num = "019"
+slug = "plugin_system_interfaces"
+title = "Plugin system with virtual interfaces"
+tier = "T2 abstraction"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = "Examples/factory.cpp;Examples/observer.cpp"
+drills = ["D08", "D12", "X07"]
+
+[[cpp]]
+num = "020"
+slug = "expression_evaluator"
+title = "Expression evaluator"
+tier = "T2 abstraction"
+prio = "P2"
+box = "45-60 min"
+action = "new"
+source = ""
+drills = ["S02", "D13"]
+
+# --- T3 concurrency and synchronisation --------------------------------------
+
+[[cpp]]
+num = "021"
+slug = "threadsafe_counter"
+title = "Thread-safe counter: mutex vs atomic"
+tier = "T3 concurrency"
+prio = "P1"
+box = "20-30 min"
+action = "new"
+source = "Refreshers/31_advanced_concurrency.cpp"
+drills = ["D14", "X08"]
+
+[[cpp]]
+num = "022"
+slug = "bounded_blocking_queue"
+title = "Bounded blocking queue"
+tier = "T3 concurrency"
+prio = "P0"
+box = "45-60 min"
+action = "new"
+source = "Examples/Performance/queue_thread_safe.cpp;Examples/thread_queue.cpp"
+drills = ["X08"]
+
+[[cpp]]
+num = "023"
+slug = "thread_pool"
+title = "Thread pool with result propagation"
+tier = "T3 concurrency"
+prio = "P0"
+box = "45-60 min"
+action = "new"
+source = "Examples/thread_pool.cpp"
+drills = ["D02", "X08"]
+
+[[cpp]]
+num = "024"
+slug = "producer_consumer"
+title = "Producer-consumer with many consumers"
+tier = "T3 concurrency"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = "Examples/request_queue.cpp"
+drills = ["X08"]
+
+[[cpp]]
+num = "025"
+slug = "event_bus_observer"
+title = "Event bus with weak_ptr observers"
+tier = "T3 concurrency"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = "Examples/observer.cpp;Examples/event_dispatcher.cpp"
+drills = ["D08"]
+
+[[cpp]]
+num = "026"
+slug = "timer_heap_scheduler"
+title = "Timer heap scheduler"
+tier = "T3 concurrency"
+prio = "P2"
+box = "45-60 min"
+action = "new"
+source = "Examples/watchdog.cpp;Examples/Performance/monitor_cv_adv.cpp"
+drills = ["X08"]
+
+[[cpp]]
+num = "027"
+slug = "lockfree_spsc_queue"
+title = "Lock-free SPSC queue"
+tier = "T3 concurrency"
+prio = "P2"
+box = "60+ min"
+action = "new"
+source = "Examples/Performance/spsc_ring_buffer.cpp;Examples/Performance/lockfree_cas.cpp"
+drills = ["D14", "X08"]
+
+# --- T4 protocols, parsing, resilience ---------------------------------------
+
+[[cpp]]
+num = "028"
+slug = "tlv_binary_protocol"
+title = "TLV binary protocol"
+tier = "T4 protocols"
+prio = "P0"
+box = "40-60 min"
+action = "new"
+source = "Examples/bin_parser.cpp;Examples/packet_receiver.cpp"
+drills = ["W06", "S05"]
+
+[[cpp]]
+num = "029"
+slug = "length_prefixed_tcp_framing"
+title = "Length-prefixed TCP framing"
+tier = "T4 protocols"
+prio = "P1"
+box = "45-60 min"
+action = "new"
+source = "Refreshers/22_network_ipc.cpp"
+drills = ["X06"]
+
+[[cpp]]
+num = "030"
+slug = "backup_manifest_diff"
+title = "Backup manifest diff"
+tier = "T4 protocols"
+prio = "P0"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S07"]
+
+[[cpp]]
+num = "031"
+slug = "retry_backoff_jitter"
+title = "Retry with backoff and jitter"
+tier = "T4 protocols"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["D02"]
+
+[[cpp]]
+num = "032"
+slug = "token_bucket_rate_limiter"
+title = "Token bucket rate limiter"
+tier = "T4 protocols"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = []
+
+[[cpp]]
+num = "033"
+slug = "circuit_breaker"
+title = "Circuit breaker"
+tier = "T4 protocols"
+prio = "P1"
+box = "40-60 min"
+action = "new"
+source = "Refreshers/26_design_patterns.cpp"
+drills = ["W02", "D08"]
+
+# --- T5 memory, allocation, diagnosis ----------------------------------------
+
+[[cpp]]
+num = "034"
+slug = "arena_allocator"
+title = "Arena / pool allocator"
+tier = "T5 memory"
+prio = "P2"
+box = "45-60 min"
+action = "new"
+source = "Examples/Performance/allocator_arena.cpp;Examples/Performance/allocator_pool.cpp"
+drills = ["P02"]
+
+[[cpp]]
+num = "035"
+slug = "sanitizer_debugging"
+title = "Sanitizer debugging (ASan/TSan/UBSan)"
+tier = "T5 memory"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["D14", "P05"]
+
+[[cpp]]
+num = "036"
+slug = "deduplicator_bounded_memory"
+title = "Deduplicator with bounded memory"
+tier = "T5 memory"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["P05"]
+
+[[cpp]]
+num = "037"
+slug = "consistent_hashing_ring"
+title = "Consistent hashing ring"
+tier = "T5 memory"
+prio = "P2"
+box = "40-60 min"
+action = "new"
+source = ""
+drills = ["S04"]
+
+# --- T6 design and senior judgement ------------------------------------------
+
+[[cpp]]
+num = "038"
+slug = "domain_model_invariants"
+title = "Domain model with enforced invariants"
+tier = "T6 design"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = "Refreshers/16_classes.cpp"
+drills = ["S09", "S10"]
+
+[[cpp]]
+num = "039"
+slug = "metrics_collector"
+title = "Metrics collector"
+tier = "T6 design"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["D14", "X08"]
+
+[[cpp]]
+num = "040"
+slug = "refactor_bad_api"
+title = "Refactor a bad API"
+tier = "T6 design"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = "Refreshers/18_solid.cpp"
+drills = ["D10", "S07"]
+
+[[cpp]]
+num = "041"
+slug = "coroutine_mini_task"
+title = "C++20 coroutine mini-task"
+tier = "T6 design"
+prio = "P3"
+box = "60+ min"
+action = "new"
+source = "Refreshers/15_async.cpp"
+drills = ["P01", "X09"]

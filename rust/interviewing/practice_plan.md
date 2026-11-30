@@ -8,9 +8,16 @@ software engineering. **Market:** Remote international companies.
 > Adjust the sequence based on your mock-interview results. Each *Deliverable* is
 > evidence of readiness — not merely time spent studying.
 
+> **Daily 30-minute theory block.** Alongside this plan, run one drill from
+> [`theory_drills.md`](theory_drills.md) each day — Week 1 pairs two 15-minute warm-ups
+> instead. Each week's drill cluster is named under its heading; the block is additive to
+> the day's coding work, never a replacement for it.
+
 ---
 
 ## Week 1 — Reactivate your technical skills
+
+> **Theory drills this week:** W01–W14 — two 15-minute warm-ups per day (3.5 h).
 
 ### Day 1 — Baseline assessment + career inventory
 - Solve one medium algorithm problem in 40 minutes using your preferred interview language.
@@ -63,6 +70,8 @@ software engineering. **Market:** Remote international companies.
 
 ## Week 2 — Systems depth and production engineering
 
+> **Theory drills this week:** S01, S02, S03, S05, S07, D01, D05 (4–4.5 h).
+
 ### Day 8 — Concurrency fundamentals
 - Review mutexes, condition variables, atomics, memory ordering, deadlocks, race conditions, and false sharing.
 - Implement a thread-safe bounded queue in C++ or Rust.
@@ -109,6 +118,8 @@ software engineering. **Market:** Remote international companies.
 
 ## Week 3 — Backend design and interview execution
 
+> **Theory drills this week:** S04, S08, S09, S10, D02, D03, X04 (4.5–5 h).
+
 ### Day 15 — System design I: event-driven job processing
 - Design a job-processing platform with queues, retries, dead-letter queues, idempotency, circuit breakers, and observability.
 - Draw on your FastAPI/Celery contract work.
@@ -153,6 +164,8 @@ software engineering. **Market:** Remote international companies.
 ---
 
 ## Week 4 — Interview readiness and applications
+
+> **Theory drills this week:** D09, D10, D11, D12, D13, S11 (≈5 h).
 
 ### Day 22 — Fix the biggest technical weakness
 - Choose one topic based on mock results rather than preference.
@@ -207,3 +220,34 @@ software engineering. **Market:** Remote international companies.
 - Avoid cramming a new advanced topic.
 
 **Deliverable:** Readiness assessment and a sustainable ongoing routine.
+
+---
+
+## After Day 30 — keep the theory warm
+
+The 30 days above are the sprint. The theory drills run two more weeks, then drop to a
+maintenance cadence. The rule stays the same: one block per day, ending in a failure you
+can explain.
+
+### Week 5 — Systems block
+- X01 borrow-checker archaeology, X02 SPSC ring buffer, X03 contention migration,
+  X05 async traps, X06 Miri deep dive, D06 sound `unsafe` wrapper, D14 deployment artefact.
+- ≈7.5 h. Run X06 only if a nightly toolchain is available; otherwise use the documented
+  stable substitute and record what you could not observe.
+
+### Week 6 — Spaced re-derivation
+- S06 plugin registry, S12 typestate, D07 `macro_rules!`, X09 error strategy refactor.
+- Plus the **three weakest drills re-run unaided** — chosen from the log file, not from
+  preference.
+- ≈4.5 h for the four drills plus the three unaided re-runs. Do not skip this week;
+  spacing is where fixation happens.
+
+### Ongoing (monthly, ≈1 h)
+- Re-run any drill whose last log entry is older than a quarter.
+- Keep the log: it is the only evidence that the theory is retrievable, and it is ready-made
+  material for "what have you learned recently?".
+
+**Deliverable:** a drill log with at least three unaided re-runs, no entry older than a
+quarter, and the re-verification commands from
+[`theory_drills.md`](theory_drills.md#re-verification-rules) run against the crate you
+touched that month.

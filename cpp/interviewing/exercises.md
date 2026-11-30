@@ -37,75 +37,80 @@ Times are approximate interview-sized sessions (45–60 min box, including basic
 Advanced topics (lock-free queues, custom async executors) deserve separate learning
 sessions rather than a forced interview-length limit.
 
+The first column is the **ladder number** in [`000 --- INDEX.md`](<000 --- INDEX.md>), which
+is also the directory prefix once the item exists. `—` marks a row that is a
+theory-fixation drill rather than a numbered artefact; those live in
+[`theory_drills.md`](theory_drills.md) and keep their drill ids (W/S/D/X/P).
+
 ---
 
 ## A. Core system exercises
 
-| Priority | Exercise | Scope / senior signal | Time | Existing C++ code |
-|----------|----------|-----------------------|------|-------------------|
-| P0 | Bounded blocking queue | Blocking push/pop, close, blocked waiters; move-only values; `std::condition_variable`, spurious wakeups. | 45–60 min | [`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) |
-| P0 | Thread pool | Submit tasks, return results, propagate errors, shut down gracefully; condition variables, work stealing only as discussion. | 45–60 min | [`thread_pool.cpp`](../Examples/thread_pool.cpp), [`14_threads.cpp`](../Refreshers/14_threads.cpp) |
-| P0 | LRU cache | O(1) average get/put and capacity eviction; `unordered_map` + `list`, iterator stability, move semantics. | 30–45 min | [`08_containers.cpp`](../Refreshers/08_containers.cpp) |
-| P0 | TLV binary protocol | Encode/decode type-length-value messages; validate bounds, endianness, malformed input. | 40–60 min | [`bin_parser.cpp`](../Examples/bin_parser.cpp), [`packet_receiver.cpp`](../Examples/packet_receiver.cpp) |
-| P0 | Backup manifest diff | Compare two manifests and report added/deleted/modified; start without filesystem scanning. | 40–60 min | — |
-| P1 | Token bucket rate limiter | `try_acquire`, time-based refill, injectable clock, then synchronisation; `std::chrono` precision. | 30–45 min | — |
-| P1 | Circuit breaker | Closed/open/half-open states, failure thresholds, reset timeout; enum vs class hierarchy. | 40–60 min | [`26_design_patterns.cpp`](../Refreshers/26_design_patterns.cpp) |
-| P1 | Length-prefixed TCP framing | Handle partial reads/writes and malformed frames before a full server. | 45–60 min | [`22_network_ipc.cpp`](../Refreshers/22_network_ipc.cpp) |
-| P1 | Retry with backoff and jitter | Bound attempts, classify retryable errors, inject delays, add cancellation; perfect forwarding, `noexcept`. | 30–45 min | — |
-| P1 | TTL key-value store | get/set/delete + expiry with a deterministic clock; add snapshots later; `string` vs `string_view`. | 40–60 min | [`08_containers.cpp`](../Refreshers/08_containers.cpp) |
-| P1 | Ring buffer | Fixed capacity, wraparound/overwrite semantics; blocking mode as an extension. | 30–45 min | [`circ_buffer.cpp`](../Examples/circ_buffer.cpp) |
-| P1 | Merge k sorted streams | Priority queue, custom ordering, empty streams, complexity. | 30–45 min | — |
-| P1 | Producer–consumer system | One producer, many consumers; data-race avoidance, graceful shutdown. | 40–60 min | [`thread_queue.cpp`](../Examples/thread_queue.cpp), [`request_queue.cpp`](../Examples/request_queue.cpp) |
-| P1 | Thread-safe counter | `std::mutex` vs `std::atomic<size_t>`; false sharing, memory-ordering basics. | 20–30 min | [`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) |
-| P2 | Consistent hashing ring | Virtual nodes, deterministic key placement, node add/remove. | 40–60 min | — |
-| P2 | Timer heap / timer wheel | Min-heap schedule/cancel/expire first; defer a full timer wheel. | 45–60 min | — |
-| P2 | Event bus / observer | subscribe/unsubscribe/publish; callback lifetime, `weak_ptr`, reentrancy. | 40–60 min | [`observer.cpp`](../Examples/observer.cpp), [`event_dispatcher.cpp`](../Examples/event_dispatcher.cpp) |
-| P2 | Lock-free SPSC queue | Atomics + memory ordering; attempt only after the blocking queue. | 60+ min | [`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) |
-| P2 | Metrics collector | Counters/gauges; thread safety, API ergonomics, lock granularity. | 30–45 min | — |
-| P2 | Memory pool / arena allocator | Fixed-size blocks; fragmentation, custom allocator interface, alignment. | 40–60 min | [`33_allocators_memory.cpp`](../Refreshers/33_allocators_memory.cpp) |
-| P2 | Deduplicator with bounded memory | Stream strings, dedupe within a memory bound; Bloom-filter discussion, false positives. | 30–45 min | — |
-| P2 | Domain model with invariants | e.g. `BankAccount` (no negative balance, immutable ID); private ctors, factory methods. | 30–45 min | [`16_classes.cpp`](../Refreshers/16_classes.cpp), [`17_advanced_oop.cpp`](../Refreshers/17_advanced_oop.cpp) |
-| P2 | Refactor a bad API | Turn `vector<string> process(vector<string>)` into clear ownership, naming, error modeling. | 30–45 min | [`18_solid.cpp`](../Refreshers/18_solid.cpp) |
+| # | Priority | Exercise | Scope / senior signal | Time | Seed / reference |
+|---|----------|----------|-----------------------|------|-------------------|
+| 022 | P0 | Bounded blocking queue | Blocking push/pop, close, blocked waiters; move-only values; `std::condition_variable`, spurious wakeups. | 45–60 min | [`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) |
+| 023 | P0 | Thread pool | Submit tasks, return results, propagate errors, shut down gracefully; condition variables, work stealing only as discussion. | 45–60 min | [`thread_pool.cpp`](../Examples/thread_pool.cpp), [`14_threads.cpp`](../Refreshers/14_threads.cpp) |
+| 008 | P0 | LRU cache | O(1) average get/put and capacity eviction; `unordered_map` + `list`, iterator stability, move semantics. | 30–45 min | [`08_containers.cpp`](../Refreshers/08_containers.cpp) |
+| 028 | P0 | TLV binary protocol | Encode/decode type-length-value messages; validate bounds, endianness, malformed input. | 40–60 min | [`bin_parser.cpp`](../Examples/bin_parser.cpp), [`packet_receiver.cpp`](../Examples/packet_receiver.cpp) |
+| 030 | P0 | Backup manifest diff | Compare two manifests and report added/deleted/modified; start without filesystem scanning. | 40–60 min | — |
+| 032 | P1 | Token bucket rate limiter | `try_acquire`, time-based refill, injectable clock, then synchronisation; `std::chrono` precision. | 30–45 min | — |
+| 033 | P1 | Circuit breaker | Closed/open/half-open states, failure thresholds, reset timeout; enum vs class hierarchy. | 40–60 min | [`26_design_patterns.cpp`](../Refreshers/26_design_patterns.cpp) |
+| 029 | P1 | Length-prefixed TCP framing | Handle partial reads/writes and malformed frames before a full server. | 45–60 min | [`22_network_ipc.cpp`](../Refreshers/22_network_ipc.cpp) |
+| 031 | P1 | Retry with backoff and jitter | Bound attempts, classify retryable errors, inject delays, add cancellation; perfect forwarding, `noexcept`. | 30–45 min | — |
+| 009 | P1 | TTL key-value store | get/set/delete + expiry with a deterministic clock; add snapshots later; `string` vs `string_view`. | 40–60 min | [`08_containers.cpp`](../Refreshers/08_containers.cpp) |
+| 010 | P1 | Ring buffer | Fixed capacity, wraparound/overwrite semantics; blocking mode as an extension. | 30–45 min | [`circ_buffer.cpp`](../Examples/circ_buffer.cpp) |
+| 011 | P1 | Merge k sorted streams | Priority queue, custom ordering, empty streams, complexity. | 30–45 min | — |
+| 024 | P1 | Producer–consumer system | One producer, many consumers; data-race avoidance, graceful shutdown. | 40–60 min | [`thread_queue.cpp`](../Examples/thread_queue.cpp), [`request_queue.cpp`](../Examples/request_queue.cpp) |
+| 021 | P1 | Thread-safe counter | `std::mutex` vs `std::atomic<size_t>`; false sharing, memory-ordering basics. | 20–30 min | [`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) |
+| 037 | P2 | Consistent hashing ring | Virtual nodes, deterministic key placement, node add/remove. | 40–60 min | — |
+| 026 | P2 | Timer heap / timer wheel | Min-heap schedule/cancel/expire first; defer a full timer wheel. | 45–60 min | — |
+| 025 | P2 | Event bus / observer | subscribe/unsubscribe/publish; callback lifetime, `weak_ptr`, reentrancy. | 40–60 min | [`observer.cpp`](../Examples/observer.cpp), [`event_dispatcher.cpp`](../Examples/event_dispatcher.cpp) |
+| 027 | P2 | Lock-free SPSC queue | Atomics + memory ordering; attempt only after the blocking queue. | 60+ min | [`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) |
+| 039 | P2 | Metrics collector | Counters/gauges; thread safety, API ergonomics, lock granularity. | 30–45 min | — |
+| 034 | P2 | Memory pool / arena allocator | Fixed-size blocks; fragmentation, custom allocator interface, alignment. | 40–60 min | [`33_allocators_memory.cpp`](../Refreshers/33_allocators_memory.cpp) |
+| 036 | P2 | Deduplicator with bounded memory | Stream strings, dedupe within a memory bound; Bloom-filter discussion, false positives. | 30–45 min | — |
+| 038 | P2 | Domain model with invariants | e.g. `BankAccount` (no negative balance, immutable ID); private ctors, factory methods. | 30–45 min | [`16_classes.cpp`](../Refreshers/16_classes.cpp), [`17_advanced_oop.cpp`](../Refreshers/17_advanced_oop.cpp) |
+| 040 | P2 | Refactor a bad API | Turn `vector<string> process(vector<string>)` into clear ownership, naming, error modeling. | 30–45 min | [`18_solid.cpp`](../Refreshers/18_solid.cpp) |
 
 > **Note:** *Backup manifest diff* is P0 because it matches relevant experience, not
 > because it is a common interview question.
 
 ## B. C++ language & tooling drills
 
-| Priority | Exercise | Scope / senior signal | Time | Existing C++ code |
-|----------|----------|-----------------------|------|-------------------|
-| P0 | RAII file descriptor / socket wrapper | Ownership, move construction/assignment, invalid-handle handling; acquisition in ctor, exception safety. | 30–45 min | [`13_smart_pointers.cpp`](../Refreshers/13_smart_pointers.cpp), [`ffi_raii_inference_handle.cpp`](../Examples/ffi_raii_inference_handle.cpp) |
-| P1 | `std::vector`-like dynamic array | size/capacity/reserve/push_back; exception safety; inline storage (SmallVector) discussion. | 45–60 min | [`generic_container.cpp`](../Examples/generic_container.cpp) |
-| P1 | Move semantics / Rule of Five | Fix copy/move/dtor, test self-assignment and moved-from; value categories, copy elision. | 30–45 min | [`09_move_and_copyelision.cpp`](../Refreshers/09_move_and_copyelision.cpp), [`07_value_categories.cpp`](../Refreshers/07_value_categories.cpp) |
-| P1 | Sanitizer debugging | Diagnose a small use-after-free, data race, or UB issue (ASan/TSan/UBSan). | 30–45 min | [`25_testing.cpp`](../Refreshers/25_testing.cpp), [`27_perf_optimization.cpp`](../Refreshers/27_perf_optimization.cpp) |
-| P2 | Type-erasure wrapper (mini `std::function`) | Type erasure + virtual dispatch; heap-allocation tradeoffs; small-buffer optimisation optional. | 45–60 min | [`23_advanced_templates.cpp`](../Refreshers/23_advanced_templates.cpp) |
-| P2 | SFINAE / concepts | Constraints and overload selection; implement a small exercise if role-relevant. | 40–60 min | [`template_sfinae.cpp`](../Examples/template_sfinae.cpp), [`34_type_traits_metaprogramming.cpp`](../Refreshers/34_type_traits_metaprogramming.cpp) |
-| P2 | Custom STL-compatible iterator | Iterator traits, categories, STL compatibility. | 30–45 min | [`file_int_iter.cpp`](../Examples/file_int_iter.cpp) |
-| P2 | Scope guard | Run a function on scope exit; lambda capture, move-only callable, `noexcept` destructor. | 30–45 min | — |
-| P2 | Safe division API | `std::expected<double, Error>` (C++23) or `std::optional`; exception vs value-based errors. | 30–45 min | [`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) |
-| P2 | Config loader | Parse a simple config file into a struct; exception boundaries, validation vs parsing. | 30–45 min | [`12_modern_utilities.cpp`](../Refreshers/12_modern_utilities.cpp) |
-| P2 | Plugin system with interfaces | `virtual` interface, ownership of plugin instances, factory discussion. | 40–60 min | [`17_advanced_oop.cpp`](../Refreshers/17_advanced_oop.cpp), [`factory.cpp`](../Examples/factory.cpp) |
-| P2 | Expression evaluator | Parse `"3 + 4 * 2"`; separate parsing/evaluation, `std::variant` tokens, error strategy. | 45–60 min | — |
-| P3 | Minimal `unique_ptr` / `shared_ptr` | Ownership + control blocks; reimplementation usually low priority. | 45–60 min | [`13_smart_pointers.cpp`](../Refreshers/13_smart_pointers.cpp) |
-| P3 | C++20 coroutine mini-task | Specialized; defer unless target roles emphasise coroutines/async runtimes. | 60+ min | [`15_async.cpp`](../Refreshers/15_async.cpp) |
-| P1 | Types, sizes, and overflow | `static_assert` on `sizeof`/`numeric_limits`, endianness probe, checked arithmetic, signed-overflow UB. | 15–30 min | [`00_basic_types.cpp`](../Refreshers/00_basic_types.cpp) — drill W01, S01 |
-| P1 | Const correctness | const/non-const `operator[]`, `mutable` caches, `constexpr` ctors, `const_cast` hazards. | 15–30 min | [`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) — drill W04 |
-| P1 | Compilation, linkage, ODR | `-E` output, `inline`/`static`/anonymous namespace, two-TU build, `nm` symbol check. | 30–45 min | [`05_compilation.cpp`](../Refreshers/05_compilation.cpp) — drill W11, D03 |
-| P2 | Ranges and lazy views | The same pipeline as a loop, as eager `transform`, and as `views`; timings, dangling-view traps, projections. | 30–45 min | [`32_ranges_views.cpp`](../Refreshers/32_ranges_views.cpp) — drill D05 |
-| P2 | Exception guarantees | Strong/basic/nothrow; transactional `push`; a `Throwing` test type; `noexcept` boundaries. | 30–45 min | [`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) — drill S12 |
-| P2 | Testing practice | Fixture + `TEST_P` + death test + gmock; property-based invariants; one seeded bug found by a fuzzer. | 30–45 min | [`25_testing.cpp`](../Refreshers/25_testing.cpp) — drill D11, P05 |
+| # | Priority | Exercise | Scope / senior signal | Time | Seed / reference |
+|---|----------|----------|-----------------------|------|-------------------|
+| 002 | P0 | RAII file descriptor / socket wrapper | Ownership, move construction/assignment, invalid-handle handling; acquisition in ctor, exception safety. | 30–45 min | [`13_smart_pointers.cpp`](../Refreshers/13_smart_pointers.cpp), [`ffi_raii_inference_handle.cpp`](../Examples/ffi_raii_inference_handle.cpp) |
+| 007 | P1 | `std::vector`-like dynamic array | size/capacity/reserve/push_back; exception safety; inline storage (SmallVector) discussion. | 45–60 min | [`generic_container.cpp`](../Examples/generic_container.cpp) |
+| 001 | P1 | Move semantics / Rule of Five | Fix copy/move/dtor, test self-assignment and moved-from; value categories, copy elision. | 30–45 min | [`09_move_and_copyelision.cpp`](../Refreshers/09_move_and_copyelision.cpp), [`07_value_categories.cpp`](../Refreshers/07_value_categories.cpp) |
+| 035 | P1 | Sanitizer debugging | Diagnose a small use-after-free, data race, or UB issue (ASan/TSan/UBSan). | 30–45 min | [`25_testing.cpp`](../Refreshers/25_testing.cpp), [`27_perf_optimization.cpp`](../Refreshers/27_perf_optimization.cpp) |
+| 017 | P2 | Type-erasure wrapper (mini `std::function`) | Type erasure + virtual dispatch; heap-allocation tradeoffs; small-buffer optimisation optional. | 45–60 min | [`23_advanced_templates.cpp`](../Refreshers/23_advanced_templates.cpp) |
+| 018 | P2 | SFINAE / concepts | Constraints and overload selection; implement a small exercise if role-relevant. | 40–60 min | [`template_sfinae.cpp`](../Examples/template_sfinae.cpp), [`34_type_traits_metaprogramming.cpp`](../Refreshers/34_type_traits_metaprogramming.cpp) |
+| 016 | P2 | Custom STL-compatible iterator | Iterator traits, categories, STL compatibility. | 30–45 min | [`file_int_iter.cpp`](../Examples/file_int_iter.cpp) |
+| 003 | P2 | Scope guard | Run a function on scope exit; lambda capture, move-only callable, `noexcept` destructor. | 30–45 min | — |
+| 004 | P2 | Safe division API | `std::expected<double, Error>` (C++23) or `std::optional`; exception vs value-based errors. | 30–45 min | [`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) |
+| 006 | P2 | Config loader | Parse a simple config file into a struct; exception boundaries, validation vs parsing. | 30–45 min | [`12_modern_utilities.cpp`](../Refreshers/12_modern_utilities.cpp) |
+| 019 | P2 | Plugin system with interfaces | `virtual` interface, ownership of plugin instances, factory discussion. | 40–60 min | [`17_advanced_oop.cpp`](../Refreshers/17_advanced_oop.cpp), [`factory.cpp`](../Examples/factory.cpp) |
+| 020 | P2 | Expression evaluator | Parse `"3 + 4 * 2"`; separate parsing/evaluation, `std::variant` tokens, error strategy. | 45–60 min | — |
+| 005 | P3 | Minimal `unique_ptr` / `shared_ptr` | Ownership + control blocks; reimplementation usually low priority. | 45–60 min | [`13_smart_pointers.cpp`](../Refreshers/13_smart_pointers.cpp) |
+| 041 | P3 | C++20 coroutine mini-task | Specialized; defer unless target roles emphasise coroutines/async runtimes. | 60+ min | [`15_async.cpp`](../Refreshers/15_async.cpp) |
+| — | P1 | Types, sizes, and overflow | `static_assert` on `sizeof`/`numeric_limits`, endianness probe, checked arithmetic, signed-overflow UB. | 15–30 min | [`00_basic_types.cpp`](../Refreshers/00_basic_types.cpp) — drill W01, S01 |
+| — | P1 | Const correctness | const/non-const `operator[]`, `mutable` caches, `constexpr` ctors, `const_cast` hazards. | 15–30 min | [`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) — drill W04 |
+| — | P1 | Compilation, linkage, ODR | `-E` output, `inline`/`static`/anonymous namespace, two-TU build, `nm` symbol check. | 30–45 min | [`05_compilation.cpp`](../Refreshers/05_compilation.cpp) — drill W11, D03 |
+| — | P2 | Ranges and lazy views | The same pipeline as a loop, as eager `transform`, and as `views`; timings, dangling-view traps, projections. | 30–45 min | [`32_ranges_views.cpp`](../Refreshers/32_ranges_views.cpp) — drill D05 |
+| — | P2 | Exception guarantees | Strong/basic/nothrow; transactional `push`; a `Throwing` test type; `noexcept` boundaries. | 30–45 min | [`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) — drill S12 |
+| — | P2 | Testing practice | Fixture + `TEST_P` + death test + gmock; property-based invariants; one seeded bug found by a fuzzer. | 30–45 min | [`25_testing.cpp`](../Refreshers/25_testing.cpp) — drill D11, P05 |
 
 > The last six rows are theory-fixation drills; their step-by-step
 > Build/Break/Explain versions live in [`theory_drills.md`](theory_drills.md).
 
 ## C. Algorithms & data structures (senior-scoped)
 
-| Priority | Exercise | Scope / senior signal | Time | Existing C++ code |
-|----------|----------|-----------------------|------|-------------------|
-| P1 | Streaming median | Two heaps, complexity tradeoffs, `priority_queue`. | 30–45 min | — |
-| P1 | Top-K frequent elements | Heap vs `partial_sort`, complexity. | 30–45 min | — |
-| P2 | Generic binary search (iterator-based) | Iterator categories, random-access vs forward constraints. | 30–45 min | — |
-| P2 | Flatten nested vector | `reserve` optimisation, move semantics, cache locality. | 30–45 min | — |
+| # | Priority | Exercise | Scope / senior signal | Time | Seed / reference |
+|---|----------|----------|-----------------------|------|-------------------|
+| 012 | P1 | Streaming median | Two heaps, complexity tradeoffs, `priority_queue`. | 30–45 min | — |
+| 013 | P1 | Top-K frequent elements | Heap vs `partial_sort`, complexity. | 30–45 min | — |
+| 014 | P2 | Generic binary search (iterator-based) | Iterator categories, random-access vs forward constraints. | 30–45 min | — |
+| 015 | P2 | Flatten nested vector | `reserve` optimisation, move semantics, cache locality. | 30–45 min | — |
 
 ## D. Suggested first pass (C++)
 

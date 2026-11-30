@@ -16,6 +16,26 @@ difference; the total is not an absolute measure of ability.
 - [ ] Reason about races, deadlocks, and memory ordering.
 - [ ] Diagnose a production latency or reliability issue.
 
+## Theory fixation
+
+Check these only after the matching drill in [`theory_drills.md`](theory_drills.md) has
+been re-run **unaided at D+7** — recall, not recognition.
+
+- [ ] Name the rule behind any borrow-checker error and fix it with the smallest change
+  (W03–W05).
+- [ ] Expand elided lifetimes by hand and explain all three elision rules (W05).
+- [ ] Choose static vs dynamic dispatch with a reason, and say what breaks object
+  safety (W08, S06).
+- [ ] Choose `thiserror` vs `anyhow` vs `Box<dyn Error>` per layer and carry a source
+  chain (S02, X09).
+- [ ] Reason about `Send`/`Sync` and name the two orderings that make a handoff sound
+  (S10, X02).
+- [ ] Explain async cancellation as drop, and spot a non-cancellation-safe operation
+  (S09, X05).
+- [ ] Write a `# Safety` contract and state what Miri can and cannot see (D06, X06).
+- [ ] Justify a toolchain: clippy, fmt, audit, miri, bench — what each one catches
+  (W14, D13).
+
 ## System design
 - [ ] Lead a 45-minute design discussion.
 - [ ] Explain scaling, failure recovery, and backpressure.
