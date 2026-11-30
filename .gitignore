@@ -16,7 +16,7 @@ target
 *.sqlite3
 
 # C++ ladder build output
-cpp/interviewing/build/
+cpp/practices/build/
 build/
 
 # Python bytecode (the ladder tooling is stdlib-only, no venv needed)

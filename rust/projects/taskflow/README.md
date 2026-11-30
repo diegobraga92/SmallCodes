@@ -470,7 +470,7 @@ sudo mv grpcurl /usr/local/bin/
 ### Build
 
 ```bash
-cd /home/diego/dev/SmallCodes/rust/Projects/taskflow
+cd /home/diego/dev/SmallCodes/rust/projects/taskflow
 cargo build
 ```
 

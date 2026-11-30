@@ -1,7 +1,7 @@
 # Refreshers Theory Drills — Time-Boxed Exercises
 
 Time-boxed, hands-on drills that map **one-to-one onto every chapter** of
-[`../Refreshers/`](../Refreshers). Where [`exercises.md`](exercises.md) answers
+[`refreshers/`](refreshers). Where [`exercises.md`](exercises.md) answers
 "what would a senior interviewer ask?", this file answers "how do I *fixate* the
 theory?" — each chapter gets at least one drill, and each drill fits a block you
 can actually find in a day.
@@ -33,7 +33,7 @@ if you open the Refreshers file first, you are reading, not fixating.
 
 Rules of the ladder:
 
-- **Close `../Refreshers` first**, then diff against it at the end. Differences are
+- **Close `refreshers` first**, then diff against it at the end. Differences are
   the actual study material.
 - Every drill ends in **something that runs** — a `main` with assertions or a test.
 - "Break" steps that would corrupt memory go behind a sanitizer build and a comment.
@@ -111,7 +111,7 @@ below covers the highest-signal half.
 ## W — Warm-up blocks (15 minutes)
 
 ### W01 · Type sizes, ranges, endianness, overflow
-*[`00_basic_types.cpp`](../Refreshers/00_basic_types.cpp) · 15 min*
+*[`00_basic_types.cpp`](refreshers/00_basic_types.cpp) · 15 min*
 
 - **Build:** a `main` that `static_assert`s `sizeof` and `std::numeric_limits`
   boundaries for every fundamental type plus `int8_t`…`int64_t`; prints the machine's
@@ -124,7 +124,7 @@ below covers the highest-signal half.
 - **Done when:** four `static_assert`s pass and you can narrate the UBSan report.
 
 ### W02 · `enum class`, underlying types, bit flags
-*[`00_basic_types.cpp`](../Refreshers/00_basic_types.cpp) · 15 min*
+*[`00_basic_types.cpp`](refreshers/00_basic_types.cpp) · 15 min*
 
 - **Build:** `enum class Permission : std::uint8_t` with `constexpr` `operator|`, `&`,
   `has_flag(p, f)` and a `to_string` over a constexpr array; print `sizeof` for both a
@@ -136,7 +136,7 @@ below covers the highest-signal half.
 - **Done when:** a permission set prints `READ|WRITE` and only `READ|WRITE`.
 
 ### W03 · Control flow, and turning `goto` into structure
-*[`01_conditionals_and_loops.cpp`](../Refreshers/01_conditionals_and_loops.cpp) · 15 min*
+*[`01_conditionals_and_loops.cpp`](refreshers/01_conditionals_and_loops.cpp) · 15 min*
 
 - **Build:** `days_in_month(year, month)` as a `switch` with a C++17 init-statement;
   the same triple-nested-loop break written three ways (`goto`, flag, lambda with
@@ -148,7 +148,7 @@ below covers the highest-signal half.
 - **Done when:** the precedence bug is shown broken *and* fixed in the same file.
 
 ### W04 · Const correctness
-*[`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) · 15 min*
+*[`02_storage_and_operators.cpp`](refreshers/02_storage_and_operators.cpp) · 15 min*
 
 - **Build:** a small class with both `operator[]` overloads (const and non-const),
   a `const` method that updates a `mutable` hit-counter, and a `constexpr` constructor
@@ -160,7 +160,7 @@ below covers the highest-signal half.
 - **Done when:** the two overloads are proven to be selected by constness (print a tag).
 
 ### W05 · Storage classes and linkage across two translation units
-*[`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) · 15 min*
+*[`02_storage_and_operators.cpp`](refreshers/02_storage_and_operators.cpp) · 15 min*
 
 - **Build:** `lib.cpp` + `main.cpp` with one `extern` global, one `static` global, one
   anonymous-namespace function, one `inline` variable (C++17), one `thread_local`
@@ -173,7 +173,7 @@ below covers the highest-signal half.
   upper-case `T`/`D` for the external ones.
 
 ### W06 · The cast taxonomy
-*[`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) · 15 min*
+*[`02_storage_and_operators.cpp`](refreshers/02_storage_and_operators.cpp) · 15 min*
 
 - **Build:** `checked_narrow<T>(long long)` using `static_cast` plus a range test
   returning `std::optional<T>`; a polymorphic base/derived pair with `dynamic_cast` to
@@ -186,7 +186,7 @@ below covers the highest-signal half.
 - **Done when:** a comment table lists all five casts with a "checked when?" column.
 
 ### W07 · Overload resolution
-*[`03_functions.cpp`](../Refreshers/03_functions.cpp) · 15 min*
+*[`03_functions.cpp`](refreshers/03_functions.cpp) · 15 min*
 
 - **Build:** the overload set `f(int)`, `f(double)`, `f(const std::string&)`,
   `f(std::string&&)`, template `f(T)`; eight call sites, each with a comment predicting
@@ -200,7 +200,7 @@ below covers the highest-signal half.
   right.
 
 ### W08 · Default arguments vs `std::optional`
-*[`03_functions.cpp`](../Refreshers/03_functions.cpp) · 15 min*
+*[`03_functions.cpp`](refreshers/03_functions.cpp) · 15 min*
 
 - **Build:** `connect(host, port = 5432, timeout = 1000ms)` and a second form
   `connect(host, Config)` where `Config` holds `std::optional` fields; call both forms
@@ -212,7 +212,7 @@ below covers the highest-signal half.
 - **Done when:** you have written down which shape you would ship, and why.
 
 ### W09 · Pointers, references, constness, `nullptr`
-*[`04_pointer_basics.cpp`](../Refreshers/04_pointer_basics.cpp) · 15 min*
+*[`04_pointer_basics.cpp`](refreshers/04_pointer_basics.cpp) · 15 min*
 
 - **Build:** `const int*`, `int* const`, `const int* const` on three lines with a comment
   each; an overload pair `f(int)` / `f(int*)` called with `0`, `NULL` and `nullptr`;
@@ -224,7 +224,7 @@ below covers the highest-signal half.
 - **Done when:** each of the three pointer-constness lines is explained in one sentence.
 
 ### W10 · `new`/`delete` discipline
-*[`04_pointer_basics.cpp`](../Refreshers/04_pointer_basics.cpp) · 15 min*
+*[`04_pointer_basics.cpp`](refreshers/04_pointer_basics.cpp) · 15 min*
 
 - **Build:** `new int` / `delete`, `new int[n]` / `delete[]`, `std::make_unique<int[]>(n)`,
   then an RAII wrapper that replaces all of the raw forms.
@@ -235,7 +235,7 @@ below covers the highest-signal half.
 - **Done when:** three ASan diagnostics are captured and each is explained in a comment.
 
 ### W11 · Compilation model: preprocessor, TU, ODR, `inline`
-*[`05_compilation.cpp`](../Refreshers/05_compilation.cpp) · 15 min*
+*[`05_compilation.cpp`](refreshers/05_compilation.cpp) · 15 min*
 
 - **Build:** a three-file project (`util.h`, `util.cpp`, `main.cpp`); save the `-E`
   output; a macro with a side-effecting argument expanded by hand next to the compiler's
@@ -248,7 +248,7 @@ below covers the highest-signal half.
 - **Done when:** the `-E` diff is kept and each phase is explained in one paragraph.
 
 ### W12 · Includes, namespaces, ADL
-*[`06_includes_and_namespaces.cpp`](../Refreshers/06_includes_and_namespaces.cpp) · 15 min*
+*[`06_includes_and_namespaces.cpp`](refreshers/06_includes_and_namespaces.cpp) · 15 min*
 
 - **Build:** two namespaces each declaring `struct Widget`; an ADL-driven `operator<<`
   and a `swap` found without qualification; an anonymous namespace for internal linkage;
@@ -260,7 +260,7 @@ below covers the highest-signal half.
 - **Done when:** an ASCII comment shows the include graph before and after the fix.
 
 ### W13 · Structured bindings and `<=>`
-*[`10_modern_cpp.cpp`](../Refreshers/10_modern_cpp.cpp) · 15 min*
+*[`10_modern_cpp.cpp`](refreshers/10_modern_cpp.cpp) · 15 min*
 
 - **Build:** decompose a `std::pair`, a `std::tuple<int, std::string, double>` and a
   three-member struct — once by value, once by reference; add a defaulted
@@ -274,8 +274,8 @@ below covers the highest-signal half.
 - **Done when:** six `static_assert`s on comparison results pass.
 
 ### W14 · `static_assert`, traits, detection idiom
-*[`12_modern_utilities.cpp`](../Refreshers/12_modern_utilities.cpp) ·
-[`34_type_traits_metaprogramming.cpp`](../Refreshers/34_type_traits_metaprogramming.cpp) ·
+*[`12_modern_utilities.cpp`](refreshers/12_modern_utilities.cpp) ·
+[`34_type_traits_metaprogramming.cpp`](refreshers/34_type_traits_metaprogramming.cpp) ·
 15 min*
 
 - **Build:** your own `is_same_v`-equivalent; `static_assert` on
@@ -290,7 +290,7 @@ below covers the highest-signal half.
 ## S — Standard blocks (30 minutes)
 
 ### S01 · Checked arithmetic utility
-*[`00_basic_types.cpp`](../Refreshers/00_basic_types.cpp) · 30 min*
+*[`00_basic_types.cpp`](refreshers/00_basic_types.cpp) · 30 min*
 
 - **Build:** `std::optional<std::int64_t> checked_add/sub/mul(std::int64_t, std::int64_t)`
   plus a table-driven `main` (or GoogleTest) covering `INT64_MAX`, `INT64_MIN` and the
@@ -302,7 +302,7 @@ below covers the highest-signal half.
 - **Done when:** every row of the boundary table passes and no UBSan report remains.
 
 ### S02 · `variant` + `optional` calculator
-*[`12_modern_utilities.cpp`](../Refreshers/12_modern_utilities.cpp) · 30 min*
+*[`12_modern_utilities.cpp`](refreshers/12_modern_utilities.cpp) · 30 min*
 
 - **Build:** a token type `std::variant<int, char, std::monostate>`, a small
   shunting-yard or recursive-descent evaluator, `std::optional<double>` for division, and
@@ -315,11 +315,11 @@ below covers the highest-signal half.
 - **Done when:** `"3 + 4 * 2"` evaluates to `11` and `1/0` yields `std::nullopt`.
 
 ### S03 · Lambda capture matrix
-*[`03_functions.cpp`](../Refreshers/03_functions.cpp) · 30 min*
+*[`03_functions.cpp`](refreshers/03_functions.cpp) · 30 min*
 
 - **Build:** one file proving what each form does: `[=]`, `[&]`, init-capture
   `[n = 0]() mutable`, move-capture of a `std::unique_ptr`, a generic
-  `[](auto&&)` lambda, and an IIFE used to build a `const` lookup table.
+  `[](practices/auto&&)` lambda, and an IIFE used to build a `const` lookup table.
 - **Break:** capture a local by reference in a lambda that outlives the local
   (dangling — catch with ASan); show a `mutable` lambda keeping its own counter across
   calls, and contrast with `std::function` copies losing that state.
@@ -328,7 +328,7 @@ below covers the highest-signal half.
 - **Done when:** a printed matrix of observed values matches your predictions exactly.
 
 ### S04 · Container-choice lab
-*[`08_containers.cpp`](../Refreshers/08_containers.cpp) · 30 min*
+*[`08_containers.cpp`](refreshers/08_containers.cpp) · 30 min*
 
 - **Build:** one workload (insert at front, insert in the middle, find, erase) run
   against `std::vector`, `std::deque`, `std::list`, `std::map`, `std::unordered_map`;
@@ -340,7 +340,7 @@ below covers the highest-signal half.
 - **Done when:** a measured table exists and each row has a one-sentence verdict.
 
 ### S05 · `string_view` tokenizer
-*[`08_containers.cpp`](../Refreshers/08_containers.cpp) · 30 min*
+*[`08_containers.cpp`](refreshers/08_containers.cpp) · 30 min*
 
 - **Build:** `std::vector<std::string_view> split(std::string_view, char)` that allocates
   nothing per token, plus a whitespace-trimming variant and an empty-token policy you
@@ -352,7 +352,7 @@ below covers the highest-signal half.
 - **Done when:** the tokenizer works and you have a demonstrated (then removed) dangle.
 
 ### S06 · Iterators and iterator categories
-*[`08_containers.cpp`](../Refreshers/08_containers.cpp) · 30 min*
+*[`08_containers.cpp`](refreshers/08_containers.cpp) · 30 min*
 
 - **Build:** a forward iterator over a fixed array with the required `value_type` /
   `difference_type` / `iterator_category` typedefs; run `std::find` and `std::count`
@@ -364,7 +364,7 @@ below covers the highest-signal half.
 - **Done when:** both error messages (before/after) are captured in comments.
 
 ### S07 · Error-model ADR
-*[`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) · 30 min*
+*[`24_exceptions.cpp`](refreshers/24_exceptions.cpp) · 30 min*
 
 - **Build:** `divide(a, b)` in three flavours — throws, `std::optional<double>`, and a
   `Result<T, E>`-style struct; run 1M failing calls through each and time them.
@@ -375,8 +375,8 @@ below covers the highest-signal half.
 - **Done when:** a ten-line ADR exists, quoting your own measured numbers.
 
 ### S08 · Rule-of-Five audit
-*[`09_move_and_copyelision.cpp`](../Refreshers/09_move_and_copyelision.cpp) ·
-[`07_value_categories.cpp`](../Refreshers/07_value_categories.cpp) · 30 min*
+*[`09_move_and_copyelision.cpp`](refreshers/09_move_and_copyelision.cpp) ·
+[`07_value_categories.cpp`](refreshers/07_value_categories.cpp) · 30 min*
 
 - **Build:** a raw-buffer class starting with only a destructor; add copy ctor, copy
   assignment, move ctor, move assignment; make assignment self-safe; print moved-from
@@ -388,7 +388,7 @@ below covers the highest-signal half.
 - **Done when:** self-assignment and post-move tests pass under ASan.
 
 ### S09 · Inheritance, slicing, `override`/`final`
-*[`16_classes.cpp`](../Refreshers/16_classes.cpp) · 30 min*
+*[`16_classes.cpp`](refreshers/16_classes.cpp) · 30 min*
 
 - **Build:** `Shape` with a virtual destructor and a pure virtual `area()`, two derived
   classes, a `std::vector<std::unique_ptr<Shape>>`; add `override` everywhere and `final`
@@ -400,7 +400,7 @@ below covers the highest-signal half.
 - **Done when:** both the slicing and the destructor bug are reproduced, then fixed.
 
 ### S10 · Operator set for a value type
-*[`02_storage_and_operators.cpp`](../Refreshers/02_storage_and_operators.cpp) · 30 min*
+*[`02_storage_and_operators.cpp`](refreshers/02_storage_and_operators.cpp) · 30 min*
 
 - **Build:** a `Money` type (or `Vec2`) with `+`, `+=`, unary `-`, `operator<=>`, a
   hidden-friend `operator<<`, and `explicit operator bool`; compile with `-Wconversion`.
@@ -411,7 +411,7 @@ below covers the highest-signal half.
 - **Done when:** no narrowing warnings remain and the copy counts are explained.
 
 ### S11 · `optional` / `variant` / `any` triage
-*[`12_modern_utilities.cpp`](../Refreshers/12_modern_utilities.cpp) · 30 min*
+*[`12_modern_utilities.cpp`](refreshers/12_modern_utilities.cpp) · 30 min*
 
 - **Build:** model one config value (`"port"`) with each of the three; a
   `std::vector<std::any>` printer; a `variant`-based config map with `std::visit`.
@@ -422,7 +422,7 @@ below covers the highest-signal half.
 - **Done when:** a three-column decision table tells you which to reach for first.
 
 ### S12 · Strong exception guarantee
-*[`24_exceptions.cpp`](../Refreshers/24_exceptions.cpp) · 30 min*
+*[`24_exceptions.cpp`](refreshers/24_exceptions.cpp) · 30 min*
 
 - **Build:** a fixed-capacity `Stack<T>` whose `push` constructs into a temporary and
   commits by `swap`; a `Throwing` test type that throws on its Nth copy; an invariant
@@ -436,8 +436,8 @@ below covers the highest-signal half.
 ## D — Deep blocks (45–60 minutes)
 
 ### D01 · Vector-lite
-*[`09_move_and_copyelision.cpp`](../Refreshers/09_move_and_copyelision.cpp) ·
-[`08_containers.cpp`](../Refreshers/08_containers.cpp) · 60 min*
+*[`09_move_and_copyelision.cpp`](refreshers/09_move_and_copyelision.cpp) ·
+[`08_containers.cpp`](refreshers/08_containers.cpp) · 60 min*
 
 - **Build:** `size/capacity/reserve/push_back/emplace_back/clear/begin/end`, doubling
   growth, `noexcept` move ctor/assignment, correct destruction of elements.
@@ -449,8 +449,8 @@ below covers the highest-signal half.
 - **Done when:** it works with `std::unique_ptr<int>` as the element type.
 
 ### D02 · Perfect forwarding factory
-*[`09_move_and_copyelision.cpp`](../Refreshers/09_move_and_copyelision.cpp) ·
-[`07_value_categories.cpp`](../Refreshers/07_value_categories.cpp) · 45 min*
+*[`09_move_and_copyelision.cpp`](refreshers/09_move_and_copyelision.cpp) ·
+[`07_value_categories.cpp`](refreshers/07_value_categories.cpp) · 45 min*
 
 - **Build:** `make_widget(Args&&...)` forwarding into a constructor; a pair of overloads
   `f(T)` / `f(T&&)` that log which value category arrived; a `forward_and_log<T>` helper
@@ -464,8 +464,8 @@ below covers the highest-signal half.
   down.
 
 ### D03 · Multi-TU library with target-based CMake
-*[`05_compilation.cpp`](../Refreshers/05_compilation.cpp) ·
-[`30_build_systems_cmake.cpp`](../Refreshers/30_build_systems_cmake.cpp) · 60 min*
+*[`05_compilation.cpp`](refreshers/05_compilation.cpp) ·
+[`30_build_systems_cmake.cpp`](refreshers/30_build_systems_cmake.cpp) · 60 min*
 
 - **Build:** `include/`, `src/`, `app/`, `tests/`; a target-based `CMakeLists.txt` with
   PUBLIC/PRIVATE/INTERFACE include directories, per-target warnings, and both a static and
@@ -477,8 +477,8 @@ below covers the highest-signal half.
 - **Done when:** `nm -C` / `ldd` output shows exactly the symbols you intended to export.
 
 ### D04 · Build matrix and its tradeoffs
-*[`30_build_systems_cmake.cpp`](../Refreshers/30_build_systems_cmake.cpp) ·
-[`27_perf_optimization.cpp`](../Refreshers/27_perf_optimization.cpp) · 60 min*
+*[`30_build_systems_cmake.cpp`](refreshers/30_build_systems_cmake.cpp) ·
+[`27_perf_optimization.cpp`](refreshers/27_perf_optimization.cpp) · 60 min*
 
 - **Build:** CMake presets for `debug`, `release`, `release + ASan/UBSan`,
   `release + LTO`; one small benchmark binary; record runtime and binary size for each.
@@ -489,7 +489,7 @@ below covers the highest-signal half.
 - **Done when:** a four-row table with real numbers and a one-line interpretation each.
 
 ### D05 · Ranges lab
-*[`32_ranges_views.cpp`](../Refreshers/32_ranges_views.cpp) · 45 min*
+*[`32_ranges_views.cpp`](refreshers/32_ranges_views.cpp) · 45 min*
 
 - **Build:** the same pipeline (`filter` → `transform` → `take`) as (a) a hand-written
   loop, (b) eager `std::transform` into a temporary vector, (c) `std::views`; benchmark
@@ -501,8 +501,8 @@ below covers the highest-signal half.
 - **Done when:** three timings are recorded plus a paragraph on when laziness *costs* you.
 
 ### D06 · `constexpr` unit system
-*[`34_type_traits_metaprogramming.cpp`](../Refreshers/34_type_traits_metaprogramming.cpp) ·
-[`03_functions.cpp`](../Refreshers/03_functions.cpp) · 45 min*
+*[`34_type_traits_metaprogramming.cpp`](refreshers/34_type_traits_metaprogramming.cpp) ·
+[`03_functions.cpp`](refreshers/03_functions.cpp) · 45 min*
 
 - **Build:** `Unit<M, S>` with `constexpr` addition (same dimensions only), `*` and `/` that
   add/subtract exponents, so `Meters / Seconds` *is* `MetersPerSecond`; a variable template
@@ -514,8 +514,8 @@ below covers the highest-signal half.
 - **Done when:** three `static_assert`s pass and the dimension error is quoted.
 
 ### D07 · SFINAE → concepts
-*[`11_templates.cpp`](../Refreshers/11_templates.cpp) ·
-[`34_type_traits_metaprogramming.cpp`](../Refreshers/34_type_traits_metaprogramming.cpp) ·
+*[`11_templates.cpp`](refreshers/11_templates.cpp) ·
+[`34_type_traits_metaprogramming.cpp`](refreshers/34_type_traits_metaprogramming.cpp) ·
 45 min*
 
 - **Build:** an `std::enable_if` overload set for integral vs floating point, then the
@@ -529,8 +529,8 @@ below covers the highest-signal half.
   difference.
 
 ### D08 · Pattern re-derivation (Observer, Strategy, CRTP)
-*[`26_design_patterns.cpp`](../Refreshers/26_design_patterns.cpp) ·
-[`17_advanced_oop.cpp`](../Refreshers/17_advanced_oop.cpp) · 60 min*
+*[`26_design_patterns.cpp`](refreshers/26_design_patterns.cpp) ·
+[`17_advanced_oop.cpp`](refreshers/17_advanced_oop.cpp) · 60 min*
 
 - **Build:** an Observer with `std::weak_ptr` observers that unregister on expiry; a
   Strategy-based sorter selecting the comparator at runtime; a CRTP `ObjectCounter` mixin.
@@ -542,8 +542,8 @@ below covers the highest-signal half.
 - **Done when:** the unaided second Observer compiles and passes the same test.
 
 ### D09 · PIMPL, NVI, and a stable interface
-*[`17_advanced_oop.cpp`](../Refreshers/17_advanced_oop.cpp) ·
-[`28_ffi_and_good_practices.cpp`](../Refreshers/28_ffi_and_good_practices.cpp) · 60 min*
+*[`17_advanced_oop.cpp`](refreshers/17_advanced_oop.cpp) ·
+[`28_ffi_and_good_practices.cpp`](refreshers/28_ffi_and_good_practices.cpp) · 60 min*
 
 - **Build:** a public header with `class Impl;` and `std::unique_ptr<Impl>`; an NVI base
   (`public` non-virtual `run()` calling a private/protected virtual `do_run()`); one
@@ -555,8 +555,8 @@ below covers the highest-signal half.
 - **Done when:** the public header is byte-identical while `Impl` grew a member.
 
 ### D10 · Refactor by SRP and DIP
-*[`18_solid.cpp`](../Refreshers/18_solid.cpp) ·
-[`27_perf_optimization.cpp`](../Refreshers/27_perf_optimization.cpp) · 60 min*
+*[`18_solid.cpp`](refreshers/18_solid.cpp) ·
+[`27_perf_optimization.cpp`](refreshers/27_perf_optimization.cpp) · 60 min*
 
 - **Build:** start from a monolithic `process(std::vector<std::string>)` that parses,
   validates, computes and logs; write tests that pin the observable behaviour *first*;
@@ -568,7 +568,7 @@ below covers the highest-signal half.
 - **Done when:** before/after test suites are identical and green with no test edits.
 
 ### D11 · GoogleTest and gmock retrofit
-*[`25_testing.cpp`](../Refreshers/25_testing.cpp) · 45 min*
+*[`25_testing.cpp`](refreshers/25_testing.cpp) · 45 min*
 
 - **Build:** take any earlier drill and add a fixture, a `TEST_P` parameterised suite, one
   death test (or `EXPECT_THROW`), and one gmock-based collaborator; wire it into `ctest`.
@@ -579,7 +579,7 @@ below covers the highest-signal half.
 - **Done when:** `ctest` runs the suite and you have one demonstrated red→green cycle.
 
 ### D12 · C ABI, symbol visibility, versioning
-*[`28_ffi_and_good_practices.cpp`](../Refreshers/28_ffi_and_good_practices.cpp) · 60 min*
+*[`28_ffi_and_good_practices.cpp`](refreshers/28_ffi_and_good_practices.cpp) · 60 min*
 
 - **Build:** an `extern "C"` create/destroy/handle API over a C++ class; build with
   `-fvisibility=hidden` and export only the API; add `get_version_major()`; guard the
@@ -592,7 +592,7 @@ below covers the highest-signal half.
 - **Done when:** the versioned-struct demo works with "old caller, new library".
 
 ### D13 · Expression templates
-*[`23_advanced_templates.cpp`](../Refreshers/23_advanced_templates.cpp) · 60 min*
+*[`23_advanced_templates.cpp`](refreshers/23_advanced_templates.cpp) · 60 min*
 
 - **Build:** a `Vec` with `operator[]`, plus `VecBinaryOp` / `VecScalarOp` expression nodes
   that only evaluate in `operator=`; count element-wise passes.
@@ -604,7 +604,7 @@ below covers the highest-signal half.
   naive chained version.
 
 ### D14 · Cache, false sharing, branches
-*[`29_low_level.cpp`](../Refreshers/29_low_level.cpp) · 60 min*
+*[`29_low_level.cpp`](refreshers/29_low_level.cpp) · 60 min*
 
 - **Build:** an AoS vs SoA loop over 1M elements; two counters in two threads, once as
   adjacent `int`s and once `alignas(64)`; a sum loop over a sorted vs a shuffled array.
@@ -617,7 +617,7 @@ below covers the highest-signal half.
 ## X — Systems blocks (60–90 minutes)
 
 ### X01 · POSIX fd RAII
-*[`19_posix_apis.cpp`](../Refreshers/19_posix_apis.cpp) · 60 min*
+*[`19_posix_apis.cpp`](refreshers/19_posix_apis.cpp) · 60 min*
 
 - **Build:** a move-only `UniqueFd` with `-1` sentinel handling, `std::system_error` on
   failure, and `O_CLOEXEC`; write a temp file and read it back only through the wrapper.
@@ -629,7 +629,7 @@ below covers the highest-signal half.
   loop.
 
 ### X02 · `fork`/`exec` mini-shell
-*[`21_system_calls.cpp`](../Refreshers/21_system_calls.cpp) · 75 min*
+*[`21_system_calls.cpp`](refreshers/21_system_calls.cpp) · 75 min*
 
 - **Build:** a read–tokenise–`fork` loop: child calls `execvp`, parent `waitpid`s and
   reports `WIFEXITED`/`WEXITSTATUS`; support a `cd` builtin that must therefore run in the
@@ -642,8 +642,8 @@ below covers the highest-signal half.
   and `ps` shows no zombies.
 
 ### X03 · `mmap` versus `read()`
-*[`21_system_calls.cpp`](../Refreshers/21_system_calls.cpp) ·
-[`19_posix_apis.cpp`](../Refreshers/19_posix_apis.cpp) · 75 min*
+*[`21_system_calls.cpp`](refreshers/21_system_calls.cpp) ·
+[`19_posix_apis.cpp`](refreshers/19_posix_apis.cpp) · 75 min*
 
 - **Build:** generate a 100 MB file, then checksum it twice — once with `read()` into a
   heap buffer, once with `mmap` over the file and a plain pointer walk; time both.
@@ -654,7 +654,7 @@ below covers the highest-signal half.
 - **Done when:** two timings plus a stated crossover point.
 
 ### X04 · Signals, properly
-*[`21_system_calls.cpp`](../Refreshers/21_system_calls.cpp) · 75 min*
+*[`21_system_calls.cpp`](refreshers/21_system_calls.cpp) · 75 min*
 
 - **Build:** `sigaction` with `SA_SIGINFO` for `SIGINT`, and a `SIGCHLD` handler that reaps
   in a `waitpid(-1, &st, WNOHANG)` loop; a `volatile sig_atomic_t` (or `std::atomic_flag`)
@@ -667,7 +667,7 @@ below covers the highest-signal half.
   `EINTR`.
 
 ### X05 · IPC menu
-*[`22_network_ipc.cpp`](../Refreshers/22_network_ipc.cpp) · 90 min*
+*[`22_network_ipc.cpp`](refreshers/22_network_ipc.cpp) · 90 min*
 
 - **Build:** a working pair for each of: anonymous `pipe`, `FIFO`, `shm_open` + `mmap`,
   POSIX message queue (`mq_open`), and a named semaphore; then a comparison table
@@ -679,7 +679,7 @@ below covers the highest-signal half.
 - **Done when:** five pairs work and the decision table is filled in by you.
 
 ### X06 · Length-prefixed TCP with framing
-*[`22_network_ipc.cpp`](../Refreshers/22_network_ipc.cpp) · 90 min*
+*[`22_network_ipc.cpp`](refreshers/22_network_ipc.cpp) · 90 min*
 
 - **Build:** 4-byte big-endian length prefix, `send_all`/`recv_all` loops that handle
   partial I/O and `EINTR`, `poll()` with a timeout, clean shutdown; a client that sends
@@ -691,7 +691,7 @@ below covers the highest-signal half.
 - **Done when:** frames survive a client that deliberately `send`s 1 byte at a time.
 
 ### X07 · `dlopen` plugin with a versioned C ABI
-*[`28_ffi_and_good_practices.cpp`](../Refreshers/28_ffi_and_good_practices.cpp) · 90 min*
+*[`28_ffi_and_good_practices.cpp`](refreshers/28_ffi_and_good_practices.cpp) · 90 min*
 
 - **Build:** a plugin `.so` exporting a versioned `struct PluginApi { uint32_t struct_size;
   const char* name; int (*run)(void*); }`; a host that `dlopen`s it, validates
@@ -704,8 +704,8 @@ below covers the highest-signal half.
   rejects.
 
 ### X08 · Concurrency hardening
-*[`14_threads.cpp`](../Refreshers/14_threads.cpp) ·
-[`31_advanced_concurrency.cpp`](../Refreshers/31_advanced_concurrency.cpp) · 90 min*
+*[`14_threads.cpp`](refreshers/14_threads.cpp) ·
+[`31_advanced_concurrency.cpp`](refreshers/31_advanced_concurrency.cpp) · 90 min*
 
 - **Build:** a bounded MPMC queue with `std::jthread` workers and `std::stop_token`;
   graceful drain on stop; then run the whole thing under TSan.
@@ -717,7 +717,7 @@ below covers the highest-signal half.
 - **Done when:** TSan is clean and no tasks are lost across 10 runs.
 
 ### X09 · Async composition
-*[`15_async.cpp`](../Refreshers/15_async.cpp) · 75 min*
+*[`15_async.cpp`](refreshers/15_async.cpp) · 75 min*
 
 - **Build:** the same task via `std::async`, via `packaged_task` + `std::thread`, and via
   `promise`/`future`; a tiny `when_all` over `std::vector<std::future<int>>` that rethrows
@@ -730,8 +730,8 @@ below covers the highest-signal half.
 - **Done when:** `when_all` returns every result and propagates exactly one exception.
 
 ### X10 · Platform abstraction for I/O
-*[`19_posix_apis.cpp`](../Refreshers/19_posix_apis.cpp) ·
-[`20_windows_apis.cpp`](../Refreshers/20_windows_apis.cpp) · 75 min*
+*[`19_posix_apis.cpp`](refreshers/19_posix_apis.cpp) ·
+[`20_windows_apis.cpp`](refreshers/20_windows_apis.cpp) · 75 min*
 
 - **Build:** an `IFile` interface with `open/read/write/close`; a POSIX implementation over
   `UniqueFd` (reuse X01); a `#ifdef _WIN32` implementation mapping a `HANDLE`; a factory
@@ -745,7 +745,7 @@ below covers the highest-signal half.
 ## P — Peripheral blocks (90+ minutes)
 
 ### P01 · Coroutine generator
-*[`10_modern_cpp.cpp`](../Refreshers/10_modern_cpp.cpp) · 90 min*
+*[`10_modern_cpp.cpp`](refreshers/10_modern_cpp.cpp) · 90 min*
 
 - **Build:** a `Generator<T>` with a nested `promise_type` (`initial_suspend`,
   `final_suspend`, `yield_value`, `return_object`, `unhandled_exception`), consumed with a
@@ -757,8 +757,8 @@ below covers the highest-signal half.
 - **Done when:** a leak-free generator yields the expected sequence under ASan.
 
 ### P02 · Allocator comparison
-*[`33_allocators_memory.cpp`](../Refreshers/33_allocators_memory.cpp) ·
-[`29_low_level.cpp`](../Refreshers/29_low_level.cpp) · 90 min*
+*[`33_allocators_memory.cpp`](refreshers/33_allocators_memory.cpp) ·
+[`29_low_level.cpp`](refreshers/29_low_level.cpp) · 90 min*
 
 - **Build:** `std::list<int>` (or a `vector` of small nodes) with the default allocator, a
   fixed-size pool, a bump/arena allocator, and `std::pmr::monotonic_buffer_resource`;
@@ -770,7 +770,7 @@ below covers the highest-signal half.
 - **Done when:** a four-row measurement plus a written recommendation.
 
 ### P03 · Package manager trial
-*[`30_build_systems_cmake.cpp`](../Refreshers/30_build_systems_cmake.cpp) · 90 min*
+*[`30_build_systems_cmake.cpp`](refreshers/30_build_systems_cmake.cpp) · 90 min*
 
 - **Build:** add `fmt` (or `spdlog`) to the D03 project through vcpkg **or** Conan; document
   the offline fallback (`FetchContent` or a vendored subtree).
@@ -782,8 +782,8 @@ below covers the highest-signal half.
   steps.
 
 ### P04 · Win32 / MFC skim — **P3, optional**
-*[`20_windows_apis.cpp`](../Refreshers/20_windows_apis.cpp) ·
-[`MFC/`](../Refreshers/MFC) · 90 min*
+*[`20_windows_apis.cpp`](refreshers/20_windows_apis.cpp) ·
+[`MFC/`](refreshers/MFC) · 90 min*
 
 - **Build:** read the Win32 chapter and the `MFC/` tree and write a ten-bullet summary of
   what is genuinely C++ versus what is framework plumbing; add one Win32 call behind
@@ -795,7 +795,7 @@ below covers the highest-signal half.
 - **Done when:** the summary exists and the cross-platform file still builds on Linux.
 
 ### P05 · Property-based tests and a fuzzer
-*[`25_testing.cpp`](../Refreshers/25_testing.cpp) · 90 min*
+*[`25_testing.cpp`](refreshers/25_testing.cpp) · 90 min*
 
 - **Build:** invariant-based tests for the LRU cache — "after `put(k,v)`, `get(k)` returns
   `v`" and "capacity is never exceeded" — driven by a loop of random operations; then a
@@ -868,7 +868,7 @@ Log one line per drill — this is the only artefact that proves fixation:
 
 Rules:
 
-- **D+2 and D+7 re-runs are unaided.** No `Refreshers`, no previous solution. If it does not
+- **D+2 and D+7 re-runs are unaided.** No `refreshers`, no previous solution. If it does not
   compile from memory, that *is* the finding.
 - A drill counts as done only when the "Break" step produced a diagnostic you can explain.
   A green build alone means you typed, not learned.

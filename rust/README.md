@@ -10,12 +10,12 @@ and the original `ideas.txt` (40 senior-scoped Rust challenges).
 
 | File | Contents |
 |------|----------|
-| [`000 --- INDEX.md`](<000 --- INDEX.md>) | **Start here.** The numbered ladder: 62 items, ordered by increasing difficulty, with priority, timebox, state and provenance. |
+| [`000 --- INDEX.md`](<practices/000 --- INDEX.md>) | **Start here.** The numbered ladder: 62 items, ordered by increasing difficulty, with priority, timebox, state and provenance. |
 | [`exercises.md`](exercises.md) | The catalogue behind the ladder: scope and senior signal per item, first pass, follow-ups per role. |
-| [`theory_drills.md`](theory_drills.md) | 55 time-boxed theory drills (15–90 min) mapped one-to-one onto every `Refreshers` chapter, with coverage matrix, six-week schedule and reverse index. |
+| [`theory_drills.md`](theory_drills.md) | 55 time-boxed theory drills (15–90 min) mapped one-to-one onto every `refreshers` chapter, with coverage matrix, six-week schedule and reverse index. |
 | [`practice_plan.md`](practice_plan.md) | The day-by-day 30-day preparation plan (Weeks 1–4). |
 | [`readiness_scorecard.md`](readiness_scorecard.md) | Readiness checklist and status interpretation. |
-| [`verify.sh`](verify.sh) | Builds and tests every numbered crate in ladder order. |
+| [`verify.sh`](practices/verify.sh) | Builds and tests every numbered crate in ladder order. |
 
 ## The numbered ladder
 
@@ -37,13 +37,13 @@ broken directory behind.
 | T8 | 062 | Servers: TCP mailbox |
 
 **28 of 62** are implemented today; the rest are reserved in
-[`../../interviewing/ladder.toml`](../../interviewing/ladder.toml) and listed as `planned` in
+[`../../catalog/ladder.toml`](../catalog/ladder.toml) and listed as `planned` in
 the INDEX. The manifest is the source of truth; the INDEX is generated from it, and
-`python3 interviewing/verify.py` proves the numbers, directories, links and indexes agree.
+`python3 catalog/verify.py` proves the numbers, directories, links and indexes agree.
 
 ```sh
-python3 interviewing/gen_index.py     # regenerate 000 --- INDEX.md
-python3 interviewing/verify.py        # numbering + links + artefact contract
+python3 catalog/gen_index.py     # regenerate 000 --- INDEX.md
+python3 catalog/verify.py        # numbering + links + artefact contract
 ./verify.sh                           # cargo test every numbered crate
 ```
 
@@ -53,7 +53,7 @@ sketch that the crate itself supersedes.
 
 ## How to use
 
-- Start with [`000 --- INDEX.md`](<000 --- INDEX.md>) and work **in number order**; the
+- Start with [`000 --- INDEX.md`](<practices/000 --- INDEX.md>) and work **in number order**; the
   ordering is the curriculum. [`exercises.md`](exercises.md) §D gives a six-item first pass
   if you need a shorter route.
 - When an exercise exposes a theory gap, run the matching drill in
@@ -84,9 +84,9 @@ closes that gap:
   `JoinSet` and cancellation tokens), and chapter 14's quickcheck/criterion coverage is
   drilled until shrinking and `black_box` discipline become habits rather than mentions.
 
-Larger reference projects live in [`../Projects/`](../Projects) (`jwt-auth`,
+Larger reference projects live in [`projects/`](projects) (`jwt-auth`,
 `axum-webserver`, `taskflow`, `kafka-event-processor`, `rust-payment-engine`) and refreshers
-in [`../Refreshers/`](../Refreshers). They are *not* numbered — the ladder is for
+in [`refreshers/`](refreshers). They are *not* numbered — the ladder is for
 interview-sized artefacts you build from scratch.
 
 ## Priority legend

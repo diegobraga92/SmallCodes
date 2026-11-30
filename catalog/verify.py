@@ -7,17 +7,30 @@ Checks
    known ``action`` values, tiers in ascending number order.
 2. Directory mapping in both directions: every ``done`` row has its directory,
    every numbered directory has a row (no orphan directories).
-3. Artefact contract: a Rust item has ``Cargo.toml`` + ``src/main.rs|lib.rs``
-   and at least one ``#[test]``; a C++ item has ``main.cpp`` + ``CMakeLists.txt``.
+3. Artefact contract: a Rust item has ``Cargo.toml`` + ``src/main.rs|lib.rs``;
+   a C++ item has ``main.cpp`` + ``CMakeLists.txt``.
 4. Generated indexes are not stale (same logic as ``gen_index.py --check``).
-5. Relative markdown links in the ladder indexes, ``README.md`` and
-   ``exercises.md`` resolve on disk.
+5. Every relative markdown link in the repo resolves on disk (fenced code blocks
+   and inline code are skipped, so ``[x](auto&&)`` in a snippet is not a link).
+6. Study contract, reported as *quality debt*: a ``README.md`` that answers the
+   four questions below, at least one registered test, no leftover ``TODO`` /
+   ``FIXME``, and a ``// SAFETY:`` note on every ``unsafe``.  ``--strict`` makes
+   that debt fatal -- it is the release gate once the retrofit wave lands.
+
+An item README is expected to carry these sections:
+
+    ## Problem          what is asked, and the input/output shape
+    ## Why this design  the tradeoffs chosen, and the alternatives rejected
+    ## Complexity       time/space per operation, and what it costs
+    ## What breaks      edge cases that a naive implementation gets wrong
 
 Usage
 -----
-    python3 interviewing/verify.py             # human summary
-    python3 interviewing/verify.py --quiet     # only problems
-    python3 interviewing/verify.py --no-build  # skip the artefact contract
+    python3 catalog/verify.py             # human summary
+    python3 catalog/verify.py --quiet     # only problems
+    python3 catalog/verify.py --no-build  # skip the artefact contract
+    python3 catalog/verify.py --strict    # treat quality debt as failure
+    python3 catalog/verify.py --audit     # comment/why density per item
 
 Exit code 0 = clean, 1 = at least one problem.
 """
@@ -27,6 +40,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from pathlib import Path
 from urllib.parse import unquote
 
 import gen_index as gi
@@ -35,6 +49,15 @@ NUM_RE = re.compile(r"^(\d{3}) --- (.+)$")
 SLUG_RE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 ACTIONS = {"move", "refactor", "merge", "new", "dropped"}
 REQUIRED = ("num", "slug", "title", "tier", "prio", "box", "action", "drills")
+
+#: Sections every item README must contain (the study contract).
+README_SECTIONS = ("## Problem", "## Why this design", "## Complexity", "## What breaks")
+
+SOURCE_SUFFIXES = {".rs", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".h"}
+BUILD_PARTS = {"target", "build"}
+MD_SKIP = {".git", "target", "node_modules", "__pycache__", "build"}
+FENCE_RE = re.compile(r"^[ \t]*(?:```|~~~).*?^[ \t]*(?:```|~~~)", re.S | re.M)
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 
 problems: list[str] = []
 notes: list[str] = []
@@ -115,10 +138,11 @@ def check_dirs(meta: dict, lang: str, rows: list[dict]) -> tuple[int, int]:
 
 
 def check_artefact(lang: str, row: dict, d) -> None:
-    """Structure is a hard error; pedagogy (tests, README) is a quality note.
+    """Structure is a hard error; missing tests are a quality note.
 
     An item is either a single crate/program or a *container*: a numbered
     directory that groups several (``054 --- simple_router/{axum,actix}``).
+    README content is checked by ``check_study_contract``.
     """
     where = f"{lang} {row['num']} ({d.name})"
     if lang == "rust":
@@ -148,28 +172,102 @@ def check_artefact(lang: str, row: dict, d) -> None:
             fail(f"{where}: no main.cpp anywhere")
         if not roots and not (d / "CMakeLists.txt").is_file():
             fail(f"{where}: missing CMakeLists.txt")
+
+
+def source_text(d: Path) -> str:
+    """Every hand-written source file under an item, build output excluded."""
+    return "".join(
+        p.read_text(encoding="utf-8", errors="replace")
+        for p in sorted(d.rglob("*"))
+        if p.suffix in SOURCE_SUFFIXES and not BUILD_PARTS & set(p.parts)
+    )
+
+
+def check_study_contract(lang: str, row: dict, d: Path) -> None:
+    """The 'what and why' bar: measured, reported, fatal only under ``--strict``."""
+    where = f"{lang} {row['num']} ({d.name})"
     if not (d / "README.md").is_file():
         quality.append(f"{where}: no README.md")
+    else:
+        text = (d / "README.md").read_text(encoding="utf-8", errors="replace")
+        missing = [h for h in README_SECTIONS if h not in text]
+        if missing:
+            quality.append(f"{where}: README.md lacks {', '.join(missing)}")
+    src = source_text(d)
+    if "TODO" in src or "FIXME" in src:
+        quality.append(f"{where}: TODO/FIXME left in the source")
+    for m in re.finditer(r"\bunsafe\b", src):
+        start = src.rfind("\n", 0, m.start()) + 1
+        end = src.find("\n", m.start())
+        if "SAFETY" not in src[max(0, start - 320): end + 1]:
+            quality.append(f"{where}: `unsafe` without a // SAFETY: note")
+            break
+    if lang == "cpp":
+        cmake = "".join(
+            p.read_text(encoding="utf-8", errors="replace")
+            for p in sorted(d.rglob("CMakeLists.txt"))
+        )
+        if "add_test" not in cmake:
+            quality.append(f"{where}: no add_test() in CMakeLists.txt")
+
+
+def _prose(text: str) -> str:
+    """Drop fenced blocks and inline code: a link there is an example, not a link."""
+    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
 
 
 def check_doc_links(doc: Path) -> None:
     if not doc.is_file():
-        notes.append(f"{doc.relative_to(gi.ROOT)}: not present, link check skipped")
+        fail(f"{doc.relative_to(gi.ROOT)}: missing")
         return
-    text = doc.read_text(encoding="utf-8")
+    text = _prose(doc.read_text(encoding="utf-8"))
     for raw in re.findall(r"\]\((<[^>]+>|[^)#\s]+)", text):
         target = raw[1:-1] if raw.startswith("<") else raw
         target = unquote(target)
-        if target.startswith(("http://", "https://", "mailto:")):
+        if target.startswith(("http://", "https://", "mailto:", "#", "/")):
             continue
-        if not (doc.parent / target).resolve().exists():
+        if not (doc.parent / target).exists():
             fail(f"{doc.relative_to(gi.ROOT)}: broken link -> {target}")
 
 
-def check_links(lang: str, meta: dict) -> None:
-    root = gi.ROOT / meta[f"{lang}_root"]
-    for doc in (root / gi.INDEX_NAME, root / "README.md", root / "exercises.md"):
+def check_all_doc_links() -> int:
+    """Check every markdown file in the repo, not just the three per ladder."""
+    count = 0
+    for doc in sorted(gi.ROOT.rglob("*.md")):
+        if MD_SKIP & set(doc.relative_to(gi.ROOT).parts):
+            continue
         check_doc_links(doc)
+        count += 1
+    return count
+
+
+def audit(lang: str, meta: dict, rows: list[dict]) -> None:
+    """Comment density per live item: makes the study surface visible."""
+    print(f"\n{lang} — comment audit (informational, never fatal)")
+    print(f"  {'item':38s} {'lines':>6} {'cmt':>5} {'why':>4} {'tests':>5} {'doc':>4} {'readme':>6}")
+    for row in rows:
+        d = gi.item_dir(meta, lang, row)
+        if not d.is_dir():
+            continue
+        lines = cmt = why = tests = doc = 0
+        for p in sorted(d.rglob("*")):
+            if p.suffix not in SOURCE_SUFFIXES or BUILD_PARTS & set(p.parts):
+                continue
+            for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                s = line.strip()
+                lines += 1
+                if s.startswith(("//", "/*", "*")):
+                    cmt += 1
+                if s.startswith(("///", "//!")):
+                    doc += 1
+                if re.search(r"\b(why|because|trade-?off|rationale|invariant)\b", s, re.I):
+                    why += 1
+                if "#[test]" in s or "TEST(" in s or "TEST_CASE" in s:
+                    tests += 1
+        readme = "yes" if (d / "README.md").is_file() else "-"
+        print(
+            f"  {d.name:38s} {lines:6d} {cmt:5d} {why:4d} {tests:5d} {doc:4d} {readme:>6}"
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -184,6 +282,11 @@ def main(argv: list[str] | None = None) -> int:
         "--strict",
         action="store_true",
         help="treat missing tests/READMEs as errors (use from Wave 2 onwards)",
+    )
+    ap.add_argument(
+        "--audit",
+        action="store_true",
+        help="print comment/why density per item (informational)",
     )
     args = ap.parse_args(argv)
 
@@ -202,15 +305,18 @@ def main(argv: list[str] | None = None) -> int:
             dirs = live
         else:
             live, dirs = check_dirs(meta, lang, rows)
+            for row in rows:
+                d = gi.item_dir(meta, lang, row)
+                if d.is_dir():
+                    check_study_contract(lang, row, d)
         if live != dirs:
             fail(f"{lang}: {dirs} numbered dirs but {live} matched rows")
-        check_links(lang, meta)
         summary.append(
             f"{lang:<5} {len(rows):>3} rows | {live:>3} done | "
             f"{len(rows) - live:>3} planned"
         )
 
-    check_doc_links(gi.HERE / "README.md")
+    docs = check_all_doc_links()
 
     for lang in gi.LANGS:
         text = gi.render(meta, lang, doc[lang])
@@ -220,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
         elif target.read_text(encoding="utf-8") != text:
             fail(
                 f"{target.relative_to(gi.ROOT)} is stale "
-                "(run `python3 interviewing/gen_index.py`)"
+                "(run `python3 catalog/gen_index.py`)"
             )
 
     if not args.quiet:
@@ -229,13 +335,17 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {line}")
         for note in notes:
             print(f"  note: {note}")
+        print(f"  links: {docs} markdown file(s) checked")
         if quality:
             print(f"  quality debt: {len(quality)} item(s)")
             if args.strict:
                 for q in quality:
                     print(f"    ! {q}")
             else:
-                print("    (run with --strict to list; fixed in Waves 2-6)")
+                print("    (run with --strict to list; cleared by the retrofit wave)")
+    if args.audit:
+        for lang in gi.LANGS:
+            audit(lang, meta, doc[lang])
 
     if args.strict:
         problems.extend(quality)

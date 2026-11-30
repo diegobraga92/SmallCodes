@@ -1,7 +1,7 @@
 # Refreshers Theory Drills — Time-Boxed Exercises
 
 Time-boxed, hands-on drills that map **one-to-one onto every chapter** of
-[`../Refreshers/`](../Refreshers). Where [`exercises.md`](exercises.md) answers
+[`refreshers/`](refreshers). Where [`exercises.md`](exercises.md) answers
 "what would a senior interviewer ask?", this file answers "how do I *fixate* the
 theory?" — each chapter gets at least one drill, and each drill fits a block you
 can actually find in a day.
@@ -26,7 +26,7 @@ if you open the Refreshers file first, you are reading, not fixating.
 
 | Step | Budget | What you do |
 |------|--------|-------------|
-| 1. Recall | first 5 min | Write the signature, the rule, or the answer from memory. `Refreshers` stays closed. |
+| 1. Recall | first 5 min | Write the signature, the rule, or the answer from memory. `refreshers` stays closed. |
 | 2. Build | bulk of the block | Write the code the drill asks for. `cargo clippy -- -D warnings` must pass. |
 | 3. Break | last 5 min | Trigger the failure the chapter warns about — move after use, aliasing bug, `!Send` leak, deadlock, UB under Miri. Keep the diagnostic. |
 | 4. Explain | 5 min, out loud | Semantics, complexity, guarantee, tradeoff — as if asked in a review. |
@@ -34,7 +34,7 @@ if you open the Refreshers file first, you are reading, not fixating.
 
 Rules of the ladder:
 
-- **Close `../Refreshers` first**, then diff against it at the end. Differences are
+- **Close `refreshers` first**, then diff against it at the end. Differences are
   the actual study material.
 - Every drill ends in **something that runs** — a `#[test]` or a `main` with assertions.
 - In Rust the "Break" step is usually a **compile error**: prefer the version the borrow
@@ -108,7 +108,7 @@ below covers the highest-signal half.
 ## W — Warm-up blocks (15 minutes)
 
 ### W01 · Scalars, shadowing, overflow
-*[`00_basics.rs`](../Refreshers/00_basics.rs) · 15 min*
+*[`00_basics.rs`](refreshers/00_basics.rs) · 15 min*
 
 - **Build:** a table of every scalar width (`i8`…`u128`, `f32`/`f64`, `bool`, `char`)
   using `size_of`, `MIN` and `MAX`; a shadowing chain that changes type
@@ -124,8 +124,8 @@ below covers the highest-signal half.
   `overflowing_*`) records the same `255 + 1` four different ways.
 
 ### W02 · `&str`, `String`, `Cow`, UTF-8
-*[`00_basics.rs`](../Refreshers/00_basics.rs) ·
-[`02_stdlib_basics.rs`](../Refreshers/02_stdlib_basics.rs) · 15 min*
+*[`00_basics.rs`](refreshers/00_basics.rs) ·
+[`02_stdlib_basics.rs`](refreshers/02_stdlib_basics.rs) · 15 min*
 
 - **Build:** `fn normalize(input: &str) -> Cow<'_, str>` that returns `Borrowed` when
   the input is already lowercase and `Owned` otherwise; a table of `bytes()`,
@@ -138,7 +138,7 @@ below covers the highest-signal half.
 - **Done when:** you have observed a `Cow::Borrowed` return and quoted the panic.
 
 ### W03 · Moves, `Copy`, `Clone`
-*[`01_ownership.rs`](../Refreshers/01_ownership.rs) · 15 min*
+*[`01_ownership.rs`](refreshers/01_ownership.rs) · 15 min*
 
 - **Build:** `takes_ownership(String)`, `takes_borrow(&String)`,
   `returns_owned(String) -> String`; a `#[derive(Copy, Clone)] struct Meters(u32)`
@@ -153,7 +153,7 @@ below covers the highest-signal half.
   suggestion, and you can say why accepting that suggestion would be the wrong fix here.
 
 ### W04 · Aliasing XOR mutation, NLL
-*[`01_ownership.rs`](../Refreshers/01_ownership.rs) · 15 min*
+*[`01_ownership.rs`](refreshers/01_ownership.rs) · 15 min*
 
 - **Build:** `fn drain_sum(v: &mut Vec<i64>) -> i64` that sums then clears; a case
   needing two mutable halves via `split_at_mut`; an NLL example where
@@ -169,7 +169,7 @@ below covers the highest-signal half.
   `split_at_mut` version compiles without `unsafe`.
 
 ### W05 · Lifetimes: elision and a borrowing struct
-*[`01_ownership.rs`](../Refreshers/01_ownership.rs) · 15 min*
+*[`01_ownership.rs`](refreshers/01_ownership.rs) · 15 min*
 
 - **Build:** `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`;
   `struct TextFinder<'a> { text: &'a str }` with `fn new(text: &'a str) -> Self` and
@@ -183,7 +183,7 @@ below covers the highest-signal half.
 - **Done when:** each elision rule has one line of elided code plus its explicit form.
 
 ### W06 · Stack, heap, `Box`, `Rc<RefCell>`
-*[`03_memory_types.rs`](../Refreshers/03_memory_types.rs) · 15 min*
+*[`03_memory_types.rs`](refreshers/03_memory_types.rs) · 15 min*
 
 - **Build:** a recursive `enum List { Nil, Cons(i32, Box<List>) }`;
   `Rc<RefCell<Vec<i32>>>` shared by two owners, printing `Rc::strong_count` before and
@@ -199,7 +199,7 @@ below covers the highest-signal half.
   the size table is in your notes.
 
 ### W07 · Generics, `impl Trait`, closures as parameters
-*[`04_functions.rs`](../Refreshers/04_functions.rs) · 15 min*
+*[`04_functions.rs`](refreshers/04_functions.rs) · 15 min*
 
 - **Build:** `fn largest<T: PartialOrd + Copy>(items: &[T]) -> Option<T>`;
   `fn apply(f: impl Fn(i32) -> i32, x: i32) -> i32` and the `&dyn Fn(i32) -> i32` twin;
@@ -213,7 +213,7 @@ below covers the highest-signal half.
   `cargo rustc --release -- --emit=llvm-ir` shows two monomorphised copies of `largest`.
 
 ### W08 · Traits, associated types, object safety
-*[`05_traits_generics.rs`](../Refreshers/05_traits_generics.rs) · 15 min*
+*[`05_traits_generics.rs`](refreshers/05_traits_generics.rs) · 15 min*
 
 - **Build:** a `Shape` trait with a required `area` and a default `describe`; an
   `Iterator`-style trait with an associated type next to the same trait with a generic
@@ -228,7 +228,7 @@ below covers the highest-signal half.
 - **Done when:** E0038 is quoted and the `where Self: Sized` fix sits next to it.
 
 ### W09 · `Option`, `Result`, `?` desugaring
-*[`06_error_handling.rs`](../Refreshers/06_error_handling.rs) · 15 min*
+*[`06_error_handling.rs`](refreshers/06_error_handling.rs) · 15 min*
 
 - **Build:** `fn parse_pair(s: &str) -> Result<(u32, u32), PairError>` with
   `PairError: From<ParseIntError>`; a `?` chain over three calls; a
@@ -243,7 +243,7 @@ below covers the highest-signal half.
 - **Done when:** you have written the desugaring by hand and it compiles.
 
 ### W10 · Iterator laziness and its cost
-*[`09_iter_closures.rs`](../Refreshers/09_iter_closures.rs) · 15 min*
+*[`09_iter_closures.rs`](refreshers/09_iter_closures.rs) · 15 min*
 
 - **Build:** the same filter/map/sum pipeline as a `for` loop and as adapters; a custom
   adapter that bumps an `AtomicUsize` in `next()`, proving `map` runs zero times until
@@ -258,7 +258,7 @@ below covers the highest-signal half.
   the E0382 on `count()` is recorded.
 
 ### W11 · `Fn`, `FnMut`, `FnOnce`, `move`
-*[`09_iter_closures.rs`](../Refreshers/09_iter_closures.rs) · 15 min*
+*[`09_iter_closures.rs`](refreshers/09_iter_closures.rs) · 15 min*
 
 - **Build:** three closures — a pure `Fn` (`|x| x + 1`), a `FnMut` counter, an `FnOnce`
   consuming a `String`; `fn call_once<F: FnOnce() -> String>(f: F) -> String`; a `move`
@@ -273,7 +273,7 @@ below covers the highest-signal half.
   pasted with their codes.
 
 ### W12 · Modules, visibility, re-exports
-*[`modules/`](../Refreshers/modules) · 15 min*
+*[`modules/`](refreshers/modules) · 15 min*
 
 - **Build:** recreate the `modules/` layout — a crate root with `pub mod network;` and
   `pub mod utils;`, a `network/mod.rs` holding `pub mod client;`, an inline
@@ -290,7 +290,7 @@ below covers the highest-signal half.
 - **Done when:** the doc tree shows exactly the public surface you intended.
 
 ### W13 · Cargo features, profiles, dependency graph
-*[`10_tools.rs`](../Refreshers/10_tools.rs) · [`play/`](../Refreshers/play) · 15 min*
+*[`10_tools.rs`](refreshers/10_tools.rs) · [`play/`](refreshers/play) · 15 min*
 
 - **Build:** a crate with `[features] default = ["fast"]`, `fast = []`,
   `extra = ["dep:serde"]` and `#[cfg(feature = "extra")]` code; build with
@@ -307,8 +307,8 @@ below covers the highest-signal half.
   size/time delta are in your notes.
 
 ### W14 · clippy, fmt, miri, audit — the tool gauntlet
-*[`10_tools.rs`](../Refreshers/10_tools.rs) ·
-[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) · 15 min*
+*[`10_tools.rs`](refreshers/10_tools.rs) ·
+[`11_unsafe.rs`](refreshers/11_unsafe.rs) · 15 min*
 
 - **Build:** run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`,
   `cargo audit` and `cargo outdated` on one existing crate; fix two real lints
@@ -326,8 +326,8 @@ below covers the highest-signal half.
 ## S — Standard blocks (30 minutes)
 
 ### S01 · Newtype, `Display`, `FromStr`
-*[`00_basics.rs`](../Refreshers/00_basics.rs) ·
-[`05_traits_generics.rs`](../Refreshers/05_traits_generics.rs) · 30 min*
+*[`00_basics.rs`](refreshers/00_basics.rs) ·
+[`05_traits_generics.rs`](refreshers/05_traits_generics.rs) · 30 min*
 
 - **Build:** `struct Email(String)` with a validating `TryFrom<&str>` (the `010 --- newtype_and_tryfrom`
   crate is the starting shape), `impl Display`, `impl FromStr` with a named `type Err`,
@@ -342,7 +342,7 @@ below covers the highest-signal half.
   reason.
 
 ### S02 · Error enum with `thiserror` and a source chain
-*[`15_error_handling_strategies.rs`](../Refreshers/15_error_handling_strategies.rs) · 30 min*
+*[`15_error_handling_strategies.rs`](refreshers/15_error_handling_strategies.rs) · 30 min*
 
 - **Build:** a domain enum with `#[error("...")]` variants, `#[from]` for `io::Error`
   and `ParseIntError`, and one `#[source]` boxed variant; a `?` chain crossing three
@@ -356,8 +356,8 @@ below covers the highest-signal half.
 - **Done when:** the error tree prints all three layers with `{:#}` chaining.
 
 ### S03 · Zero-copy line parser
-*[`02_stdlib_basics.rs`](../Refreshers/02_stdlib_basics.rs) ·
-[`09_iter_closures.rs`](../Refreshers/09_iter_closures.rs) · 30 min*
+*[`02_stdlib_basics.rs`](refreshers/02_stdlib_basics.rs) ·
+[`09_iter_closures.rs`](refreshers/09_iter_closures.rs) · 30 min*
 
 - **Build:** the 19-line `009 --- zero_copy_csv_parser` crate already parses lazily — its 7-line
   `sum_csv_line` uses `split` + `filter` + `try_fold` — but it returns `ParseIntError`,
@@ -377,7 +377,7 @@ below covers the highest-signal half.
   their allocation difference without measuring.
 
 ### S04 · Bounded blocking queue with `Condvar`
-*[`07_concurrency.rs`](../Refreshers/07_concurrency.rs) · 30 min*
+*[`07_concurrency.rs`](refreshers/07_concurrency.rs) · 30 min*
 
 - **Build:** rebuild `BoundedQueue<T>` from memory — `Mutex<VecDeque<T>>` plus two
   `Condvar`s (not-full, not-empty), `push` blocking when full, `pop` blocking when empty —
@@ -392,7 +392,7 @@ below covers the highest-signal half.
   poisoning behaviour is documented.
 
 ### S05 · Iterator adapter with lifetimes
-*[`09_iter_closures.rs`](../Refreshers/09_iter_closures.rs) · 30 min*
+*[`09_iter_closures.rs`](refreshers/09_iter_closures.rs) · 30 min*
 
 - **Build:** `struct Windows<'a, T> { slice: &'a [T], size: usize }` implementing
   `Iterator<Item = &'a [T]>`, plus a `DedupBy` adapter needing
@@ -407,8 +407,8 @@ below covers the highest-signal half.
   `[1,2,3] [2,3,4] [3,4,5] [4,5,6]` and clippy is clean.
 
 ### S06 · Trait-object plugin registry
-*[`05_traits_generics.rs`](../Refreshers/05_traits_generics.rs) ·
-[`16_design_patterns.rs`](../Refreshers/16_design_patterns.rs) · 30 min*
+*[`05_traits_generics.rs`](refreshers/05_traits_generics.rs) ·
+[`16_design_patterns.rs`](refreshers/16_design_patterns.rs) · 30 min*
 
 - **Build:** `trait Plugin { fn name(&self) -> &'static str; fn run(&self, input: &str)
   -> Result<String, PluginError>; }` and a
@@ -424,8 +424,8 @@ below covers the highest-signal half.
   error is quoted.
 
 ### S07 · Generic cache and coherence
-*[`02_stdlib_basics.rs`](../Refreshers/02_stdlib_basics.rs) ·
-[`05_traits_generics.rs`](../Refreshers/05_traits_generics.rs) · 30 min*
+*[`02_stdlib_basics.rs`](refreshers/02_stdlib_basics.rs) ·
+[`05_traits_generics.rs`](refreshers/05_traits_generics.rs) · 30 min*
 
 - **Build:** `struct Cache<K, V> { map: HashMap<K, V>, capacity: usize }` with
   `impl<K: Eq + Hash, V> Cache<K, V>`; a `get_or_insert_with(&mut self, k: K,
@@ -441,7 +441,7 @@ below covers the highest-signal half.
   error is explained in one sentence.
 
 ### S08 · `Arc<Mutex>` vs `Arc<Atomic>` vs `RwLock`, measured
-*[`07_concurrency.rs`](../Refreshers/07_concurrency.rs) · 30 min*
+*[`07_concurrency.rs`](refreshers/07_concurrency.rs) · 30 min*
 
 - **Build:** the same counter as `Arc<Mutex<u64>>`, `Arc<AtomicU64>` with
   `fetch_add(1, Relaxed)`, and a read-mostly `Arc<RwLock<Vec<u64>>>`; 4 threads × 1M
@@ -457,8 +457,8 @@ below covers the highest-signal half.
   recommendation is in your notes.
 
 ### S09 · Tokio tasks: `spawn`, `join!`, `select!`
-*[`08_async.rs`](../Refreshers/08_async.rs) ·
-[`21_tokio_deep_dive.rs`](../Refreshers/21_tokio_deep_dive.rs) · 30 min*
+*[`08_async.rs`](refreshers/08_async.rs) ·
+[`21_tokio_deep_dive.rs`](refreshers/21_tokio_deep_dive.rs) · 30 min*
 
 - **Build:** a `#[tokio::main]` with three tasks — a `tokio::spawn` returning a value,
   `tokio::join!` over two futures, and a `tokio::select!` racing `sleep` against a
@@ -473,8 +473,8 @@ below covers the highest-signal half.
   unsafe to cancel.
 
 ### S10 · `Send` boundaries and guards across `.await`
-*[`08_async.rs`](../Refreshers/08_async.rs) ·
-[`_rust_review.rs`](../Refreshers/_rust_review.rs) §0a · 30 min*
+*[`08_async.rs`](refreshers/08_async.rs) ·
+[`_rust_review.rs`](refreshers/_rust_review.rs) §0a · 30 min*
 
 - **Build:** a `struct Job { id: u64, payload: String }` moved onto another thread; a
   `struct NotSend { rc: Rc<u32> }` you try to send; an async fn taking
@@ -489,7 +489,7 @@ below covers the highest-signal half.
   diff.
 
 ### S11 · The four test kinds
-*[`14_advanced_testing.rs`](../Refreshers/14_advanced_testing.rs) · 30 min*
+*[`14_advanced_testing.rs`](refreshers/14_advanced_testing.rs) · 30 min*
 
 - **Build:** a unit test in `#[cfg(test)] mod tests`, an integration test in
   `tests/api.rs` using only the public API, a doc test in a `///` example, and a
@@ -504,7 +504,7 @@ below covers the highest-signal half.
   deliberately break the code.
 
 ### S12 · Typestate builder with `PhantomData`
-*[`16_design_patterns.rs`](../Refreshers/16_design_patterns.rs) · 30 min*
+*[`16_design_patterns.rs`](refreshers/16_design_patterns.rs) · 30 min*
 
 - **Build:** `struct Connection<S> { state: PhantomData<S>, host: String }` with
   `Connection<Disconnected>::connect(self) -> Result<Connection<Connected>, io::Error>`
@@ -523,8 +523,8 @@ below covers the highest-signal half.
 ## D — Deep blocks (45–60 minutes)
 
 ### D01 · Unsafe-free O(1) LRU
-*[`02_stdlib_basics.rs`](../Refreshers/02_stdlib_basics.rs) ·
-[`16_design_patterns.rs`](../Refreshers/16_design_patterns.rs) · 45–60 min*
+*[`02_stdlib_basics.rs`](refreshers/02_stdlib_basics.rs) ·
+[`16_design_patterns.rs`](refreshers/16_design_patterns.rs) · 45–60 min*
 
 - **Build:** an LRU with `HashMap<K, usize>` plus an intrusive doubly linked list stored in
   a `Vec` and addressed by index (`Option<usize>` links) — O(1) `get`/`put` with no
@@ -540,7 +540,7 @@ below covers the highest-signal half.
   sentence.
 
 ### D02 · Thread pool with graceful shutdown
-*[`07_concurrency.rs`](../Refreshers/07_concurrency.rs) · 45–60 min*
+*[`07_concurrency.rs`](refreshers/07_concurrency.rs) · 45–60 min*
 
 - **Build:** `ThreadPool::execute<F: FnOnce() + Send + 'static>` over
   `mpsc::channel` + `Arc<Mutex<Receiver<Job>>>`, with `Drop` that drops the sender, joins
@@ -557,7 +557,7 @@ below covers the highest-signal half.
   behaviour is documented.
 
 ### D03 · Tokio `JoinSet`, backpressure, cancellation
-*[`21_tokio_deep_dive.rs`](../Refreshers/21_tokio_deep_dive.rs) · 45–60 min*
+*[`21_tokio_deep_dive.rs`](refreshers/21_tokio_deep_dive.rs) · 45–60 min*
 
 - **Build:** a worker pool with a bounded `tokio::sync::mpsc`, a `JoinSet` of N consumer
   tasks, a `Semaphore` gating downstream calls, and a `CancellationToken` (or a `watch`
@@ -573,8 +573,8 @@ below covers the highest-signal half.
   experiment is recorded.
 
 ### D04 · Graceful shutdown service
-*[`19_deployment_production.rs`](../Refreshers/19_deployment_production.rs) ·
-[`21_tokio_deep_dive.rs`](../Refreshers/21_tokio_deep_dive.rs) · 45–60 min*
+*[`19_deployment_production.rs`](refreshers/19_deployment_production.rs) ·
+[`21_tokio_deep_dive.rs`](refreshers/21_tokio_deep_dive.rs) · 45–60 min*
 
 - **Build:** an axum service with a SIGTERM handler (`tokio::signal::unix` behind
   `#[cfg(unix)]`) and a `with_graceful_shutdown` future; in-flight requests drain, a
@@ -588,8 +588,8 @@ below covers the highest-signal half.
 - **Done when:** a scripted run shows accepting → draining → closed in the log, in order.
 
 ### D05 · Typestate job lifecycle
-*[`16_design_patterns.rs`](../Refreshers/16_design_patterns.rs) ·
-[`06_error_handling.rs`](../Refreshers/06_error_handling.rs) · 45–60 min*
+*[`16_design_patterns.rs`](refreshers/16_design_patterns.rs) ·
+[`06_error_handling.rs`](refreshers/06_error_handling.rs) · 45–60 min*
 
 - **Build:** a backup-job state machine as an enum *and* as a typestate
   (`Created → Scanning → Uploading → Verified`, plus `Failed(Error)`), with transitions
@@ -605,8 +605,8 @@ below covers the highest-signal half.
   described.
 
 ### D06 · Sound `unsafe` wrapper
-*[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) ·
-[`03_memory_types.rs`](../Refreshers/03_memory_types.rs) · 45–60 min*
+*[`11_unsafe.rs`](refreshers/11_unsafe.rs) ·
+[`03_memory_types.rs`](refreshers/03_memory_types.rs) · 45–60 min*
 
 - **Build:** `SparseVec<T>` over `Box<[MaybeUninit<T>]>` plus `len`, with
   `push`/`get`/`Drop`; a `# Safety` section on every `unsafe fn`; any
@@ -622,7 +622,7 @@ below covers the highest-signal half.
   broken version violated.
 
 ### D07 · `macro_rules!` with repetition and `tt` munching
-*[`12_macros.rs`](../Refreshers/12_macros.rs) · 45–60 min*
+*[`12_macros.rs`](refreshers/12_macros.rs) · 45–60 min*
 
 - **Build:** `assert_between!(x, 1, 10)`, `map_of! { "a" => 1, "b" => 2 }` (repetition
   with `$(...)*`), and a `tt`-muncher parsing `sum!(1 + 2 * 3)` into a left-associative
@@ -638,7 +638,7 @@ below covers the highest-signal half.
 - **Done when:** all three macros work and the hygiene experiment is documented.
 
 ### D08 · A derive macro you write yourself
-*[`12_macros.rs`](../Refreshers/12_macros.rs) · 45–60 min*
+*[`12_macros.rs`](refreshers/12_macros.rs) · 45–60 min*
 
 - **Build:** a two-crate workspace — `describe-macro` (`proc-macro = true`, `syn` +
   `quote`) implementing `#[derive(Describe)]` that emits
@@ -655,7 +655,7 @@ below covers the highest-signal half.
   explain the E0592 collision you caused.
 
 ### D09 · Axum CRUD, extractors, Tower tests
-*[`13_web_frameworks.rs`](../Refreshers/13_web_frameworks.rs) · 45–60 min*
+*[`13_web_frameworks.rs`](refreshers/13_web_frameworks.rs) · 45–60 min*
 
 - **Build:** a `Router` with `GET/POST/PUT/DELETE`, `State<Arc<AppState>>` over a
   `Mutex<HashMap>`, `Path<u64>`, a `Json<CreateUser>` body, an `AppError` implementing
@@ -673,7 +673,7 @@ below covers the highest-signal half.
   (variant ↔ status) is written down.
 
 ### D10 · SQLx layer with a transaction
-*[`17_database_integration.rs`](../Refreshers/17_database_integration.rs) · 45–60 min*
+*[`17_database_integration.rs`](refreshers/17_database_integration.rs) · 45–60 min*
 
 - **Build:** a `SqlitePool` (or Postgres if available), a migration, `sqlx::query!` /
   `query_as!` compile-time-checked statements, a transfer running two `UPDATE`s inside
@@ -690,7 +690,7 @@ below covers the highest-signal half.
   mode (`cargo sqlx prepare`) is documented.
 
 ### D11 · `tracing` and metrics retrofit
-*[`18_observability.rs`](../Refreshers/18_observability.rs) · 45–60 min*
+*[`18_observability.rs`](refreshers/18_observability.rs) · 45–60 min*
 
 - **Build:** `tracing_subscriber` with `EnvFilter`, `#[instrument(skip(state))]` on a
   handler, a `request_id` span field propagated through a middleware, a counter and a
@@ -706,7 +706,7 @@ below covers the highest-signal half.
   histogram observation sharing a `request_id`.
 
 ### D12 · `clap` CLI with config precedence
-*[`20_cli_applications.rs`](../Refreshers/20_cli_applications.rs) · 45–60 min*
+*[`20_cli_applications.rs`](refreshers/20_cli_applications.rs) · 45–60 min*
 
 - **Build:** a `clap` derive CLI with a subcommand enum (`serve`, `migrate`, `export`),
   `--config`, `--port`, counted `-v`, precedence flag > env > file (`016 --- config_loader` shows
@@ -722,8 +722,8 @@ below covers the highest-signal half.
 - **Done when:** a precedence test matrix and a scripted `--json` run are in your notes.
 
 ### D13 · Benchmarking: dispatch cost and an allocation hotspot
-*[`14_advanced_testing.rs`](../Refreshers/14_advanced_testing.rs) ·
-[`09_iter_closures.rs`](../Refreshers/09_iter_closures.rs) · 45–60 min*
+*[`14_advanced_testing.rs`](refreshers/14_advanced_testing.rs) ·
+[`09_iter_closures.rs`](refreshers/09_iter_closures.rs) · 45–60 min*
 
 - **Build:** criterion benches comparing `fn sum_generic<I: Iterator<Item = u32>>` against
   `&mut dyn Iterator`, and `Vec<Box<dyn Fn()>>` dispatch against a generic visitor, on 1M
@@ -738,7 +738,7 @@ below covers the highest-signal half.
   abstraction that cost nothing measurable.
 
 ### D14 · Deployment artefact
-*[`19_deployment_production.rs`](../Refreshers/19_deployment_production.rs) · 45–60 min*
+*[`19_deployment_production.rs`](refreshers/19_deployment_production.rs) · 45–60 min*
 
 - **Build:** a multi-stage `Dockerfile` (`rust:1-slim` builder → `debian:bookworm-slim`
   runtime, or `cargo build --target x86_64-unknown-linux-musl` for a static binary), a
@@ -756,8 +756,8 @@ below covers the highest-signal half.
 ## X — Systems blocks (60–90 minutes)
 
 ### X01 · Borrow-checker archaeology
-*[`01_ownership.rs`](../Refreshers/01_ownership.rs) ·
-[`03_memory_types.rs`](../Refreshers/03_memory_types.rs) · 60 min*
+*[`01_ownership.rs`](refreshers/01_ownership.rs) ·
+[`03_memory_types.rs`](refreshers/03_memory_types.rs) · 60 min*
 
 - **Build:** one directed graph of 1000 nodes implemented four ways — index links
   (`Vec<Node { edges: Vec<usize> }>`), shared handles (`Rc<RefCell<Node>>`), an arena
@@ -773,8 +773,8 @@ below covers the highest-signal half.
   are listed beside them.
 
 ### X02 · SPSC ring buffer with atomics
-*[`07_concurrency.rs`](../Refreshers/07_concurrency.rs) ·
-[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) · 75 min*
+*[`07_concurrency.rs`](refreshers/07_concurrency.rs) ·
+[`11_unsafe.rs`](refreshers/11_unsafe.rs) · 75 min*
 
 - **Build:** a fixed-capacity SPSC ring over `UnsafeCell<[MaybeUninit<T>; N]>` with
   `AtomicUsize` head/tail, an `Acquire`/`Release` pair per slot handoff, and
@@ -789,7 +789,7 @@ below covers the highest-signal half.
   that make the handoff sound.
 
 ### X03 · Contention migration with measurements
-*[`07_concurrency.rs`](../Refreshers/07_concurrency.rs) · 60 min*
+*[`07_concurrency.rs`](refreshers/07_concurrency.rs) · 60 min*
 
 - **Build:** one counter service in four generations — `Mutex<u64>`, `RwLock<u64>` on a
   90/10 read/write mix, `AtomicU64`, and sharded
@@ -804,7 +804,7 @@ below covers the highest-signal half.
   recommendation exist.
 
 ### X04 · Deadlock and poisoning lab
-*[`07_concurrency.rs`](../Refreshers/07_concurrency.rs) · 60 min*
+*[`07_concurrency.rs`](refreshers/07_concurrency.rs) · 60 min*
 
 - **Build:** two `Mutex<()>`s locked in opposite order by two threads, with a `Barrier`
   between the two locks so the deadlock is deterministic; a watchdog that reports which
@@ -818,8 +818,8 @@ below covers the highest-signal half.
   iterations clean.
 
 ### X05 · Async traps lab
-*[`08_async.rs`](../Refreshers/08_async.rs) ·
-[`21_tokio_deep_dive.rs`](../Refreshers/21_tokio_deep_dive.rs) · 75 min*
+*[`08_async.rs`](refreshers/08_async.rs) ·
+[`21_tokio_deep_dive.rs`](refreshers/21_tokio_deep_dive.rs) · 75 min*
 
 - **Build:** a small tokio service with a bounded channel, a `select!` loop, a
   `spawn_blocking` step for CPU work, a `tokio::time::timeout` around a call that can
@@ -834,7 +834,7 @@ below covers the highest-signal half.
   has a written fix.
 
 ### X06 · Miri deep dive (**nightly**)
-*[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) · 75 min*
+*[`11_unsafe.rs`](refreshers/11_unsafe.rs) · 75 min*
 
 No chapter mentions Miri — that is the point: it tests the claims the chapter makes.
 
@@ -850,8 +850,8 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
 - **Done when:** three distinct UB reports are archived and the fixed version passes Miri.
 
 ### X07 · FFI boundary
-*[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) ·
-[`examples/ffi.rs`](../Refreshers/examples/ffi.rs) · 75 min*
+*[`11_unsafe.rs`](refreshers/11_unsafe.rs) ·
+[`examples/ffi.rs`](refreshers/examples/ffi.rs) · 75 min*
 
 - **Build:** a `cdylib` exporting `#[unsafe(no_mangle)] pub extern "C" fn` versions of
   the `examples/ffi.rs` add/greet/free trio, a hand-written C header, a `catch_unwind`
@@ -867,7 +867,7 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
   demonstrated.
 
 ### X08 · Tokio internals
-*[`21_tokio_deep_dive.rs`](../Refreshers/21_tokio_deep_dive.rs) · 75 min*
+*[`21_tokio_deep_dive.rs`](refreshers/21_tokio_deep_dive.rs) · 75 min*
 
 - **Build:** the same four CPU-heavy tasks on `#[tokio::main]` (multi-thread) and on
   `Builder::new_current_thread().enable_all()`, timed; 32 blocking jobs submitted to
@@ -883,8 +883,8 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
   recorded.
 
 ### X09 · Error strategy refactor
-*[`06_error_handling.rs`](../Refreshers/06_error_handling.rs) ·
-[`15_error_handling_strategies.rs`](../Refreshers/15_error_handling_strategies.rs) · 60 min*
+*[`06_error_handling.rs`](refreshers/06_error_handling.rs) ·
+[`15_error_handling_strategies.rs`](refreshers/15_error_handling_strategies.rs) · 60 min*
 
 - **Build:** take a small binary returning `Box<dyn Error>` everywhere and refactor it to
   a `thiserror` domain enum in the library plus `anyhow::Context` at `main`; write the
@@ -898,8 +898,8 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
 - **Done when:** the refactor diff and the status table are both in your notes.
 
 ### X10 · Cross-platform split
-*[`19_deployment_production.rs`](../Refreshers/19_deployment_production.rs) ·
-[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) · 75 min*
+*[`19_deployment_production.rs`](refreshers/19_deployment_production.rs) ·
+[`11_unsafe.rs`](refreshers/11_unsafe.rs) · 75 min*
 
 - **Build:** a `PlatformFile` abstraction with a `#[cfg(unix)]` module (`FileExt`) and a
   `#[cfg(windows)]` module (`HANDLE` via `windows-sys`, as the `049 --- safe_wrapper_over_ffi` crate does),
@@ -916,8 +916,8 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
 ## P — Peripheral blocks (90+ minutes)
 
 ### P01 · Mini async executor
-*[`08_async.rs`](../Refreshers/08_async.rs) ·
-[`21_tokio_deep_dive.rs`](../Refreshers/21_tokio_deep_dive.rs) · 90+ min*
+*[`08_async.rs`](refreshers/08_async.rs) ·
+[`21_tokio_deep_dive.rs`](refreshers/21_tokio_deep_dive.rs) · 90+ min*
 
 - **Build:** hand-written `Future` impls for `YieldNow` and a `Timer`, a `Waker` built from
   `RawWaker`/`Arc<WakerState>`, and an executor polling a `VecDeque` of tasks that parks
@@ -931,7 +931,7 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
   demonstrated.
 
 ### P02 · Proc-macro crate
-*[`12_macros.rs`](../Refreshers/12_macros.rs) · 90+ min*
+*[`12_macros.rs`](refreshers/12_macros.rs) · 90+ min*
 
 - **Build:** one `proc-macro` crate containing a derive (`#[derive(Describe)]`, reused from
   D08), an attribute macro (`#[timed]` wrapping the function body in `Instant::now()` plus a
@@ -945,7 +945,7 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
 - **Done when:** all three macros work and one `trybuild` compile-fail test is green.
 
 ### P03 · quickcheck and fuzzing
-*[`14_advanced_testing.rs`](../Refreshers/14_advanced_testing.rs) · 90+ min*
+*[`14_advanced_testing.rs`](refreshers/14_advanced_testing.rs) · 90+ min*
 
 - **Build:** `quickcheck` properties for S03's parser (the sum of fields equals the loop
   result; encode/decode round-trips for a TLV frame) with `Arbitrary` generators covering
@@ -960,8 +960,8 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
   kept as a regression test.
 
 ### P04 · Windows and `unsafe` deep dive — **P3, optional**
-*[`03_memory_types.rs`](../Refreshers/03_memory_types.rs) ·
-[`11_unsafe.rs`](../Refreshers/11_unsafe.rs) · 90+ min*
+*[`03_memory_types.rs`](refreshers/03_memory_types.rs) ·
+[`11_unsafe.rs`](refreshers/11_unsafe.rs) · 90+ min*
 
 - **Build:** a `VirtualBuffer` over `VirtualAlloc`/`VirtualFree` with a `# Safety` section,
   a justified `unsafe impl Send`, and a `Drop` that asserts the pointer is non-null;
@@ -975,9 +975,9 @@ No chapter mentions Miri — that is the point: it tests the claims the chapter 
   down.
 
 ### P05 · Axum versus Actix bake-off
-*[`13_web_frameworks.rs`](../Refreshers/13_web_frameworks.rs) ·
-[`examples/axum.rs`](../Refreshers/examples/axum.rs) ·
-[`examples/actix-web.rs`](../Refreshers/examples/actix-web.rs) · 90+ min*
+*[`13_web_frameworks.rs`](refreshers/13_web_frameworks.rs) ·
+[`examples/axum.rs`](refreshers/examples/axum.rs) ·
+[`examples/actix-web.rs`](refreshers/examples/actix-web.rs) · 90+ min*
 
 - **Build:** the same `GET /users/:id` plus `POST /users` plus error mapping in both
   frameworks (`054 --- simple_router/axum` and `054 --- simple_router/actix` are the starting shapes — the
@@ -1058,7 +1058,7 @@ Log one line per drill — this is the only artefact that proves fixation:
 
 Rules:
 
-- **D+2 and D+7 re-runs are unaided.** No `Refreshers`, no previous solution. If it does
+- **D+2 and D+7 re-runs are unaided.** No `refreshers`, no previous solution. If it does
   not compile from memory, that *is* the finding.
 - A drill counts as done only when the "Break" step produced a diagnostic you can explain
   — an error code, a Miri report, a deadlock, a benchmark that lied. A green build alone

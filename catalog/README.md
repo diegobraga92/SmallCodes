@@ -4,8 +4,8 @@ Two **independent** numbered ladders, one per language:
 
 | Ladder | Root | Range | Items |
 |--------|------|-------|-------|
-| Rust | [`rust/interviewing/`](../rust/interviewing) | 001–062 | 62 |
-| C++ | [`cpp/interviewing/`](../cpp/interviewing) | 001–041 | 41 |
+| Rust | [`rust/practices/`](../rust/practices) | 001–062 | 62 |
+| C++ | [`cpp/practices/`](../cpp/practices) | 001–041 | 41 |
 
 They are independent on purpose: `bounded_blocking_queue` is Rust 030 and C++ 022, because
 each language's ladder is ordered by *its own* difficulty curve, and pretending the numbers
@@ -16,21 +16,35 @@ match would force an artificial ordering in one of them.
 | File | Role |
 |------|------|
 | `ladder.toml` | **Single source of truth.** One row per number: `num`, `slug`, `title`, `tier`, `prio`, `box`, `action`, `source`, `drills`. |
-| `gen_index.py` | Renders `<lang>/interviewing/000 --- INDEX.md` from the manifest. `--check` fails if an index is stale. |
+| `gen_index.py` | Renders `<lang>/practices/000 --- INDEX.md` from the manifest. `--check` fails if an index is stale. |
 | `verify.py` | Proves the manifest, the filesystem and the docs agree. |
 
 ```sh
-python3 interviewing/gen_index.py            # regenerate both indexes
-python3 interviewing/gen_index.py --check    # CI-friendly: 0 = in sync
-python3 interviewing/verify.py               # structure + links + index freshness
-python3 interviewing/verify.py --strict      # also demand tests/README per item
+python3 catalog/gen_index.py            # regenerate both indexes
+python3 catalog/gen_index.py --check    # CI-friendly: 0 = in sync
+python3 catalog/verify.py               # structure + links + index freshness
+python3 catalog/verify.py --audit       # comment/why density per item
+python3 catalog/verify.py --strict      # quality debt becomes fatal
 ```
 
 `verify.py` checks: three-digit numbers, contiguous and unique, slug shape, known
 `action`/`prio`, tiers in ascending order, every `done` row has its directory, no orphan
 numbered directories, each item has the artefacts its language needs (`Cargo.toml` +
-`src/main.rs|lib.rs`, or `main.cpp` + `CMakeLists.txt`), every relative link in the INDEX,
-`README.md` and `exercises.md` resolves, and both indexes are up to date.
+`src/main.rs|lib.rs`, or `main.cpp` + `CMakeLists.txt`), every relative markdown link in
+the repo resolves (fenced blocks and inline code are skipped, so `[x](auto&&)` inside a
+snippet is not a link), and both indexes are up to date.
+
+On top of that it reports **quality debt** per item: a `README.md` carrying the four
+sections below, at least one registered test, no stranded `TODO`/`FIXME`, and a
+`// SAFETY:` note on every `unsafe`. Debt is a warning by default and a failure under
+`--strict`:
+
+| README section | Question it must answer |
+|----------------|-------------------------|
+| `## Problem` | what is asked, and the shape of the input/output |
+| `## Why this design` | the tradeoff chosen, the alternatives rejected, and why |
+| `## Complexity` | time and space per operation, and where the constant factors come from |
+| `## What breaks` | the edge cases a naive implementation gets wrong |
 
 ## Conventions
 
@@ -47,21 +61,21 @@ numbered directories, each item has the artefacts its language needs (`Cargo.tom
 - **`action` records provenance**: `move` (lifted and renamed), `refactor` (lifted but the
   code needs work to meet the contract), `merge` (several sources collapse into one
   number), `new` (written from scratch; `source` may name a seed), `dropped`.
-- **`source`** is repo-relative and `;`-separated. It is displayed in the INDEX, so the
-  reader can always see where an item came from or what it was seeded from.
-- **`drills`** are ids from `<lang>/interviewing/theory_drills.md` (`W01`… `P05`). An empty
+- **`source`** is relative to the language root and `;`-separated. It is displayed in the
+  INDEX, so the reader can always see where an item came from or what it was seeded from.
+- **`drills`** are ids from `<lang>/theory_drills.md` (`W01`… `P05`). An empty
   list means "not mapped yet", never "no drill".
 
 ## Adding an item
 
 1. Find or reserve the number in `ladder.toml` (never renumber an existing row).
-2. Create `<lang>/interviewing/NNN --- slug/`.
+2. Create `<lang>/practices/NNN --- slug/`.
    - Rust: `Cargo.toml` with `name = "<slug>"`, `src/main.rs` (or `lib.rs`), at least one
      `#[test]`, a `README.md` with the API sketch and the senior signal.
    - C++: `main.cpp`, a `CMakeLists.txt` with `add_executable` + `add_test`, a `README.md`.
-3. Run `python3 interviewing/gen_index.py && python3 interviewing/verify.py`.
-4. Build it: `./rust/interviewing/verify.sh NNN` or
-   `ctest --test-dir cpp/interviewing/build -R <slug>`.
+3. Run `python3 catalog/gen_index.py && python3 catalog/verify.py`.
+4. Build it: `./rust/practices/verify.sh NNN` or
+   `ctest --test-dir cpp/practices/build -R <slug>`.
 
 Multi-crate items are *containers*: `054 --- simple_router/` holds `axum/` and `actix/`,
 each a standalone crate; the checker recurses into them.
@@ -71,8 +85,15 @@ each a standalone crate; the checker recurses into them.
 - **Wave 0** (tooling, manifest, this file): done.
 - **Wave 1** (Rust renumbering of the 24 existing crates + 2 merges, both indexes, both
   catalogues, C++ umbrella project): done — 28 of 62 Rust items live, 0 of 41 C++.
+- **Wave 1.5a** (layout): `interviewing/` became `practices/`; the reference tracks
+  (`refreshers/`, `projects/`, `examples/`, `algorithms/`) became lowercase siblings at the
+  language root instead of being folded into the ladder; the docs moved up beside them; and
+  this tooling moved to `catalog/`.
+- **Wave 1.5b–h** (study retrofit): the three broken items are fixed first, then the
+  remaining live items get a README, `//!`/`///` documentation and `// why:` comments.
+  `--strict` becomes the release gate at the end of that wave.
 - **Waves 2–6** (implement the reserved numbers, then point the plans and scorecards at
   them): see `ladder.toml` for the exact `planned` set.
 
-`verify.py` reports "quality debt" for items that exist but still lack tests or a README;
-`--strict` turns that into a failure. The debt is expected to reach zero by Wave 6.
+Quality debt is a number until the retrofit clears it; after that `--strict` is the gate
+and the number must stay at zero.

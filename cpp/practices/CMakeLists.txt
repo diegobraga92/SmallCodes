@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.20)
-project(cpp_interview_ladder CXX)
+project(cpp_practice_ladder CXX)
 
 # ---------------------------------------------------------------------------
 # One umbrella project over every numbered item: `NNN --- slug/`.
 #
-#   cmake -S cpp/interviewing -B cpp/interviewing/build
-#   cmake --build cpp/interviewing/build -j
-#   ctest --test-dir cpp/interviewing/build --output-on-failure
+#   cmake -S cpp/practices -B cpp/practices/build
+#   cmake --build cpp/practices/build -j
+#   ctest --test-dir cpp/practices/build --output-on-failure
 #
 # Items are discovered, not listed: a directory named `NNN --- slug` that
 # contains a CMakeLists.txt is picked up automatically, in number order.  A

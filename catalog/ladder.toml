@@ -4,8 +4,8 @@
 #
 # One row per numbered artefact.  The number IS the directory prefix:
 #
-#     rust/interviewing/001 --- fizzbuzz/
-#     cpp/interviewing/001 --- move_semantics_rule_of_five/
+#     rust/practices/001 --- fizzbuzz/
+#     cpp/practices/001 --- move_semantics_rule_of_five/
 #
 # Rules:
 #   * `num` is three digits, unique per language, and never reused once shipped.
@@ -20,18 +20,18 @@
 #       new      = nothing existed; implement from scratch (a `source` may name a seed)
 #       dropped  = number reserved, never to be used
 #   * Whether a directory exists is *derived* (verify.py / gen_index.py), never declared.
-#   * Drill ids refer to `<lang>/interviewing/theory_drills.md`.  An empty list means
+#   * Drill ids refer to `<lang>/theory_drills.md`.  An empty list means
 #     "no drill mapped yet", not "no drill exists".
 #
-# Regenerate the indexes with:  python3 interviewing/gen_index.py
-# Validate the tree with:       python3 interviewing/verify.py
+# Regenerate the indexes with:  python3 catalog/gen_index.py
+# Validate the tree with:       python3 catalog/verify.py
 # ============================================================================
 
 [meta]
 schema = 1
 updated = "2026-11-30"
-rust_root = "rust/interviewing"
-cpp_root = "cpp/interviewing"
+rust_root = "rust/practices"
+cpp_root = "cpp/practices"
 
 # ----------------------------------------------------------------------------
 # Rust — 62 items, 001 (FizzBuzz) ... 062 (TCP mailbox server)
@@ -751,7 +751,7 @@ tier = "T0 value semantics"
 prio = "P1"
 box = "30-45 min"
 action = "new"
-source = "Refreshers/09_move_and_copyelision.cpp"
+source = "refreshers/09_move_and_copyelision.cpp"
 drills = ["S08", "W10"]
 
 [[cpp]]
@@ -762,7 +762,7 @@ tier = "T0 value semantics"
 prio = "P0"
 box = "30-45 min"
 action = "new"
-source = "Examples/Performance/file_raii.cpp;Examples/ffi_raii_inference_handle.cpp"
+source = "examples/Performance/file_raii.cpp;examples/ffi_raii_inference_handle.cpp"
 drills = ["X01", "W10"]
 
 [[cpp]]
@@ -784,7 +784,7 @@ tier = "T0 value semantics"
 prio = "P2"
 box = "30-45 min"
 action = "new"
-source = "Refreshers/24_exceptions.cpp"
+source = "refreshers/24_exceptions.cpp"
 drills = ["S02", "S11"]
 
 [[cpp]]
@@ -795,7 +795,7 @@ tier = "T0 value semantics"
 prio = "P3"
 box = "45-60 min"
 action = "new"
-source = "Examples/Performance/shared_ptr.cpp;Examples/ptr_wrapper.cpp"
+source = "examples/Performance/shared_ptr.cpp;examples/ptr_wrapper.cpp"
 drills = ["W10", "S10"]
 
 [[cpp]]
@@ -806,7 +806,7 @@ tier = "T0 value semantics"
 prio = "P2"
 box = "30-45 min"
 action = "new"
-source = "Refreshers/12_modern_utilities.cpp"
+source = "refreshers/12_modern_utilities.cpp"
 drills = ["S05"]
 
 # --- T1 structures and algorithms -------------------------------------------
@@ -819,7 +819,7 @@ tier = "T1 structures"
 prio = "P1"
 box = "45-60 min"
 action = "new"
-source = "Examples/generic_container.cpp"
+source = "examples/generic_container.cpp"
 drills = ["D01", "S12"]
 
 [[cpp]]
@@ -830,7 +830,7 @@ tier = "T1 structures"
 prio = "P0"
 box = "30-45 min"
 action = "new"
-source = "Refreshers/08_containers.cpp"
+source = "refreshers/08_containers.cpp"
 drills = ["S04"]
 
 [[cpp]]
@@ -841,7 +841,7 @@ tier = "T1 structures"
 prio = "P1"
 box = "40-60 min"
 action = "new"
-source = "Refreshers/08_containers.cpp"
+source = "refreshers/08_containers.cpp"
 drills = ["S04", "S05"]
 
 [[cpp]]
@@ -852,7 +852,7 @@ tier = "T1 structures"
 prio = "P1"
 box = "30-45 min"
 action = "new"
-source = "Examples/circ_buffer.cpp;Examples/Performance/circ_buf_thread_safe.cpp"
+source = "examples/circ_buffer.cpp;examples/Performance/circ_buf_thread_safe.cpp"
 drills = ["S04"]
 
 [[cpp]]
@@ -918,7 +918,7 @@ tier = "T1 structures"
 prio = "P2"
 box = "30-45 min"
 action = "new"
-source = "Examples/file_int_iter.cpp"
+source = "examples/file_int_iter.cpp"
 drills = ["S06"]
 
 # --- T2 abstraction: templates, type erasure, parsing -----------------------
@@ -931,7 +931,7 @@ tier = "T2 abstraction"
 prio = "P2"
 box = "45-60 min"
 action = "new"
-source = "Refreshers/23_advanced_templates.cpp"
+source = "refreshers/23_advanced_templates.cpp"
 drills = ["D02", "S03"]
 
 [[cpp]]
@@ -942,7 +942,7 @@ tier = "T2 abstraction"
 prio = "P2"
 box = "40-60 min"
 action = "new"
-source = "Examples/template_sfinae.cpp"
+source = "examples/template_sfinae.cpp"
 drills = ["D07", "W14"]
 
 [[cpp]]
@@ -953,7 +953,7 @@ tier = "T2 abstraction"
 prio = "P2"
 box = "40-60 min"
 action = "new"
-source = "Examples/factory.cpp;Examples/observer.cpp"
+source = "examples/factory.cpp;examples/observer.cpp"
 drills = ["D08", "D12", "X07"]
 
 [[cpp]]
@@ -977,7 +977,7 @@ tier = "T3 concurrency"
 prio = "P1"
 box = "20-30 min"
 action = "new"
-source = "Refreshers/31_advanced_concurrency.cpp"
+source = "refreshers/31_advanced_concurrency.cpp"
 drills = ["D14", "X08"]
 
 [[cpp]]
@@ -988,7 +988,7 @@ tier = "T3 concurrency"
 prio = "P0"
 box = "45-60 min"
 action = "new"
-source = "Examples/Performance/queue_thread_safe.cpp;Examples/thread_queue.cpp"
+source = "examples/Performance/queue_thread_safe.cpp;examples/thread_queue.cpp"
 drills = ["X08"]
 
 [[cpp]]
@@ -999,7 +999,7 @@ tier = "T3 concurrency"
 prio = "P0"
 box = "45-60 min"
 action = "new"
-source = "Examples/thread_pool.cpp"
+source = "examples/thread_pool.cpp"
 drills = ["D02", "X08"]
 
 [[cpp]]
@@ -1010,7 +1010,7 @@ tier = "T3 concurrency"
 prio = "P1"
 box = "40-60 min"
 action = "new"
-source = "Examples/request_queue.cpp"
+source = "examples/request_queue.cpp"
 drills = ["X08"]
 
 [[cpp]]
@@ -1021,7 +1021,7 @@ tier = "T3 concurrency"
 prio = "P2"
 box = "40-60 min"
 action = "new"
-source = "Examples/observer.cpp;Examples/event_dispatcher.cpp"
+source = "examples/observer.cpp;examples/event_dispatcher.cpp"
 drills = ["D08"]
 
 [[cpp]]
@@ -1032,7 +1032,7 @@ tier = "T3 concurrency"
 prio = "P2"
 box = "45-60 min"
 action = "new"
-source = "Examples/watchdog.cpp;Examples/Performance/monitor_cv_adv.cpp"
+source = "examples/watchdog.cpp;examples/Performance/monitor_cv_adv.cpp"
 drills = ["X08"]
 
 [[cpp]]
@@ -1043,7 +1043,7 @@ tier = "T3 concurrency"
 prio = "P2"
 box = "60+ min"
 action = "new"
-source = "Examples/Performance/spsc_ring_buffer.cpp;Examples/Performance/lockfree_cas.cpp"
+source = "examples/Performance/spsc_ring_buffer.cpp;examples/Performance/lockfree_cas.cpp"
 drills = ["D14", "X08"]
 
 # --- T4 protocols, parsing, resilience ---------------------------------------
@@ -1056,7 +1056,7 @@ tier = "T4 protocols"
 prio = "P0"
 box = "40-60 min"
 action = "new"
-source = "Examples/bin_parser.cpp;Examples/packet_receiver.cpp"
+source = "examples/bin_parser.cpp;examples/packet_receiver.cpp"
 drills = ["W06", "S05"]
 
 [[cpp]]
@@ -1067,7 +1067,7 @@ tier = "T4 protocols"
 prio = "P1"
 box = "45-60 min"
 action = "new"
-source = "Refreshers/22_network_ipc.cpp"
+source = "refreshers/22_network_ipc.cpp"
 drills = ["X06"]
 
 [[cpp]]
@@ -1111,7 +1111,7 @@ tier = "T4 protocols"
 prio = "P1"
 box = "40-60 min"
 action = "new"
-source = "Refreshers/26_design_patterns.cpp"
+source = "refreshers/26_design_patterns.cpp"
 drills = ["W02", "D08"]
 
 # --- T5 memory, allocation, diagnosis ----------------------------------------
@@ -1124,7 +1124,7 @@ tier = "T5 memory"
 prio = "P2"
 box = "45-60 min"
 action = "new"
-source = "Examples/Performance/allocator_arena.cpp;Examples/Performance/allocator_pool.cpp"
+source = "examples/Performance/allocator_arena.cpp;examples/Performance/allocator_pool.cpp"
 drills = ["P02"]
 
 [[cpp]]
@@ -1170,7 +1170,7 @@ tier = "T6 design"
 prio = "P2"
 box = "30-45 min"
 action = "new"
-source = "Refreshers/16_classes.cpp"
+source = "refreshers/16_classes.cpp"
 drills = ["S09", "S10"]
 
 [[cpp]]
@@ -1192,7 +1192,7 @@ tier = "T6 design"
 prio = "P2"
 box = "30-45 min"
 action = "new"
-source = "Refreshers/18_solid.cpp"
+source = "refreshers/18_solid.cpp"
 drills = ["D10", "S07"]
 
 [[cpp]]
@@ -1203,5 +1203,5 @@ tier = "T6 design"
 prio = "P3"
 box = "60+ min"
 action = "new"
-source = "Refreshers/15_async.cpp"
+source = "refreshers/15_async.cpp"
 drills = ["P01", "X09"]
