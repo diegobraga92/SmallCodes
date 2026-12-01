@@ -3,5 +3,8 @@ name = "lru_cache"
 version = "0.1.0"
 edition = "2024"
 
+# No dependencies on purpose: the point of the item is to hand-roll the LRU
+# (HashMap + intrusive list over a slab) instead of delegating to `lru` or
+# `linked-hash-map`.
 [dependencies]
-linked-hash-map = "0.5.6"
+

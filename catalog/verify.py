@@ -53,6 +53,15 @@ REQUIRED = ("num", "slug", "title", "tier", "prio", "box", "action", "drills")
 #: Sections every item README must contain (the study contract).
 README_SECTIONS = ("## Problem", "## Why this design", "## Complexity", "## What breaks")
 
+#: Either a `// SAFETY:` note on the block or a `/// # Safety` doc section on the
+#: function; both are the documented convention, so both count.
+SAFETY_RE = re.compile(r"// SAFETY:|# Safety")
+
+#: Real unsafe syntax only -- `unsafe {`, `unsafe fn`, `unsafe impl`, `unsafe trait`,
+#: `unsafe extern`. The bare word also occurs in prose, which is why the check
+#: skips comment lines.
+UNSAFE_RE = re.compile(r"\bunsafe\s*(?:\{|fn\b|impl\b|trait\b|extern\b)")
+
 SOURCE_SUFFIXES = {".rs", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".h"}
 BUILD_PARTS = {"target", "build"}
 
@@ -216,10 +225,18 @@ def check_study_contract(lang: str, row: dict, d: Path) -> None:
     src = source_text(d)
     if "TODO" in src or "FIXME" in src:
         quality.append(f"{where}: TODO/FIXME left in the source")
-    for m in re.finditer(r"\bunsafe\s*(?:\{|fn\b|impl\b|trait\b)", src):
-        start = src.rfind("\n", 0, m.start()) + 1
-        end = src.find("\n", m.start())
-        if "SAFETY" not in src[max(0, start - 320): end + 1]:
+    # The convention is "a comment directly above the block", so measure lines,
+    # not bytes: five lines of headroom covers a `///` doc comment plus the
+    # `// SAFETY:` paragraph it belongs to.
+    lines = src.splitlines()
+    for i, line in enumerate(lines):
+        # Only real code counts: `unsafe impl` appears in prose in these files,
+        # and a comment explaining safety is not a block that needs one.
+        if line.lstrip().startswith(("//", "*", "/*")):
+            continue
+        if not UNSAFE_RE.search(line):
+            continue
+        if not any(SAFETY_RE.search(prev) for prev in lines[max(0, i - 5): i + 1]):
             quality.append(f"{where}: `unsafe` without a // SAFETY: note")
             break
     if lang == "cpp":

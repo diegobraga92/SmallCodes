@@ -1,6 +1,10 @@
 [package]
-name = "windows_os"
+name = "safe_wrapper_over_ffi"
 version = "0.1.0"
 edition = "2024"
 
+# No dependencies, on purpose. The Win32 functions are declared in this crate
+# (`src/lib.rs`, `mod win`), so the item is about the `extern` contract itself,
+# and it still resolves offline with no registry access.
 [dependencies]
+

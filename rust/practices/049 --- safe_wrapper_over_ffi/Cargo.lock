@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "windows_os"
+name = "safe_wrapper_over_ffi"
 version = "0.1.0"

@@ -12,12 +12,10 @@ filter="${1:-}"
 pass=0; fail=0; skip=0
 log="${TMPDIR:-/tmp}/rust-ladder-test.log"
 
-# Items whose source exists but whose manifest is still incomplete. Both are
-# `action = "refactor"` in ladder.toml and both failed before the renumbering:
-# 049 targets the Windows API only, 057 is a sketch that never declared the
-# dependencies its code uses. Remove a line here when its wave lands.
+# Items whose source exists but whose manifest is still incomplete: 057 is a
+# sketch that never declared the dependencies its code uses (`action = "refactor"`
+# in ladder.toml). Remove a line here when its wave lands.
 declare -A SKIP=(
-    ["049 --- safe_wrapper_over_ffi"]="windows-only API, needs a cfg split"
     ["057 --- sql_backend_endpoint"]="sketch, manifest incomplete"
 )
 
