@@ -65,6 +65,11 @@ UNSAFE_RE = re.compile(r"\bunsafe\s*(?:\{|fn\b|impl\b|trait\b|extern\b)")
 SOURCE_SUFFIXES = {".rs", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".h"}
 BUILD_PARTS = {"target", "build"}
 
+#: A registered test. `#[test]` is the plain case; `#[tokio::test]` and
+#: `#[actix_web::test]` are just as much tests, and missing them made the debt
+#: report claim three tested items were untested.
+TEST_RE = re.compile(r"#\[\s*(?:[A-Za-z_][A-Za-z0-9_]*::)?test\b")
+
 #: Item subdirectories that hold context material -- the other side of an FFI
 #: boundary, an earlier prototype the item supersedes -- rather than the
 #: artefact itself. Never compiled by the item, so never part of its contract,
@@ -181,7 +186,7 @@ def check_artefact(lang: str, row: dict, d) -> None:
                 for p in root.rglob("*.rs")
                 if "target" not in p.parts
             )
-            if "#[test]" not in src:
+            if not TEST_RE.search(src):
                 quality.append(f"{sub}: no #[test] (demo main only)")
     else:
         roots = sorted(
@@ -302,7 +307,7 @@ def audit(lang: str, meta: dict, rows: list[dict]) -> None:
                     doc += 1
                 if re.search(r"\b(why|because|trade-?off|rationale|invariant)\b", s, re.I):
                     why += 1
-                if "#[test]" in s or "TEST(" in s or "TEST_CASE" in s:
+                if TEST_RE.search(s):
                     tests += 1
         readme = "yes" if (d / "README.md").is_file() else "-"
         print(

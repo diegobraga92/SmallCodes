@@ -8,3 +8,8 @@ axum = "0.8.8"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
 tokio = { version = "1.50.0", features = ["full"] }
+
+# `tower::ServiceExt::oneshot` is what lets the router be called as a service in a
+# test -- no socket, no port, no flakiness.
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

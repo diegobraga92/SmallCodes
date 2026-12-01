@@ -94,11 +94,13 @@ each a standalone crate; the checker recurses into them.
   (`refreshers/`, `projects/`, `examples/`, `algorithms/`) became lowercase siblings at the
   language root instead of being folded into the ladder; the docs moved up beside them; and
   this tooling moved to `catalog/`.
-- **Wave 1.5b–h** (study retrofit): the three broken items are fixed first, then the
-  remaining live items get a README, `//!`/`///` documentation and `// why:` comments.
-  `--strict` becomes the release gate at the end of that wave.
+- **Wave 1.5b–h** (study retrofit): done. The three broken items were repaired first (`019` hand-rolled
+  its LRU, `049` grew a portable backend, `057` declared its manifest), then every remaining live
+  item got a README with the four sections, `//!`/`///` documentation and `// why:` notes on the
+  non-obvious decisions, and named tests replacing `println!`-and-`assert` in `main`.
+  `--strict` went from 55 reported problems to zero, so it is now the gate rather than a counter.
 - **Waves 2–6** (implement the reserved numbers, then point the plans and scorecards at
   them): see `ladder.toml` for the exact `planned` set.
 
-Quality debt is a number until the retrofit clears it; after that `--strict` is the gate
-and the number must stay at zero.
+Quality debt is zero and `--strict` is the gate: a new item that ships without a README or a test
+fails verification instead of adding to a number.
