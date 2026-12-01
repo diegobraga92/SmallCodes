@@ -3,7 +3,7 @@
 
 # C++ exercise ladder — 43 numbered programs
 
-**41/43 implemented.** Numbers are permanent: they are assigned by
+**43/43 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -85,14 +85,14 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 038 | [Deduplicator with bounded memory](<038 --- deduplicator_bounded_memory>) | P2 | 30-45 min | done | — | P05 |
 | 039 | [Consistent hashing ring](<039 --- consistent_hashing_ring>) | P2 | 40-60 min | done | — | S04 |
 
-## T6 design — 4 items (2 done)
+## T6 design — 4 items (4 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 040 | [Domain model with enforced invariants](<040 --- domain_model_invariants>) | P2 | 30-45 min | done | seed: `refreshers/16_classes.cpp` | S09, S10 |
 | 041 | [Metrics collector](<041 --- metrics_collector>) | P2 | 30-45 min | done | — | D14, X08 |
-| 042 | Refactor a bad API | P2 | 30-45 min | planned | seed: `refreshers/18_solid.cpp` | D10, S07 |
-| 043 | C++20 coroutine mini-task | P3 | 60+ min | planned | seed: `refreshers/15_async.cpp` | P01, X09 |
+| 042 | [Refactor a bad API](<042 --- refactor_bad_api>) | P2 | 30-45 min | done | seed: `refreshers/18_solid.cpp` | D10, S07 |
+| 043 | [C++20 coroutine mini-task](<043 --- coroutine_mini_task>) | P3 | 60+ min | done | seed: `refreshers/15_async.cpp` | P01, X09 |
 
 ## Planned vs done
 

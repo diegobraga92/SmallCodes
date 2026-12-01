@@ -35,9 +35,9 @@ nothing and leaves no broken directory behind.
 | T5 | 036–039 | Memory, allocation, diagnosis |
 | T6 | 040–043 | Design and senior judgement |
 
-**32 of 43** are implemented today: the ladder is reserved in
-[`../../catalog/ladder.toml`](../catalog/ladder.toml), every other row still reads
-`planned`. The manifest is the source of truth, the INDEX is generated from it, and
+**43 of 43** are implemented today: the manifest in
+[`../../catalog/ladder.toml`](../catalog/ladder.toml) reserves every row and all of them are live.
+The manifest is the source of truth, the INDEX is generated from it, and
 `python3 catalog/verify.py` proves numbers, directories, links and indexes agree.
 
 ```sh
