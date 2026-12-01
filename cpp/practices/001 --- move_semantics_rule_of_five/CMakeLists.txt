@@ -1,0 +1,2 @@
+add_executable(move_semantics_rule_of_five main.cpp)
+add_test(NAME move_semantics_rule_of_five COMMAND move_semantics_rule_of_five --selftest)

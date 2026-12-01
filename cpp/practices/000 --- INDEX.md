@@ -3,7 +3,7 @@
 
 # C++ exercise ladder — 41 numbered programs
 
-**0/41 implemented.** Numbers are permanent: they are assigned by
+**6/41 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -16,16 +16,16 @@ Each item is `<num> --- <slug>/` under `cpp/practices/`. Verify with `cmake --bu
 Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** defer.
 `Drills` are time-boxed theory drills from `theory_drills.md` (empty = not mapped yet).
 
-## T0 value semantics — 6 items (0 done)
+## T0 value semantics — 6 items (6 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
-| 001 | Move semantics and the Rule of Five | P1 | 30-45 min | planned | seed: `refreshers/09_move_and_copyelision.cpp` | S08, W10 |
-| 002 | RAII file descriptor wrapper | P0 | 30-45 min | planned | seed: `examples/Performance/file_raii.cpp`, `examples/ffi_raii_inference_handle.cpp` | X01, W10 |
-| 003 | Scope guard | P2 | 30-45 min | planned | — | S03 |
-| 004 | Safe division with std::expected | P2 | 30-45 min | planned | seed: `refreshers/24_exceptions.cpp` | S02, S11 |
-| 005 | Minimal unique_ptr | P3 | 45-60 min | planned | seed: `examples/Performance/shared_ptr.cpp`, `examples/ptr_wrapper.cpp` | W10, S10 |
-| 006 | Config loader | P2 | 30-45 min | planned | seed: `refreshers/12_modern_utilities.cpp` | S05 |
+| 001 | [Move semantics and the Rule of Five](<001 --- move_semantics_rule_of_five>) | P1 | 30-45 min | done | seed: `refreshers/09_move_and_copyelision.cpp` | S08, W10 |
+| 002 | [RAII file descriptor wrapper](<002 --- raii_file_wrapper>) | P0 | 30-45 min | done | seed: `examples/Performance/file_raii.cpp`, `examples/ffi_raii_inference_handle.cpp` | X01, W10 |
+| 003 | [Scope guard](<003 --- scope_guard>) | P2 | 30-45 min | done | — | S03 |
+| 004 | [Safe division with std::expected](<004 --- safe_division_expected>) | P2 | 30-45 min | done | seed: `refreshers/24_exceptions.cpp` | S02, S11 |
+| 005 | [Minimal unique_ptr](<005 --- minimal_unique_ptr>) | P3 | 45-60 min | done | seed: `examples/Performance/shared_ptr.cpp`, `examples/ptr_wrapper.cpp` | W10, S10 |
+| 006 | [Config loader](<006 --- config_loader>) | P2 | 30-45 min | done | seed: `refreshers/12_modern_utilities.cpp` | S05 |
 
 ## T1 structures — 10 items (0 done)
 
