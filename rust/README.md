@@ -48,8 +48,11 @@ python3 catalog/verify.py        # numbering + links + artefact contract
 ```
 
 Multi-crate items keep their parts as subdirectories: `054 --- simple_router/` holds `axum/`
-and `actix/` side by side, and `056 --- jwt_auth/reference/` holds a non-compiled SQLite/Axum
-sketch that the crate itself supersedes.
+and `actix/` side by side. A `reference/` subdirectory means something different — context
+the item is built *around* but never compiles: `049 --- safe_wrapper_over_ffi/reference/`
+is the C/C++ side of the FFI boundary, `056 --- jwt_auth/reference/` is the SQLite/Axum
+sketch the crate supersedes, and `030`, `054` and `057` keep their original one-file
+prototypes there.
 
 ## How to use
 

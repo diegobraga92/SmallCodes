@@ -52,6 +52,11 @@ sections below, at least one registered test, no stranded `TODO`/`FIXME`, and a
   The spaces are deliberate: the directory reads as a row of the ladder in any file
   listing. They cost nothing: `cargo`, `cmake`, `ctest` and `g++` were all verified to
   handle them, and markdown links use `<...>` targets.
+- **`reference/` is context, not the artefact.** A subdirectory named `reference/` holds
+  material the item is built around but never compiles: the C/C++ side of an FFI boundary,
+  an earlier prototype the crate supersedes. The checker excludes it from the build
+  contract, the test count and the audit, so it can never be mistaken for the thing you are
+  meant to write.
 - **The number is the position in the curriculum**, not a chapter or a source id.
 - **Numbers are permanent.** A withdrawn item keeps its number with `action = "dropped"`;
   nothing renumbers after the fact.

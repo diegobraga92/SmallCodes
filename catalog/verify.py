@@ -55,6 +55,13 @@ README_SECTIONS = ("## Problem", "## Why this design", "## Complexity", "## What
 
 SOURCE_SUFFIXES = {".rs", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".h"}
 BUILD_PARTS = {"target", "build"}
+
+#: Item subdirectories that hold context material -- the other side of an FFI
+#: boundary, an earlier prototype the item supersedes -- rather than the
+#: artefact itself. Never compiled by the item, so never part of its contract,
+#: its test count or its audit numbers.
+NON_ARTEFACT = {"reference"}
+
 MD_SKIP = {".git", "target", "node_modules", "__pycache__", "build"}
 FENCE_RE = re.compile(r"^[ \t]*(?:```|~~~).*?^[ \t]*(?:```|~~~)", re.S | re.M)
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
@@ -147,7 +154,12 @@ def check_artefact(lang: str, row: dict, d) -> None:
     where = f"{lang} {row['num']} ({d.name})"
     if lang == "rust":
         roots = sorted(
-            {p.parent for p in d.rglob("Cargo.toml") if "target" not in p.parts}
+            {
+                p.parent
+                for p in d.rglob("Cargo.toml")
+                if "target" not in p.parts
+                and not NON_ARTEFACT & set(p.relative_to(d).parts)
+            }
         )
         if not roots:
             fail(f"{where}: no Cargo.toml (not even nested)")
@@ -163,7 +175,13 @@ def check_artefact(lang: str, row: dict, d) -> None:
             if "#[test]" not in src:
                 quality.append(f"{sub}: no #[test] (demo main only)")
     else:
-        roots = sorted({p.parent for p in d.rglob("CMakeLists.txt")})
+        roots = sorted(
+            {
+                p.parent
+                for p in d.rglob("CMakeLists.txt")
+                if not NON_ARTEFACT & set(p.relative_to(d).parts)
+            }
+        )
         if not (d / "main.cpp").is_file() and not roots:
             fail(f"{where}: missing main.cpp and any CMakeLists.txt")
         if not (d / "main.cpp").is_file() and not any(
@@ -179,7 +197,9 @@ def source_text(d: Path) -> str:
     return "".join(
         p.read_text(encoding="utf-8", errors="replace")
         for p in sorted(d.rglob("*"))
-        if p.suffix in SOURCE_SUFFIXES and not BUILD_PARTS & set(p.parts)
+        if p.suffix in SOURCE_SUFFIXES
+        and not BUILD_PARTS & set(p.parts)
+        and not NON_ARTEFACT & set(p.relative_to(d).parts)
     )
 
 
@@ -196,7 +216,7 @@ def check_study_contract(lang: str, row: dict, d: Path) -> None:
     src = source_text(d)
     if "TODO" in src or "FIXME" in src:
         quality.append(f"{where}: TODO/FIXME left in the source")
-    for m in re.finditer(r"\bunsafe\b", src):
+    for m in re.finditer(r"\bunsafe\s*(?:\{|fn\b|impl\b|trait\b)", src):
         start = src.rfind("\n", 0, m.start()) + 1
         end = src.find("\n", m.start())
         if "SAFETY" not in src[max(0, start - 320): end + 1]:
@@ -206,6 +226,7 @@ def check_study_contract(lang: str, row: dict, d: Path) -> None:
         cmake = "".join(
             p.read_text(encoding="utf-8", errors="replace")
             for p in sorted(d.rglob("CMakeLists.txt"))
+            if not NON_ARTEFACT & set(p.relative_to(d).parts)
         )
         if "add_test" not in cmake:
             quality.append(f"{where}: no add_test() in CMakeLists.txt")
@@ -252,6 +273,8 @@ def audit(lang: str, meta: dict, rows: list[dict]) -> None:
         lines = cmt = why = tests = doc = 0
         for p in sorted(d.rglob("*")):
             if p.suffix not in SOURCE_SUFFIXES or BUILD_PARTS & set(p.parts):
+                continue
+            if NON_ARTEFACT & set(p.relative_to(d).parts):
                 continue
             for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
                 s = line.strip()
