@@ -3,7 +3,7 @@
 
 # C++ exercise ladder — 43 numbered programs
 
-**37/43 implemented.** Numbers are permanent: they are assigned by
+**39/43 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -76,14 +76,14 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 034 | [Token bucket rate limiter](<034 --- token_bucket_rate_limiter>) | P1 | 30-45 min | done | — | — |
 | 035 | [Circuit breaker](<035 --- circuit_breaker>) | P1 | 40-60 min | done | seed: `refreshers/26_design_patterns.cpp` | W02, D08 |
 
-## T5 memory — 4 items (2 done)
+## T5 memory — 4 items (4 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 036 | [Arena / pool allocator](<036 --- arena_allocator>) | P2 | 45-60 min | done | seed: `examples/Performance/allocator_arena.cpp`, `examples/Performance/allocator_pool.cpp` | P02 |
 | 037 | [Sanitizer debugging (ASan/TSan/UBSan)](<037 --- sanitizer_debugging>) | P1 | 30-45 min | done | — | D14, P05 |
-| 038 | Deduplicator with bounded memory | P2 | 30-45 min | planned | — | P05 |
-| 039 | Consistent hashing ring | P2 | 40-60 min | planned | — | S04 |
+| 038 | [Deduplicator with bounded memory](<038 --- deduplicator_bounded_memory>) | P2 | 30-45 min | done | — | P05 |
+| 039 | [Consistent hashing ring](<039 --- consistent_hashing_ring>) | P2 | 40-60 min | done | — | S04 |
 
 ## T6 design — 4 items (0 done)
 
