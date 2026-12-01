@@ -27,6 +27,8 @@ option(LADDER_SANITIZE "Build with ASan+UBSan (used by 037)" OFF)
 if(LADDER_SANITIZE)
     add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
     add_link_options(-fsanitize=address,undefined)
+    # GCC has no __SANITIZE_UNDEFINED__, so item 037 reads this define to know UBSan is on.
+    add_compile_definitions(LADDER_SANITIZE=1)
 endif()
 
 add_compile_options(-Wall -Wextra -Wpedantic)
