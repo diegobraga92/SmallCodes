@@ -109,7 +109,8 @@ in the version that has to stay readable.
 
 ## Drills
 
-The manifest maps no drill to this row (`drills = []`), so the exercises here are the ones the tests
+[`X08`](../../README.md#x08--concurrency-hardening) (timed, synchronised state under
+TSan) in [§5](../../README.md#5-theory-drills), plus the three exercises the tests here
 already encode — read them as the drill:
 
 - Replace the refill with `duration_cast<milliseconds>` and run the polling test: it fails, which is the

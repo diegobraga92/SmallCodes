@@ -100,12 +100,12 @@ Space is exactly `N * sizeof(T)` plus two indices, allocated at construction and
 
 ## Drills
 
-* `S04` — reimplement the buffer with two indices only (`head_`, `tail_`) and a single
-  "one slot empty" convention; decide what capacity you now really have and why.
-* Make `N` a power of two and check with `-O2 -S` that the modulo became a mask; then explain
-  what happens to that optimisation when `N` is a runtime value.
-* Add a `try_push_bulk(std::span<const T>)` that uses the two runs directly, and measure how
-  many assignments it avoids versus `push` in a loop.
+* [`S04`](../../README.md#s04--container-choice-lab) — reimplement the buffer with two indices
+only (`head_`, `tail_`) and a single "one slot empty" convention; decide what capacity you now
+really have and why. * Make `N` a power of two and check with `-O2 -S` that the modulo became a
+mask; then explain what happens to that optimisation when `N` is a runtime value. * Add a
+`try_push_bulk(std::span<const T>)` that uses the two runs directly, and measure how many
+assignments it avoids versus `push` in a loop.
 
 ## Provenance
 

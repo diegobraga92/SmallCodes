@@ -99,15 +99,15 @@ faster and easier to reason about. The item tests correctness, not throughput �
 
 ## Drills
 
-* `S04` — replace the regex with a hand-written scanner (find `[`, find `]`, split on spaces) and
-  compare against the regex version on the same 300 generated lines; the `format` round trip is
-  the oracle.
-* `S05` — feed the parser a hostile pattern (`(a+)+$`) on a 30-character line and time it;
-  explain why `std::regex`'s backtracking makes that quadratic, and what a DFA-based engine
-  (RE2, `std::regex_constants::optimize` is not one) would do instead.
-* Extend `LogEntry` with an optional structured field (`key=value` pairs after the message) and
-  decide whether the regex should grow or whether the message should be re-parsed with item 017's
-  `split`.
+* [`S04`](../../README.md#s04--container-choice-lab) — replace the regex with a hand-written
+scanner (find `[`, find `]`, split on spaces) and compare against the regex version on the same
+300 generated lines; the `format` round trip is the oracle. *
+[`S05`](../../README.md#s05--string_view-tokenizer) — feed the parser a hostile pattern
+(`(a+)+$`) on a 30-character line and time it; explain why `std::regex`'s backtracking makes
+that quadratic, and what a DFA-based engine (RE2, `std::regex_constants::optimize` is not one)
+would do instead. * Extend `LogEntry` with an optional structured field (`key=value` pairs after
+the message) and decide whether the regex should grow or whether the message should be re-parsed
+with item 017's `split`.
 
 ## Provenance
 

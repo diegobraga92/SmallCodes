@@ -106,11 +106,11 @@ handles that) but for exception safety: a throwing copy leaves the target exactl
 
 ## Drills
 
-* `S12` — grow the container, then delete the `try`/`catch` and run the failing-growth test
-  under ASan to watch the double-free it prevents.
-* `D01` — implement `insert(iterator, const T&)` and `erase(iterator)`; the aliasing rule now
-  applies to an interior position, and `erase` must not throw.
-* Make the growth factor a policy parameter and measure relocations for 1.5x versus 2x.
+* [`S12`](../../README.md#s12--strong-exception-guarantee) — grow the container, then delete the
+`try`/`catch` and run the failing-growth test under ASan to watch the double-free it prevents. *
+[`D01`](../../README.md#d01--vector-lite) — implement `insert(iterator, const T&)` and
+`erase(iterator)`; the aliasing rule now applies to an interior position, and `erase` must not
+throw. * Make the growth factor a policy parameter and measure relocations for 1.5x versus 2x.
 
 ## Provenance
 

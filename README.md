@@ -19,7 +19,7 @@ looking at:
 
 ```
 <lang>/
-├── README.md  exercises.md  theory_drills.md  practice_plan.md  readiness_scorecard.md
+├── README.md  the whole written track (catalogue, drills, plan, scorecard)
 ├── practices/     the numbered ladder: `NNN --- slug/`, one artefact per number
 ├── refreshers/    the chapters the theory drills point back at
 ├── projects/      larger reference applications (Rust)

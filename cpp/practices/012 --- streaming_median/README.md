@@ -90,14 +90,14 @@ grows. Below a few hundred elements the sorted vector is the better answer — t
 
 ## Drills
 
-* `S04` — sliding-window median: heaps cannot delete, so you need lazy deletion (a second
-  `unordered_map` of removed values) or two `std::multiset`s. Implement both and compare what
-  `invariant_holds()` has to check.
-* `S05` — generalise to any quantile `q`. Decide whether the same two-heap structure works for
-  q = 0.9 (it does not stay balanced) and what replaces it.
-* Store `double` values instead of `int` and re-examine the average: no overflow, but
-  `NaN` breaks the partition (`value <= top()` is false for NaN), so decide what the contract
-  should be.
+* [`S04`](../../README.md#s04--container-choice-lab) — sliding-window median: heaps cannot
+delete, so you need lazy deletion (a second `unordered_map` of removed values) or two
+`std::multiset`s. Implement both and compare what `invariant_holds()` has to check. *
+[`S05`](../../README.md#s05--string_view-tokenizer) — generalise to any quantile `q`. Decide
+whether the same two-heap structure works for q = 0.9 (it does not stay balanced) and what
+replaces it. * Store `double` values instead of `int` and re-examine the average: no overflow,
+but `NaN` breaks the partition (`value <= top()` is false for NaN), so decide what the contract
+should be.
 
 ## Provenance
 

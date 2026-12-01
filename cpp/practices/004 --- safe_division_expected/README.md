@@ -59,7 +59,9 @@ enum class DivError { DivideByZero, Overflow };
 
 ## Drills
 
-`S02`, `S11` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S02`](../../README.md#s02--variant--optional-calculator),
+[`S11`](../../README.md#s11--optional--variant--any-triage) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

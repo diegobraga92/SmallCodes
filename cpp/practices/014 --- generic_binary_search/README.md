@@ -105,14 +105,14 @@ the range really is partitioned (`_GLIBCXX_DEBUG` turns a violated precondition 
 
 ## Drills
 
-* `S06` — add `lower_bound` on a *custom* forward iterator wrapper (item 016's type, once it
-  exists) and check that the concepts accept it; then add `operator+`/`operator-` and watch the
-  random-access overload become viable.
-* Write the `upper_bound` / `equal_range` pair on top of this loop and prove
-  `equal_range == [lower_bound, upper_bound)` for 400 random probes; then explain why
-  `std::equal_range` can be written with one extra comparison per iteration instead of two calls.
-* Benchmark `lower_bound` against `std::find` at n = 8, 64, 1024 on a sorted vector and find the
-  crossover; the answer is close enough to n = 8 that "binary search always" is worth doubting.
+* [`S06`](../../README.md#s06--iterators-and-iterator-categories) — add `lower_bound` on a
+*custom* forward iterator wrapper (item 016's type, once it exists) and check that the concepts
+accept it; then add `operator+`/`operator-` and watch the random-access overload become viable.
+* Write the `upper_bound` / `equal_range` pair on top of this loop and prove `equal_range ==
+[lower_bound, upper_bound)` for 400 random probes; then explain why `std::equal_range` can be
+written with one extra comparison per iteration instead of two calls. * Benchmark `lower_bound`
+against `std::find` at n = 8, 64, 1024 on a sorted vector and find the crossover; the answer is
+close enough to n = 8 that "binary search always" is worth doubting.
 
 ## Provenance
 

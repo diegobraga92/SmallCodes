@@ -61,7 +61,7 @@ class Config {
 
 ## Drills
 
-`S05` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S05`](../../README.md#s05--string_view-tokenizer) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

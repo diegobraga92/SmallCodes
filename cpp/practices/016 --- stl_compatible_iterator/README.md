@@ -153,18 +153,19 @@ a 10 GB file costs the same as a 10 KB one.
 
 ## Drills
 
-* `S06` — build the same reader as a *forward* iterator (buffered: read the whole stream into a
-  `vector<int>` first) and watch `std::sort`/`ranges::sort` accept it; then delete the trait block
-  and capture both error messages. The contrast with the single-pass version here is the whole
-  lesson: same output, different category, different allowed algorithms.
-* Delete the four `static_assert`s and add them back one at a time; after each, note which library
-  algorithm starts to compile. `ranges::distance` needs the sentinel, `ranges::max` needs
-  `indirectly_readable`, `views::istream`-style piping needs `input_range`.
-* Replace `std::getline` with a byte-at-a-time `streambuf` scan and measure the difference on a
-  100 MB file. `getline` plus `string_view` parsing is usually faster than a per-character loop
-  because it moves whole blocks; the point is to have the number, not the opinion.
-* Feed the reader a 10 000-digit line and confirm the magnitude bail keeps the accumulator sound
-  (ASan + UBSan, no `-fwrapv`), then remove the bail and watch UBSan report the signed overflow.
+* [`S06`](../../README.md#s06--iterators-and-iterator-categories) — build the same reader as a
+*forward* iterator (buffered: read the whole stream into a `vector<int>` first) and watch
+`std::sort`/`ranges::sort` accept it; then delete the trait block and capture both error
+messages. The contrast with the single-pass version here is the whole lesson: same output,
+different category, different allowed algorithms. * Delete the four `static_assert`s and add
+them back one at a time; after each, note which library algorithm starts to compile.
+`ranges::distance` needs the sentinel, `ranges::max` needs `indirectly_readable`,
+`views::istream`-style piping needs `input_range`. * Replace `std::getline` with a
+byte-at-a-time `streambuf` scan and measure the difference on a 100 MB file. `getline` plus
+`string_view` parsing is usually faster than a per-character loop because it moves whole blocks;
+the point is to have the number, not the opinion. * Feed the reader a 10 000-digit line and
+confirm the magnitude bail keeps the accumulator sound (ASan + UBSan, no `-fwrapv`), then remove
+the bail and watch UBSan report the signed overflow.
 
 ## Provenance
 

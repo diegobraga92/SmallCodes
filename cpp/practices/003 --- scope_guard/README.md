@@ -64,7 +64,7 @@ template <class Action>
 
 ## Drills
 
-`S03` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S03`](../../README.md#s03--lambda-capture-matrix) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

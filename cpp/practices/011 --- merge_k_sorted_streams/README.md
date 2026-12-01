@@ -92,12 +92,12 @@ The comparison count is the real win: merging 32 streams of 40 values takes ~2 h
 
 ## Drills
 
-* `S04` — replace the `priority_queue` with a linear scan over `k` heads and measure the
-  crossover point where the heap stops paying for itself.
-* Merge streams of *records* sorted by a key, so the tiebreak must compare a payload; decide
-  whether equal keys should preserve stream order (stability) or be arbitrary.
-* Add `MergeStream::skip_until(int threshold)` and re-check the laziness assertions: the jump
-  must still pull at most one value per stream.
+* [`S04`](../../README.md#s04--container-choice-lab) — replace the `priority_queue` with a
+linear scan over `k` heads and measure the crossover point where the heap stops paying for
+itself. * Merge streams of *records* sorted by a key, so the tiebreak must compare a payload;
+decide whether equal keys should preserve stream order (stability) or be arbitrary. * Add
+`MergeStream::skip_until(int threshold)` and re-check the laziness assertions: the jump must
+still pull at most one value per stream.
 
 ## Provenance
 

@@ -103,14 +103,15 @@ bounded-memory variant is item 038's problem, and the honest answer there is ske
 
 ## Drills
 
-* `S04` — extend the counter with a `remove(token)` operation and decide what "top K of a sliding
-  window" should mean; measure the heap path against recomputing from scratch every 1000 events.
-* `S06` — replace the `unordered_map` with a sorted `std::vector` of running counts (`lower_bound`
-  to find the slot) and compare on a 40-token vocabulary: the cache behaviour usually beats the
-  hashing on tiny alphabets, and the crossover is the interesting number.
-* Sketch the bounded-memory version: Misra-Gries with `m = k - 1` counters, then argue about the
-  guarantee it gives (over-estimates only, never misses a true top-K) and find a stream where a
-  naive "drop the minimum" window gets it wrong.
+* [`S04`](../../README.md#s04--container-choice-lab) — extend the counter with a `remove(token)`
+operation and decide what "top K of a sliding window" should mean; measure the heap path against
+recomputing from scratch every 1000 events. *
+[`S06`](../../README.md#s06--iterators-and-iterator-categories) — replace the `unordered_map`
+with a sorted `std::vector` of running counts (`lower_bound` to find the slot) and compare on a
+40-token vocabulary: the cache behaviour usually beats the hashing on tiny alphabets, and the
+crossover is the interesting number. * Sketch the bounded-memory version: Misra-Gries with `m =
+k - 1` counters, then argue about the guarantee it gives (over-estimates only, never misses a
+true top-K) and find a stream where a naive "drop the minimum" window gets it wrong.
 
 ## Provenance
 

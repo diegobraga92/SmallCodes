@@ -64,7 +64,8 @@ class Buffer {
 
 ## Drills
 
-`S08`, `W10` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S08`](../../README.md#s08--rule-of-five-audit),
+[`W10`](../../README.md#w10--newdelete-discipline) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

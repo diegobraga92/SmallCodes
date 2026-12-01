@@ -261,7 +261,7 @@ And the three type-level surprises the matrix pins down:
 
 ## Drills
 
-**D07 · SFINAE → concepts** (`cpp/theory_drills.md`), step by step:
+**D07 · SFINAE → concepts** (`cpp/README.md` §5), step by step:
 
 * *Build* the `enable_if` overload set and the identical API with concepts: `ladder::legacy::scale`
   and `ladder::modern::scale`, plus the `requires`-expression concept for "has `.size()` and

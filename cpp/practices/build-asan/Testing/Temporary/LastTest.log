@@ -1,0 +1,691 @@
+Start testing: Dec 01 15:25 -03
+----------------------------------------------------------
+1/43 Testing: move_semantics_rule_of_five
+1/43 Test: move_semantics_rule_of_five
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/001 --- move_semantics_rule_of_five/move_semantics_rule_of_five" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/001 --- move_semantics_rule_of_five
+"move_semantics_rule_of_five" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"move_semantics_rule_of_five" end time: Dec 01 15:25 -03
+"move_semantics_rule_of_five" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/43 Testing: raii_file_wrapper
+2/43 Test: raii_file_wrapper
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/002 --- raii_file_wrapper/raii_file_wrapper" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/002 --- raii_file_wrapper
+"raii_file_wrapper" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"raii_file_wrapper" end time: Dec 01 15:25 -03
+"raii_file_wrapper" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/43 Testing: scope_guard
+3/43 Test: scope_guard
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/003 --- scope_guard/scope_guard" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/003 --- scope_guard
+"scope_guard" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"scope_guard" end time: Dec 01 15:25 -03
+"scope_guard" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/43 Testing: safe_division_expected
+4/43 Test: safe_division_expected
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/004 --- safe_division_expected/safe_division_expected" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/004 --- safe_division_expected
+"safe_division_expected" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"safe_division_expected" end time: Dec 01 15:25 -03
+"safe_division_expected" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/43 Testing: minimal_unique_ptr
+5/43 Test: minimal_unique_ptr
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/005 --- minimal_unique_ptr/minimal_unique_ptr" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/005 --- minimal_unique_ptr
+"minimal_unique_ptr" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"minimal_unique_ptr" end time: Dec 01 15:25 -03
+"minimal_unique_ptr" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/43 Testing: config_loader
+6/43 Test: config_loader
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/006 --- config_loader/config_loader" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/006 --- config_loader
+"config_loader" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"config_loader" end time: Dec 01 15:25 -03
+"config_loader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/43 Testing: dynamic_vector_lite
+7/43 Test: dynamic_vector_lite
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/007 --- dynamic_vector_lite/dynamic_vector_lite" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/007 --- dynamic_vector_lite
+"dynamic_vector_lite" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"dynamic_vector_lite" end time: Dec 01 15:25 -03
+"dynamic_vector_lite" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/43 Testing: lru_cache
+8/43 Test: lru_cache
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/008 --- lru_cache/lru_cache" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/008 --- lru_cache
+"lru_cache" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lru_cache" end time: Dec 01 15:25 -03
+"lru_cache" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/43 Testing: ttl_kv_store
+9/43 Test: ttl_kv_store
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/009 --- ttl_kv_store/ttl_kv_store" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/009 --- ttl_kv_store
+"ttl_kv_store" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ttl_kv_store" end time: Dec 01 15:25 -03
+"ttl_kv_store" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/43 Testing: ring_buffer
+10/43 Test: ring_buffer
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/010 --- ring_buffer/ring_buffer" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/010 --- ring_buffer
+"ring_buffer" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"ring_buffer" end time: Dec 01 15:25 -03
+"ring_buffer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/43 Testing: merge_k_sorted_streams
+11/43 Test: merge_k_sorted_streams
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/011 --- merge_k_sorted_streams/merge_k_sorted_streams" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/011 --- merge_k_sorted_streams
+"merge_k_sorted_streams" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"merge_k_sorted_streams" end time: Dec 01 15:25 -03
+"merge_k_sorted_streams" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/43 Testing: streaming_median
+12/43 Test: streaming_median
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/012 --- streaming_median/streaming_median" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/012 --- streaming_median
+"streaming_median" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   2.06 sec
+----------------------------------------------------------
+Test Passed.
+"streaming_median" end time: Dec 01 15:25 -03
+"streaming_median" time elapsed: 00:00:02
+----------------------------------------------------------
+
+13/43 Testing: top_k_frequent
+13/43 Test: top_k_frequent
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/013 --- top_k_frequent/top_k_frequent" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/013 --- top_k_frequent
+"top_k_frequent" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"top_k_frequent" end time: Dec 01 15:25 -03
+"top_k_frequent" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/43 Testing: generic_binary_search
+14/43 Test: generic_binary_search
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/014 --- generic_binary_search/generic_binary_search" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/014 --- generic_binary_search
+"generic_binary_search" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"generic_binary_search" end time: Dec 01 15:25 -03
+"generic_binary_search" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/43 Testing: flatten_nested_vector
+15/43 Test: flatten_nested_vector
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/015 --- flatten_nested_vector/flatten_nested_vector" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/015 --- flatten_nested_vector
+"flatten_nested_vector" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"flatten_nested_vector" end time: Dec 01 15:25 -03
+"flatten_nested_vector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/43 Testing: stl_compatible_iterator
+16/43 Test: stl_compatible_iterator
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/016 --- stl_compatible_iterator/stl_compatible_iterator" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/016 --- stl_compatible_iterator
+"stl_compatible_iterator" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"stl_compatible_iterator" end time: Dec 01 15:25 -03
+"stl_compatible_iterator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/43 Testing: string_view_pitfalls
+17/43 Test: string_view_pitfalls
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/017 --- string_view_pitfalls/string_view_pitfalls" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/017 --- string_view_pitfalls
+"string_view_pitfalls" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"string_view_pitfalls" end time: Dec 01 15:25 -03
+"string_view_pitfalls" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/43 Testing: regex_log_parser
+18/43 Test: regex_log_parser
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/018 --- regex_log_parser/regex_log_parser" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/018 --- regex_log_parser
+"regex_log_parser" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"regex_log_parser" end time: Dec 01 15:25 -03
+"regex_log_parser" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/43 Testing: type_erasure_mini_function
+19/43 Test: type_erasure_mini_function
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/019 --- type_erasure_mini_function/type_erasure_mini_function" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/019 --- type_erasure_mini_function
+"type_erasure_mini_function" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"type_erasure_mini_function" end time: Dec 01 15:25 -03
+"type_erasure_mini_function" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/43 Testing: sfinae_to_concepts
+20/43 Test: sfinae_to_concepts
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/020 --- sfinae_to_concepts/sfinae_to_concepts" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/020 --- sfinae_to_concepts
+"sfinae_to_concepts" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"sfinae_to_concepts" end time: Dec 01 15:25 -03
+"sfinae_to_concepts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/43 Testing: plugin_system_interfaces
+21/43 Test: plugin_system_interfaces
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/021 --- plugin_system_interfaces/plugin_system_interfaces" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/021 --- plugin_system_interfaces
+"plugin_system_interfaces" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"plugin_system_interfaces" end time: Dec 01 15:25 -03
+"plugin_system_interfaces" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/43 Testing: expression_evaluator
+22/43 Test: expression_evaluator
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/022 --- expression_evaluator/expression_evaluator" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/022 --- expression_evaluator
+"expression_evaluator" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"expression_evaluator" end time: Dec 01 15:25 -03
+"expression_evaluator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/43 Testing: threadsafe_counter
+23/43 Test: threadsafe_counter
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/023 --- threadsafe_counter/threadsafe_counter" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/023 --- threadsafe_counter
+"threadsafe_counter" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"threadsafe_counter" end time: Dec 01 15:25 -03
+"threadsafe_counter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/43 Testing: bounded_blocking_queue
+24/43 Test: bounded_blocking_queue
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/024 --- bounded_blocking_queue/bounded_blocking_queue" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/024 --- bounded_blocking_queue
+"bounded_blocking_queue" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"bounded_blocking_queue" end time: Dec 01 15:25 -03
+"bounded_blocking_queue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/43 Testing: thread_pool
+25/43 Test: thread_pool
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/025 --- thread_pool/thread_pool" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/025 --- thread_pool
+"thread_pool" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"thread_pool" end time: Dec 01 15:25 -03
+"thread_pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/43 Testing: producer_consumer
+26/43 Test: producer_consumer
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/026 --- producer_consumer/producer_consumer" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/026 --- producer_consumer
+"producer_consumer" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all producer_consumer tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"producer_consumer" end time: Dec 01 15:25 -03
+"producer_consumer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/43 Testing: event_bus_observer
+27/43 Test: event_bus_observer
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/027 --- event_bus_observer/event_bus_observer" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/027 --- event_bus_observer
+"event_bus_observer" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all event_bus_observer tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"event_bus_observer" end time: Dec 01 15:25 -03
+"event_bus_observer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/43 Testing: timer_heap_scheduler
+28/43 Test: timer_heap_scheduler
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/028 --- timer_heap_scheduler/timer_heap_scheduler" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/028 --- timer_heap_scheduler
+"timer_heap_scheduler" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all timer_heap_scheduler tests passed
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"timer_heap_scheduler" end time: Dec 01 15:25 -03
+"timer_heap_scheduler" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/43 Testing: lockfree_spsc_queue
+29/43 Test: lockfree_spsc_queue
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/029 --- lockfree_spsc_queue/lockfree_spsc_queue" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/029 --- lockfree_spsc_queue
+"lockfree_spsc_queue" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all lockfree_spsc_queue tests passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"lockfree_spsc_queue" end time: Dec 01 15:25 -03
+"lockfree_spsc_queue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/43 Testing: tlv_binary_protocol
+30/43 Test: tlv_binary_protocol
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/030 --- tlv_binary_protocol/tlv_binary_protocol" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/030 --- tlv_binary_protocol
+"tlv_binary_protocol" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all tlv_binary_protocol tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tlv_binary_protocol" end time: Dec 01 15:25 -03
+"tlv_binary_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/43 Testing: length_prefixed_tcp_framing
+31/43 Test: length_prefixed_tcp_framing
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/031 --- length_prefixed_tcp_framing/length_prefixed_tcp_framing" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/031 --- length_prefixed_tcp_framing
+"length_prefixed_tcp_framing" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all length_prefixed_tcp_framing tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"length_prefixed_tcp_framing" end time: Dec 01 15:25 -03
+"length_prefixed_tcp_framing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/43 Testing: backup_manifest_diff
+32/43 Test: backup_manifest_diff
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/032 --- backup_manifest_diff/backup_manifest_diff" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/032 --- backup_manifest_diff
+"backup_manifest_diff" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+all backup_manifest_diff tests passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"backup_manifest_diff" end time: Dec 01 15:25 -03
+"backup_manifest_diff" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/43 Testing: retry_backoff_jitter
+33/43 Test: retry_backoff_jitter
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/033 --- retry_backoff_jitter/retry_backoff_jitter" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/033 --- retry_backoff_jitter
+"retry_backoff_jitter" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"retry_backoff_jitter" end time: Dec 01 15:25 -03
+"retry_backoff_jitter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/43 Testing: token_bucket_rate_limiter
+34/43 Test: token_bucket_rate_limiter
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/034 --- token_bucket_rate_limiter/token_bucket_rate_limiter" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/034 --- token_bucket_rate_limiter
+"token_bucket_rate_limiter" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"token_bucket_rate_limiter" end time: Dec 01 15:25 -03
+"token_bucket_rate_limiter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/43 Testing: circuit_breaker
+35/43 Test: circuit_breaker
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/035 --- circuit_breaker/circuit_breaker" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/035 --- circuit_breaker
+"circuit_breaker" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"circuit_breaker" end time: Dec 01 15:25 -03
+"circuit_breaker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/43 Testing: arena_allocator
+36/43 Test: arena_allocator
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/036 --- arena_allocator/arena_allocator" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/036 --- arena_allocator
+"arena_allocator" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"arena_allocator" end time: Dec 01 15:25 -03
+"arena_allocator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/43 Testing: sanitizer_debugging
+37/43 Test: sanitizer_debugging
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/037 --- sanitizer_debugging/sanitizer_debugging" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/037 --- sanitizer_debugging
+"sanitizer_debugging" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"sanitizer_debugging" end time: Dec 01 15:25 -03
+"sanitizer_debugging" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/43 Testing: deduplicator_bounded_memory
+38/43 Test: deduplicator_bounded_memory
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/038 --- deduplicator_bounded_memory/deduplicator_bounded_memory" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/038 --- deduplicator_bounded_memory
+"deduplicator_bounded_memory" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"deduplicator_bounded_memory" end time: Dec 01 15:25 -03
+"deduplicator_bounded_memory" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/43 Testing: consistent_hashing_ring
+39/43 Test: consistent_hashing_ring
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/039 --- consistent_hashing_ring/consistent_hashing_ring" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/039 --- consistent_hashing_ring
+"consistent_hashing_ring" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"consistent_hashing_ring" end time: Dec 01 15:25 -03
+"consistent_hashing_ring" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/43 Testing: domain_model_invariants
+40/43 Test: domain_model_invariants
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/040 --- domain_model_invariants/domain_model_invariants" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/040 --- domain_model_invariants
+"domain_model_invariants" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"domain_model_invariants" end time: Dec 01 15:25 -03
+"domain_model_invariants" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/43 Testing: metrics_collector
+41/43 Test: metrics_collector
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/041 --- metrics_collector/metrics_collector" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/041 --- metrics_collector
+"metrics_collector" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"metrics_collector" end time: Dec 01 15:25 -03
+"metrics_collector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/43 Testing: refactor_bad_api
+42/43 Test: refactor_bad_api
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/042 --- refactor_bad_api/refactor_bad_api" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/042 --- refactor_bad_api
+"refactor_bad_api" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"refactor_bad_api" end time: Dec 01 15:25 -03
+"refactor_bad_api" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/43 Testing: coroutine_mini_task
+43/43 Test: coroutine_mini_task
+Command: "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/043 --- coroutine_mini_task/coroutine_mini_task" "--selftest"
+Directory: /home/diego/dev/SmallCodes/cpp/practices/build-asan/build/043 --- coroutine_mini_task
+"coroutine_mini_task" start time: Dec 01 15:25 -03
+Output:
+----------------------------------------------------------
+ok: 0 failure(s)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"coroutine_mini_task" end time: Dec 01 15:25 -03
+"coroutine_mini_task" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 01 15:25 -03

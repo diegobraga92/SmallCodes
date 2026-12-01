@@ -69,7 +69,8 @@ class File {
 
 ## Drills
 
-`X01`, `W10` in [`../../theory_drills.md`](../../theory_drills.md).
+[`X01`](../../README.md#x01--posix-fd-raii), [`W10`](../../README.md#w10--newdelete-discipline)
+in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

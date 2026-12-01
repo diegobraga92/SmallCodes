@@ -91,13 +91,13 @@ Copying a `std::string` per field is the baseline this replaces: for a line spli
 
 ## Drills
 
-* `S04` — put the lifetime rule into the type system: write a wrapper that ties a view to its
-  owner's lifetime (`struct Borrowed { std::string owner; std::string_view view; }`) and show
-  which bugs it prevents and which it only makes harder to write.
-* `S05` — extend `FieldStore` to parse `key=value` lines into fields using `split` + `parse_int`,
-  then measure allocations by overriding `operator new`.
-* Rewrite `trim`/`split` for UTF-8 and explain why byte-wise trimming is still correct for
-  ASCII-only separators but not for whitespace in general.
+* [`S04`](../../README.md#s04--container-choice-lab) — put the lifetime rule into the type
+system: write a wrapper that ties a view to its owner's lifetime (`struct Borrowed { std::string
+owner; std::string_view view; }`) and show which bugs it prevents and which it only makes harder
+to write. * [`S05`](../../README.md#s05--string_view-tokenizer) — extend `FieldStore` to parse
+`key=value` lines into fields using `split` + `parse_int`, then measure allocations by
+overriding `operator new`. * Rewrite `trim`/`split` for UTF-8 and explain why byte-wise trimming
+is still correct for ASCII-only separators but not for whitespace in general.
 
 ## Provenance
 

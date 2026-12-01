@@ -135,17 +135,17 @@ The deep case does not change the asymptotics, only the failure mode: both walks
 
 ## Drills
 
-* `D14` — build an AoS `vector<Record>` and a SoA `vector<int>` layout for the same 1M values, iterate
-  both, and measure. Then re-run the same loop through a `views::join` over 64-row chunks and
-  explain why the flatten is a *layout* decision, not just a convenience one (this is the argument
-  `std::flat_map`/`flat_set` formalise for sorted containers).
-* `S04` — measure `flatten_reserved` vs `flatten_push_back` for 10, 1 000 and 1 000 000 elements and
-  plot copies/allocations against n; the crossover where "don't bother reserving" stops being true
-  is much earlier than most people guess.
-* Take the `Tracked` type from `main.cpp` and add `noexcept` to its move constructor; re-run the
-  naive flatten and explain the changed copy/move ratio in one sentence.
-* Replace `views::join` with a hand-written iterator pair (item 016) and compare: the view is
-  shorter, the iterators are more predictable in a debugger.
+* [`D14`](../../README.md#d14--cache-false-sharing-branches) — build an AoS `vector<Record>` and
+a SoA `vector<int>` layout for the same 1M values, iterate both, and measure. Then re-run the
+same loop through a `views::join` over 64-row chunks and explain why the flatten is a *layout*
+decision, not just a convenience one (this is the argument `std::flat_map`/`flat_set` formalise
+for sorted containers). * [`S04`](../../README.md#s04--container-choice-lab) — measure
+`flatten_reserved` vs `flatten_push_back` for 10, 1 000 and 1 000 000 elements and plot
+copies/allocations against n; the crossover where "don't bother reserving" stops being true is
+much earlier than most people guess. * Take the `Tracked` type from `main.cpp` and add
+`noexcept` to its move constructor; re-run the naive flatten and explain the changed copy/move
+ratio in one sentence. * Replace `views::join` with a hand-written iterator pair (item 016) and
+compare: the view is shorter, the iterators are more predictable in a debugger.
 
 ## Provenance
 

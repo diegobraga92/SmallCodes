@@ -1,0 +1,260 @@
+[
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/001 --- move_semantics_rule_of_five",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/move_semantics_rule_of_five.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/001 --- move_semantics_rule_of_five/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/001 --- move_semantics_rule_of_five/main.cpp",
+  "output": "build/001 --- move_semantics_rule_of_five/CMakeFiles/move_semantics_rule_of_five.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/002 --- raii_file_wrapper",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/raii_file_wrapper.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/002 --- raii_file_wrapper/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/002 --- raii_file_wrapper/main.cpp",
+  "output": "build/002 --- raii_file_wrapper/CMakeFiles/raii_file_wrapper.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/003 --- scope_guard",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/scope_guard.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/003 --- scope_guard/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/003 --- scope_guard/main.cpp",
+  "output": "build/003 --- scope_guard/CMakeFiles/scope_guard.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/004 --- safe_division_expected",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/safe_division_expected.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/004 --- safe_division_expected/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/004 --- safe_division_expected/main.cpp",
+  "output": "build/004 --- safe_division_expected/CMakeFiles/safe_division_expected.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/005 --- minimal_unique_ptr",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/minimal_unique_ptr.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/005 --- minimal_unique_ptr/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/005 --- minimal_unique_ptr/main.cpp",
+  "output": "build/005 --- minimal_unique_ptr/CMakeFiles/minimal_unique_ptr.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/006 --- config_loader",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/config_loader.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/006 --- config_loader/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/006 --- config_loader/main.cpp",
+  "output": "build/006 --- config_loader/CMakeFiles/config_loader.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/007 --- dynamic_vector_lite",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/dynamic_vector_lite.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/007 --- dynamic_vector_lite/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/007 --- dynamic_vector_lite/main.cpp",
+  "output": "build/007 --- dynamic_vector_lite/CMakeFiles/dynamic_vector_lite.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/008 --- lru_cache",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/lru_cache.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/008 --- lru_cache/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/008 --- lru_cache/main.cpp",
+  "output": "build/008 --- lru_cache/CMakeFiles/lru_cache.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/009 --- ttl_kv_store",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/ttl_kv_store.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/009 --- ttl_kv_store/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/009 --- ttl_kv_store/main.cpp",
+  "output": "build/009 --- ttl_kv_store/CMakeFiles/ttl_kv_store.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/010 --- ring_buffer",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/ring_buffer.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/010 --- ring_buffer/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/010 --- ring_buffer/main.cpp",
+  "output": "build/010 --- ring_buffer/CMakeFiles/ring_buffer.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/011 --- merge_k_sorted_streams",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/merge_k_sorted_streams.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/011 --- merge_k_sorted_streams/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/011 --- merge_k_sorted_streams/main.cpp",
+  "output": "build/011 --- merge_k_sorted_streams/CMakeFiles/merge_k_sorted_streams.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/012 --- streaming_median",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/streaming_median.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/012 --- streaming_median/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/012 --- streaming_median/main.cpp",
+  "output": "build/012 --- streaming_median/CMakeFiles/streaming_median.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/013 --- top_k_frequent",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/top_k_frequent.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/013 --- top_k_frequent/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/013 --- top_k_frequent/main.cpp",
+  "output": "build/013 --- top_k_frequent/CMakeFiles/top_k_frequent.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/014 --- generic_binary_search",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/generic_binary_search.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/014 --- generic_binary_search/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/014 --- generic_binary_search/main.cpp",
+  "output": "build/014 --- generic_binary_search/CMakeFiles/generic_binary_search.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/015 --- flatten_nested_vector",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/flatten_nested_vector.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/015 --- flatten_nested_vector/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/015 --- flatten_nested_vector/main.cpp",
+  "output": "build/015 --- flatten_nested_vector/CMakeFiles/flatten_nested_vector.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/016 --- stl_compatible_iterator",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/stl_compatible_iterator.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/016 --- stl_compatible_iterator/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/016 --- stl_compatible_iterator/main.cpp",
+  "output": "build/016 --- stl_compatible_iterator/CMakeFiles/stl_compatible_iterator.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/017 --- string_view_pitfalls",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/string_view_pitfalls.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/017 --- string_view_pitfalls/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/017 --- string_view_pitfalls/main.cpp",
+  "output": "build/017 --- string_view_pitfalls/CMakeFiles/string_view_pitfalls.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/018 --- regex_log_parser",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/regex_log_parser.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/018 --- regex_log_parser/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/018 --- regex_log_parser/main.cpp",
+  "output": "build/018 --- regex_log_parser/CMakeFiles/regex_log_parser.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/019 --- type_erasure_mini_function",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/type_erasure_mini_function.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/019 --- type_erasure_mini_function/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/019 --- type_erasure_mini_function/main.cpp",
+  "output": "build/019 --- type_erasure_mini_function/CMakeFiles/type_erasure_mini_function.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/020 --- sfinae_to_concepts",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/sfinae_to_concepts.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/020 --- sfinae_to_concepts/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/020 --- sfinae_to_concepts/main.cpp",
+  "output": "build/020 --- sfinae_to_concepts/CMakeFiles/sfinae_to_concepts.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/021 --- plugin_system_interfaces",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/plugin_system_interfaces.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/021 --- plugin_system_interfaces/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/021 --- plugin_system_interfaces/main.cpp",
+  "output": "build/021 --- plugin_system_interfaces/CMakeFiles/plugin_system_interfaces.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/022 --- expression_evaluator",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/expression_evaluator.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/022 --- expression_evaluator/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/022 --- expression_evaluator/main.cpp",
+  "output": "build/022 --- expression_evaluator/CMakeFiles/expression_evaluator.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/023 --- threadsafe_counter",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/threadsafe_counter.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/023 --- threadsafe_counter/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/023 --- threadsafe_counter/main.cpp",
+  "output": "build/023 --- threadsafe_counter/CMakeFiles/threadsafe_counter.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/024 --- bounded_blocking_queue",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/bounded_blocking_queue.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/024 --- bounded_blocking_queue/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/024 --- bounded_blocking_queue/main.cpp",
+  "output": "build/024 --- bounded_blocking_queue/CMakeFiles/bounded_blocking_queue.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/025 --- thread_pool",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/thread_pool.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/025 --- thread_pool/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/025 --- thread_pool/main.cpp",
+  "output": "build/025 --- thread_pool/CMakeFiles/thread_pool.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/026 --- producer_consumer",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/producer_consumer.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/026 --- producer_consumer/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/026 --- producer_consumer/main.cpp",
+  "output": "build/026 --- producer_consumer/CMakeFiles/producer_consumer.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/027 --- event_bus_observer",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/event_bus_observer.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/027 --- event_bus_observer/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/027 --- event_bus_observer/main.cpp",
+  "output": "build/027 --- event_bus_observer/CMakeFiles/event_bus_observer.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/028 --- timer_heap_scheduler",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/timer_heap_scheduler.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/028 --- timer_heap_scheduler/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/028 --- timer_heap_scheduler/main.cpp",
+  "output": "build/028 --- timer_heap_scheduler/CMakeFiles/timer_heap_scheduler.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/029 --- lockfree_spsc_queue",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/lockfree_spsc_queue.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/029 --- lockfree_spsc_queue/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/029 --- lockfree_spsc_queue/main.cpp",
+  "output": "build/029 --- lockfree_spsc_queue/CMakeFiles/lockfree_spsc_queue.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/030 --- tlv_binary_protocol",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/tlv_binary_protocol.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/030 --- tlv_binary_protocol/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/030 --- tlv_binary_protocol/main.cpp",
+  "output": "build/030 --- tlv_binary_protocol/CMakeFiles/tlv_binary_protocol.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/031 --- length_prefixed_tcp_framing",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/length_prefixed_tcp_framing.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/031 --- length_prefixed_tcp_framing/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/031 --- length_prefixed_tcp_framing/main.cpp",
+  "output": "build/031 --- length_prefixed_tcp_framing/CMakeFiles/length_prefixed_tcp_framing.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/032 --- backup_manifest_diff",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/backup_manifest_diff.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/032 --- backup_manifest_diff/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/032 --- backup_manifest_diff/main.cpp",
+  "output": "build/032 --- backup_manifest_diff/CMakeFiles/backup_manifest_diff.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/033 --- retry_backoff_jitter",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/retry_backoff_jitter.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/033 --- retry_backoff_jitter/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/033 --- retry_backoff_jitter/main.cpp",
+  "output": "build/033 --- retry_backoff_jitter/CMakeFiles/retry_backoff_jitter.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/034 --- token_bucket_rate_limiter",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/token_bucket_rate_limiter.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/034 --- token_bucket_rate_limiter/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/034 --- token_bucket_rate_limiter/main.cpp",
+  "output": "build/034 --- token_bucket_rate_limiter/CMakeFiles/token_bucket_rate_limiter.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/035 --- circuit_breaker",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/circuit_breaker.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/035 --- circuit_breaker/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/035 --- circuit_breaker/main.cpp",
+  "output": "build/035 --- circuit_breaker/CMakeFiles/circuit_breaker.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/036 --- arena_allocator",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/arena_allocator.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/036 --- arena_allocator/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/036 --- arena_allocator/main.cpp",
+  "output": "build/036 --- arena_allocator/CMakeFiles/arena_allocator.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/037 --- sanitizer_debugging",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/sanitizer_debugging.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/037 --- sanitizer_debugging/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/037 --- sanitizer_debugging/main.cpp",
+  "output": "build/037 --- sanitizer_debugging/CMakeFiles/sanitizer_debugging.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/038 --- deduplicator_bounded_memory",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/deduplicator_bounded_memory.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/038 --- deduplicator_bounded_memory/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/038 --- deduplicator_bounded_memory/main.cpp",
+  "output": "build/038 --- deduplicator_bounded_memory/CMakeFiles/deduplicator_bounded_memory.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/039 --- consistent_hashing_ring",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/consistent_hashing_ring.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/039 --- consistent_hashing_ring/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/039 --- consistent_hashing_ring/main.cpp",
+  "output": "build/039 --- consistent_hashing_ring/CMakeFiles/consistent_hashing_ring.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/040 --- domain_model_invariants",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/domain_model_invariants.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/040 --- domain_model_invariants/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/040 --- domain_model_invariants/main.cpp",
+  "output": "build/040 --- domain_model_invariants/CMakeFiles/domain_model_invariants.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/041 --- metrics_collector",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/metrics_collector.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/041 --- metrics_collector/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/041 --- metrics_collector/main.cpp",
+  "output": "build/041 --- metrics_collector/CMakeFiles/metrics_collector.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/042 --- refactor_bad_api",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/refactor_bad_api.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/042 --- refactor_bad_api/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/042 --- refactor_bad_api/main.cpp",
+  "output": "build/042 --- refactor_bad_api/CMakeFiles/refactor_bad_api.dir/main.cpp.o"
+},
+{
+  "directory": "/home/diego/dev/SmallCodes/cpp/practices/build-asan/build/043 --- coroutine_mini_task",
+  "command": "/usr/bin/c++ -DLADDER_SANITIZE=1  -g -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -o CMakeFiles/coroutine_mini_task.dir/main.cpp.o -c \"/home/diego/dev/SmallCodes/cpp/practices/043 --- coroutine_mini_task/main.cpp\"",
+  "file": "/home/diego/dev/SmallCodes/cpp/practices/043 --- coroutine_mini_task/main.cpp",
+  "output": "build/043 --- coroutine_mini_task/CMakeFiles/coroutine_mini_task.dir/main.cpp.o"
+}
+]

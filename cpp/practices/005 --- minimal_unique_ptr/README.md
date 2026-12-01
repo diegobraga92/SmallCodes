@@ -69,7 +69,9 @@ class UniquePtr {
 
 ## Drills
 
-`W10`, `S10` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W10`](../../README.md#w10--newdelete-discipline),
+[`S10`](../../README.md#s10--operator-set-for-a-value-type) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

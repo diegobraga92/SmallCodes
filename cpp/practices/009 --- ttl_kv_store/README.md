@@ -109,12 +109,12 @@ Space is O(n) for the map plus O(n) for the index; each stored entry contributes
 
 ## Drills
 
-* `S04` — swap the `multimap` index for a `std::priority_queue` of deadlines and work out what
-  breaks on overwrite and erase (this is the classic lazy-deletion heap problem).
-* `S05` — attach a `TtlStore` to the LRU cache (`008`): which policy wins when a key is both
-  least-recent *and* expired? Write the invariant that settles it.
-* Add `touch(key, Duration)` to extend a TTL, then verify with `ManualClock` that extending does
-  not create a second index row.
+* [`S04`](../../README.md#s04--container-choice-lab) — swap the `multimap` index for a
+`std::priority_queue` of deadlines and work out what breaks on overwrite and erase (this is the
+classic lazy-deletion heap problem). * [`S05`](../../README.md#s05--string_view-tokenizer) —
+attach a `TtlStore` to the LRU cache (`008`): which policy wins when a key is both least-recent
+*and* expired? Write the invariant that settles it. * Add `touch(key, Duration)` to extend a
+TTL, then verify with `ManualClock` that extending does not create a second index row.
 
 ## Provenance
 

@@ -108,12 +108,11 @@ operations is O(n) on a pathological hash or during a rehash, as for any unorder
 
 ## Drills
 
-* `S04` — replace the `unordered_map` index with a second `std::list` and measure how many
-  operations stop being O(1).
-* Add `resize(std::size_t new_capacity)` and decide what shrinking must evict — then write the
-  invariant checks that prove it.
-* Make the threat concrete: delete the `try`/`catch` around `index_.emplace`, use a hash that
-  throws on the second call, and watch `invariant_holds()` fail.
+* [`S04`](../../README.md#s04--container-choice-lab) — replace the `unordered_map` index with a
+second `std::list` and measure how many operations stop being O(1). * Add `resize(std::size_t
+new_capacity)` and decide what shrinking must evict — then write the invariant checks that prove
+it. * Make the threat concrete: delete the `try`/`catch` around `index_.emplace`, use a hash
+that throws on the second call, and watch `invariant_holds()` fail.
 
 ## Provenance
 
