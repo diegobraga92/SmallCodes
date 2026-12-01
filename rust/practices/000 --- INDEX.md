@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**54/62 implemented.** Numbers are permanent: they are assigned by
+**55/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -88,11 +88,11 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 046 | [Versioned API payload handling](<046 --- versioned_api_payload>) | P1 | 40-60 min | done | — | S06 |
 | 047 | [HTTP client trait with a mock](<047 --- http_client_abstraction>) | P1 | 30-45 min | done | — | S06 |
 
-## T5 unsafe — 2 items (1 done)
+## T5 unsafe — 2 items (2 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
-| 048 | Lock-free SPSC queue | P2 | 60+ min | planned | — | X02, X06 |
+| 048 | [Lock-free SPSC queue](<048 --- lockfree_spsc_queue>) | P2 | 60+ min | done | — | X02, X06 |
 | 049 | [Safe wrapper around an unsafe OS API](<049 --- safe_wrapper_over_ffi>) | P2 | 30-45 min | done | from `windows_os` | D06, X07, X10, P04 |
 
 ## T6 async — 4 items (1 done)
