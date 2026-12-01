@@ -3,7 +3,7 @@
 
 # C++ exercise ladder — 43 numbered programs
 
-**32/43 implemented.** Numbers are permanent: they are assigned by
+**35/43 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -65,16 +65,16 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 028 | [Timer heap scheduler](<028 --- timer_heap_scheduler>) | P2 | 45-60 min | done | seed: `examples/watchdog.cpp`, `examples/Performance/monitor_cv_adv.cpp` | X08 |
 | 029 | [Lock-free SPSC queue](<029 --- lockfree_spsc_queue>) | P2 | 60+ min | done | seed: `examples/Performance/spsc_ring_buffer.cpp`, `examples/Performance/lockfree_cas.cpp` | D14, X08 |
 
-## T4 protocols — 6 items (3 done)
+## T4 protocols — 6 items (6 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 030 | [TLV binary protocol](<030 --- tlv_binary_protocol>) | P0 | 40-60 min | done | seed: `examples/bin_parser.cpp`, `examples/packet_receiver.cpp` | W06, S05 |
 | 031 | [Length-prefixed TCP framing](<031 --- length_prefixed_tcp_framing>) | P1 | 45-60 min | done | seed: `refreshers/22_network_ipc.cpp` | X06 |
 | 032 | [Backup manifest diff](<032 --- backup_manifest_diff>) | P0 | 40-60 min | done | — | S07 |
-| 033 | Retry with backoff and jitter | P1 | 30-45 min | planned | — | D02 |
-| 034 | Token bucket rate limiter | P1 | 30-45 min | planned | — | — |
-| 035 | Circuit breaker | P1 | 40-60 min | planned | seed: `refreshers/26_design_patterns.cpp` | W02, D08 |
+| 033 | [Retry with backoff and jitter](<033 --- retry_backoff_jitter>) | P1 | 30-45 min | done | — | D02 |
+| 034 | [Token bucket rate limiter](<034 --- token_bucket_rate_limiter>) | P1 | 30-45 min | done | — | — |
+| 035 | [Circuit breaker](<035 --- circuit_breaker>) | P1 | 40-60 min | done | seed: `refreshers/26_design_patterns.cpp` | W02, D08 |
 
 ## T5 memory — 4 items (0 done)
 
