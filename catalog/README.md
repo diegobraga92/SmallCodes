@@ -106,7 +106,7 @@ each a standalone crate; the checker recurses into them.
   item built, every self-test registered with CTest, and the whole suite green in both
   configurations (`ctest` 43/43, and 43/43 again under `-DLADDER_SANITIZE=ON`).
 - **Waves 4a–4c** (Rust T4 protocols): in progress — `039` TLV, `040` manifest diff, `041` framing
-  and `055` CRUD are live. Current tallies: 43 of 43 C++, 49 of 62 Rust.
+  and `055` CRUD are live. Current tallies: 43 of 43 C++, 51 of 62 Rust.
 
 Quality debt is zero and `--strict` is the gate: a new item that ships without a README or a test
 fails verification instead of adding to a number.
