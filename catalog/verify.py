@@ -12,7 +12,13 @@ Checks
 4. Generated indexes are not stale (same logic as ``gen_index.py --check``).
 5. Every relative markdown link in the repo resolves on disk (fenced code blocks
    and inline code are skipped, so ``[x](auto&&)`` in a snippet is not a link).
-6. Study contract, reported as *quality debt*: a ``README.md`` that answers the
+6. Every ``<lang>/README.md`` agrees with the manifest: each catalogue row links to an
+   existing ``NNN --- slug`` directory, the number/slug/priority match the row, the
+   Drills column is exactly the row's ``drills`` list, and the ladder is covered once.
+7. Drill anchors resolve. ``README.md#w06--stack-heap-box-rcrefcell`` in an item README
+   must be a heading in the merged track README, and no document may still name a
+   retired per-language file (``exercises.md``, ``theory_drills.md``, …).
+8. Study contract, reported as *quality debt*: a ``README.md`` that answers the
    four questions below, at least one registered test, no leftover ``TODO`` /
    ``FIXME``, and a ``// SAFETY:`` note on every ``unsafe``.  ``--strict`` makes
    that debt fatal -- it is the release gate once the retrofit wave lands.
@@ -263,8 +269,8 @@ def check_doc_links(doc: Path) -> None:
     if not doc.is_file():
         fail(f"{doc.relative_to(gi.ROOT)}: missing")
         return
-    text = _prose(doc.read_text(encoding="utf-8"))
-    for raw in re.findall(r"\]\((<[^>]+>|[^)#\s]+)", text):
+    text = doc.read_text(encoding="utf-8")
+    for raw in re.findall(r"\]\((<[^>]+>|[^)#\s]+)", _prose(text)):
         target = raw[1:-1] if raw.startswith("<") else raw
         target = unquote(target)
         if target.startswith(("http://", "https://", "mailto:", "#", "/")):
@@ -282,6 +288,128 @@ def check_all_doc_links() -> int:
         check_doc_links(doc)
         count += 1
     return count
+
+
+# -- the track README is the written track: check it against the manifest ----
+
+#: The five documents that used to sit beside each track's README. The merge folded
+#: them into `<lang>/README.md`; a reference to one of these is now a dangling path
+#: that no link check can see, because the name only appears in prose or inline code.
+RETIRED = ("exercises.md", "theory_drills.md", "practice_plan.md",
+           "readiness_scorecard.md", "REFS.md")
+
+CATALOGUE_ROW = re.compile(
+    r"^\| \[(\d{3})\]\(<practices/(\d{3}) --- ([a-z0-9_]+)>\) \| (\w\w) \|")
+
+
+def heading_anchor(text: str) -> str:
+    """GitHub's anchor for a heading: lower-case, punctuation dropped, spaces -> '-'."""
+    t = text.strip().lower().replace("`", "")
+    t = re.sub(r"[^\w\- ]", "", t, flags=re.UNICODE)
+    return t.replace(" ", "-")
+
+
+def readme_anchors(text: str) -> dict[str, str]:
+    """Anchor -> heading text, for every `##`/`###`/`####` heading in a README."""
+    out: dict[str, str] = {}
+    fence = False
+    for line in text.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        m = re.match(r"^#{2,6} (.+)$", line)
+        if m:
+            out[heading_anchor(m.group(1))] = m.group(1)
+    return out
+
+
+def check_track_readme(lang: str, meta: dict, rows: list[dict]) -> None:
+    """The README must agree with the manifest, row for row, and its anchors resolve.
+
+    This is the check whose absence let the old catalogue claim ``41 items`` beside a
+    ``43 of 43`` status line, and let 32 rows show "no crate" for a crate that existed.
+    """
+    path = gi.ROOT / lang / "README.md"
+    if not path.is_file():
+        fail(f"{lang}: README.md is missing")
+        return
+    text = path.read_text(encoding="utf-8")
+    anchors = readme_anchors(text)
+
+    seen: dict[str, str] = {}
+    for line in text.split("\n"):
+        m = CATALOGUE_ROW.match(line)
+        if not m:
+            continue
+        num, dirnum, slug = m.group(1), m.group(2), m.group(3)
+        if num != dirnum:
+            fail(f"{lang} README: row {num} links to directory {dirnum}")
+            continue
+        if num in seen:
+            fail(f"{lang} README: row {num} appears twice")
+        seen[num] = slug
+        row = next((r for r in rows if r["num"] == num), None)
+        if row is None:
+            fail(f"{lang} README: row {num} has no ladder row")
+            continue
+        if slug != row["slug"]:
+            fail(f"{lang} README: row {num} links to `{slug}`, manifest says `{row['slug']}`")
+        if not gi.item_dir(meta, lang, row).is_dir():
+            fail(f"{lang} README: row {num} links to a directory that does not exist")
+        if m.group(4) != row["prio"]:
+            fail(f"{lang} README: row {num} says {m.group(4)}, manifest says {row['prio']}")
+        drills = set(re.findall(r"\[([WSDXP]\d{2})\]\(#", line))
+        if drills != set(row["drills"]):
+            fail(
+                f"{lang} README: row {num} drills {sorted(drills)} != manifest "
+                f"{sorted(row['drills'])}"
+            )
+    missing = sorted({r["num"] for r in rows} - set(seen))
+    if missing:
+        fail(f"{lang} README: catalogue is missing rows {missing}")
+
+    # every drill id in the manifest must be a heading, exactly once
+    for row in rows:
+        for drill in row["drills"]:
+            heads = [a for a, h in anchors.items() if h.split(" ")[0].startswith(drill)]
+            if not heads:
+                fail(f"{lang} README: drill `{drill}` has no heading")
+
+    # every in-README anchor must resolve to a heading
+    for anchor_id in re.findall(r"\]\(#([\w-]+)\)", text):
+        if anchor_id not in anchors:
+            fail(f"{lang} README: anchor `#{anchor_id}` has no heading")
+
+
+def check_repo_references() -> None:
+    """Cross-file drill/anchor links resolve, and no retired filename survives."""
+    readmes = {
+        lang: gi.ROOT / lang / "README.md" for lang in gi.LANGS
+    }
+    cache = {lang: readme_anchors(p.read_text(encoding="utf-8"))
+             for lang, p in readmes.items() if p.is_file()}
+    for doc in sorted(gi.ROOT.rglob("*.md")):
+        if MD_SKIP & set(doc.relative_to(gi.ROOT).parts):
+            continue
+        body = doc.read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r"\]\(\s*<?([^)\s>]*README\.md)#([\w-]+)", body):
+            ref = m.group(1)
+            if ref.startswith("http"):
+                continue
+            lang = (doc.parent / ref).resolve().parent.name
+            if lang not in cache:
+                continue
+            if m.group(2) not in cache[lang]:
+                fail(
+                    f"{doc.relative_to(gi.ROOT)}: `{ref}#{m.group(2)}` "
+                    "does not resolve to a heading"
+                )
+        for old in RETIRED:
+            if re.search(rf"(?<![\w/]){re.escape(old)}", body):
+                fail(f"{doc.relative_to(gi.ROOT)}: still refers to retired `{old}`")
+
 
 
 def audit(lang: str, meta: dict, rows: list[dict]) -> None:
@@ -356,12 +484,14 @@ def main(argv: list[str] | None = None) -> int:
                     check_study_contract(lang, row, d)
         if live != dirs:
             fail(f"{lang}: {dirs} numbered dirs but {live} matched rows")
+        check_track_readme(lang, meta, rows)
         summary.append(
             f"{lang:<5} {len(rows):>3} rows | {live:>3} done | "
             f"{len(rows) - live:>3} planned"
         )
 
     docs = check_all_doc_links()
+    check_repo_references()
 
     for lang in gi.LANGS:
         text = gi.render(meta, lang, doc[lang])
