@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**33/62 implemented.** Numbers are permanent: they are assigned by
+**37/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -74,13 +74,13 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 037 | Metrics collector: counters, gauges, histograms | P2 | 30-45 min | planned | — | D11, S08 |
 | 038 | Consistent hashing ring with vnodes | P2 | 40-60 min | planned | — | — |
 
-## T4 protocols — 9 items (1 done)
+## T4 protocols — 9 items (4 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
-| 039 | TLV binary protocol encoder/decoder | P0 | 40-60 min | planned | — | W01 |
-| 040 | Backup manifest diff | P0 | 40-60 min | planned | — | S11 |
-| 041 | Length-prefixed TCP framing | P1 | 45-60 min | planned | — | X01 |
+| 039 | [TLV binary protocol encoder/decoder](<039 --- tlv_binary_protocol>) | P0 | 40-60 min | done | — | W01 |
+| 040 | [Backup manifest diff](<040 --- backup_manifest_diff>) | P0 | 40-60 min | done | — | S11 |
+| 041 | [Length-prefixed TCP framing](<041 --- length_prefixed_tcp_framing>) | P1 | 45-60 min | done | — | X01 |
 | 042 | Retry with backoff and jitter | P1 | 30-45 min | planned | — | W11, S09 |
 | 043 | [Token bucket rate limiter](<043 --- token_bucket_rate_limiter>) | P1 | 30-45 min | done | from `rate_limiter` | S08 |
 | 044 | Circuit breaker (closed/open/half-open) | P1 | 40-60 min | planned | — | D05 |
@@ -104,12 +104,12 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 052 | Graceful shutdown of a worker system | P1 | 45-60 min | planned | from `system_backend_prep` | D04, S10 |
 | 053 | Mini async executor | P3 | 60+ min | planned | — | P01, X08 |
 
-## T7 backend — 8 items (3 done)
+## T7 backend — 8 items (4 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 054 | [Simple router in Axum and Actix](<054 --- simple_router>) | P0 | 30-45 min | done | merges `simple_router_axum` | D09, P05 |
-| 055 | CRUD endpoint with validation and tests | P0 | 40-60 min | planned | from `simple_router_axum` | D09 |
+| 055 | [CRUD endpoint with validation and tests](<055 --- crud_endpoint>) | P0 | 40-60 min | done | from `simple_router_axum` | D09 |
 | 056 | [JWT authentication with Axum](<056 --- jwt_auth>) | P0 | 45-60 min | done | merges `axum_jwt` | P05 |
 | 057 | [SQL-backed endpoint (SQLx, in-memory test DB)](<057 --- sql_backend_endpoint>) | P0 | 45-60 min | done | from `system_backend_prep` | D10 |
 | 058 | Repository trait with dependency injection | P1 | 40-60 min | planned | — | S06 |

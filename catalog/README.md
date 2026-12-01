@@ -105,8 +105,8 @@ each a standalone crate; the checker recurses into them.
 - **Waves 2a–3e** (Rust T1 and the whole C++ ladder): done — C++ is **43 of 43**, every
   item built, every self-test registered with CTest, and the whole suite green in both
   configurations (`ctest` 43/43, and 43/43 again under `-DLADDER_SANITIZE=ON`).
-- **Waves 4+** (the remaining Rust rows): see `ladder.toml` for the exact `planned` set —
-  `020`–`061` (the holes) in Rust. Current tallies: 43 of 43 C++, 33 of 62 Rust.
+- **Waves 4a–4c** (Rust T4 protocols): in progress — `039` TLV, `040` manifest diff, `041` framing
+  and `055` CRUD are live. Current tallies: 43 of 43 C++, 37 of 62 Rust.
 
 Quality debt is zero and `--strict` is the gate: a new item that ships without a README or a test
 fails verification instead of adding to a number.
