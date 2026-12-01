@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**37/62 implemented.** Numbers are permanent: they are assigned by
+**39/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -44,17 +44,17 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 017 | [Miri and clippy diagnosis lab](<017 --- miri_and_clippy_lab>) | P2 | 30-45 min | done | — | W14, X06 |
 | 018 | [Expression evaluator (3 + 4 * 2)](<018 --- expression_evaluator>) | P1 | 45-60 min | done | — | W10 |
 
-## T2 structures — 10 items (4 done)
+## T2 structures — 10 items (6 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 019 | [LRU cache with O(1) get/put](<019 --- lru_cache>) | P0 | 30-45 min | done | from `mini_lru` | D01 |
-| 020 | Ring buffer with overwrite semantics | P1 | 30-45 min | planned | — | D02 |
+| 020 | [Ring buffer with overwrite semantics](<020 --- ring_buffer>) | P1 | 30-45 min | done | — | D02 |
 | 021 | [TTL key-value store with deterministic clock](<021 --- ttl_kv_store>) | P1 | 40-60 min | done | from `inmem_kv_store` | S07 |
 | 022 | Generic keyed cache with expiration | P2 | 40-60 min | planned | — | S07 |
 | 023 | [Streaming median with two heaps](<023 --- streaming_median>) | P1 | 30-45 min | done | from `stream_median` | — |
 | 024 | [Generic binary search tree with inorder iterator](<024 --- binary_search_tree>) | P1 | 45-60 min | done | from `bin_search_tree` | S05 |
-| 025 | Top-K frequent elements | P2 | 30-45 min | planned | — | W10 |
+| 025 | [Top-K frequent elements](<025 --- top_k_frequent>) | P2 | 30-45 min | done | — | W10 |
 | 026 | Merge k sorted streams | P1 | 30-45 min | planned | — | W10 |
 | 027 | Graph with BFS and DFS | P2 | 30-45 min | planned | — | — |
 | 028 | Streaming deduplicator with bounded memory | P2 | 30-45 min | planned | — | P03 |
