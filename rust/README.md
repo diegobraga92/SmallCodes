@@ -36,10 +36,11 @@ broken directory behind.
 | T7 | 054–061 | Backend: routers, CRUD, JWT, SQLx, DI, typestate, plugins, DDD |
 | T8 | 062 | Servers: TCP mailbox |
 
-**61 of 62** are implemented today; the rest are reserved in
-[`../../catalog/ladder.toml`](../catalog/ladder.toml) and listed as `planned` in
-the INDEX. The manifest is the source of truth; the INDEX is generated from it, and
-`python3 catalog/verify.py` proves the numbers, directories, links and indexes agree.
+**All 62 are implemented** — crate, tests, demo binary and README per item, and
+`practices/verify.sh` builds and tests every one of them. The manifest
+([`../catalog/ladder.toml`](../catalog/ladder.toml)) stays the source of truth: the INDEX is
+generated from it, and `python3 catalog/verify.py` proves the numbers, directories, links and
+indexes agree. New slots get the next free number; existing numbers never move.
 
 ```sh
 python3 catalog/gen_index.py     # regenerate 000 --- INDEX.md

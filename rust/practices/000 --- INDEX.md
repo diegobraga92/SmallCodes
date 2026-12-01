@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**61/62 implemented.** Numbers are permanent: they are assigned by
+**62/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -104,7 +104,7 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 052 | [Graceful shutdown of a worker system](<052 --- graceful_shutdown_service>) | P1 | 45-60 min | done | from `system_backend_prep` | D04, S10 |
 | 053 | [Mini async executor](<053 --- mini_async_executor>) | P3 | 60+ min | done | — | P01, X08 |
 
-## T7 backend — 8 items (7 done)
+## T7 backend — 8 items (8 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
@@ -115,7 +115,7 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 058 | [Repository trait with dependency injection](<058 --- repository_dependency_injection>) | P1 | 40-60 min | done | — | S06 |
 | 059 | [Typestate / enum state machine](<059 --- typestate_state_machine>) | P1 | 30-45 min | done | — | S12, D05 |
 | 060 | [Trait-object plugin system](<060 --- trait_object_plugin_system>) | P1 | 40-60 min | done | — | W08, S06 |
-| 061 | Domain-driven module with valid transitions | P2 | 40-60 min | planned | — | W12 |
+| 061 | [Domain-driven module with valid transitions](<061 --- ddd_domain_module>) | P2 | 40-60 min | done | — | W12 |
 
 ## T8 servers — 1 items (1 done)
 
