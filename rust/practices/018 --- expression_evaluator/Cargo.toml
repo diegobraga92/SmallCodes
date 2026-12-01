@@ -1,0 +1,7 @@
+[package]
+name = "expression_evaluator"
+version = "0.1.0"
+edition = "2024"
+
+# No dependencies: a hand-written lexer and recursive-descent parser are the point.
+[dependencies]

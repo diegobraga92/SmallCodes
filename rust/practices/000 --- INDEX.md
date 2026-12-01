@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**28/62 implemented.** Numbers are permanent: they are assigned by
+**33/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -29,7 +29,7 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 007 | [Fibonacci: iterative and memoised](<007 --- fibonacci>) | P2 | 15-30 min | done | from `fibonacci` | W01 |
 | 008 | [Two-sum indices](<008 --- two_sum>) | P2 | 15-30 min | done | from `two_sum` | — |
 
-## T1 core language — 10 items (5 done)
+## T1 core language — 10 items (10 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
@@ -37,12 +37,12 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 010 | [Validated domain newtype via TryFrom](<010 --- newtype_and_tryfrom>) | P1 | 30-45 min | done | from `tryfrom` | S01, S02, X09 |
 | 011 | [Borrowing word index (explicit lifetimes)](<011 --- text_index_lifetimes>) | P2 | 40-60 min | done | from `textfinder` | W04, W05, X01 |
 | 012 | [Custom Iterator implementation](<012 --- custom_iterator>) | P2 | 30-45 min | done | from `custom_iter` | W07, S05 |
-| 013 | Iterator adapter with lifetimes | P2 | 30-45 min | planned | from `custom_iter` | W11, S05, X01 |
-| 014 | Interior-mutability cache (get_or_init) | P2 | 30-45 min | planned | — | W06 |
-| 015 | Rc/RefCell vs Arc/Mutex, chosen deliberately | P2 | 30-45 min | planned | — | S08, W06 |
+| 013 | [Iterator adapter with lifetimes](<013 --- iterator_adapter_lifetimes>) | P2 | 30-45 min | done | from `custom_iter` | W11, S05, X01 |
+| 014 | [Interior-mutability cache (get_or_init)](<014 --- interior_mutability_cache>) | P2 | 30-45 min | done | — | W06 |
+| 015 | [Rc/RefCell vs Arc/Mutex, chosen deliberately](<015 --- shared_state_primitives>) | P2 | 30-45 min | done | — | S08, W06 |
 | 016 | [Config loader with flag > env > file precedence](<016 --- config_loader>) | P2 | 30-45 min | done | from `config_loader` | D12 |
-| 017 | Miri and clippy diagnosis lab | P2 | 30-45 min | planned | — | W14, X06 |
-| 018 | Expression evaluator (3 + 4 * 2) | P1 | 45-60 min | planned | — | W10 |
+| 017 | [Miri and clippy diagnosis lab](<017 --- miri_and_clippy_lab>) | P2 | 30-45 min | done | — | W14, X06 |
+| 018 | [Expression evaluator (3 + 4 * 2)](<018 --- expression_evaluator>) | P1 | 45-60 min | done | — | W10 |
 
 ## T2 structures — 10 items (4 done)
 

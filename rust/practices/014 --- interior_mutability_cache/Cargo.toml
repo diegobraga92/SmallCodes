@@ -1,0 +1,7 @@
+[package]
+name = "interior_mutability_cache"
+version = "0.1.0"
+edition = "2024"
+
+# No dependencies: `RefCell`, `Ref::map` and `OnceLock` are all in `std`.
+[dependencies]
