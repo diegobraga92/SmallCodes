@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Build and test every numbered Rust crate, in ladder order.
 #
-#   ./verify.sh            # all items
+#   ./verify.sh            # all main-ladder items
 #   ./verify.sh 030        # one number (prefix match)
 #
-# Platform-gated crates (windows-sys) are skipped, not failed.
+# `extended/` is tested separately: those items exceed the main-ladder budget.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 
@@ -13,14 +13,16 @@ pass=0; fail=0; skip=0
 log="${TMPDIR:-/tmp}/rust-ladder-test.log"
 
 # Items that exist but cannot be tested yet. Empty on purpose: the mechanism is
-# kept because a platform-gated item is a normal thing to have (049 was in here
-# until it grew a portable backend). Format: ["NNN --- slug"]="why"
-# `action = "refactor"` rows in ladder.toml are the candidates.
+# kept because a platform-gated item is a normal thing to have. Format:
+# ["NNN --- slug"]="why"
 declare -A SKIP=()
 
 while IFS= read -r cargo; do
     crate=$(dirname "$cargo")
     name=${crate#./}
+    case "$name" in
+        extended/*) continue ;;
+    esac
     if [ -n "$filter" ] && [ "${name%% *}" != "$filter" ]; then
         continue
     fi

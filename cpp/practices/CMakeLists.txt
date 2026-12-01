@@ -9,9 +9,8 @@ project(cpp_practice_ladder CXX)
 #   ctest --test-dir cpp/practices/build --output-on-failure
 #
 # Items are discovered, not listed: a directory named `NNN --- slug` that
-# contains a CMakeLists.txt is picked up automatically, in number order.  A
-# reserved-but-unimplemented number simply does not exist yet (see
-# 000 --- INDEX.md), so the tree is always consistent.
+# contains a CMakeLists.txt is picked up automatically, in number order.
+# `extended/` and `labs/` are intentionally outside this main 60-minute build.
 # ---------------------------------------------------------------------------
 
 set(CMAKE_CXX_STANDARD 23)
@@ -23,11 +22,11 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
 endif()
 
-option(LADDER_SANITIZE "Build with ASan+UBSan (used by 037)" OFF)
+option(LADDER_SANITIZE "Build with ASan+UBSan (used by 046)" OFF)
 if(LADDER_SANITIZE)
     add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
     add_link_options(-fsanitize=address,undefined)
-    # GCC has no __SANITIZE_UNDEFINED__, so item 037 reads this define to know UBSan is on.
+    # GCC has no __SANITIZE_UNDEFINED__, so item 046 reads this define to know UBSan is on.
     add_compile_definitions(LADDER_SANITIZE=1)
 endif()
 

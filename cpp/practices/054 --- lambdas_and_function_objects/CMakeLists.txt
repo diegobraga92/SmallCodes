@@ -1,0 +1,2 @@
+add_executable(lambdas_and_function_objects main.cpp)
+add_test(NAME lambdas_and_function_objects COMMAND lambdas_and_function_objects --selftest)

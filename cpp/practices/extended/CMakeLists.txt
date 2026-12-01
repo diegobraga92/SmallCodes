@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(cpp_extended_ladder CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra -Wpedantic)
+enable_testing()
+add_subdirectory("001 --- lockfree_spsc_queue" "build/001 --- lockfree_spsc_queue")
+add_subdirectory("002 --- coroutine_mini_task" "build/002 --- coroutine_mini_task")

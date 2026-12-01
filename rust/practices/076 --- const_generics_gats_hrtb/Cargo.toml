@@ -1,0 +1,7 @@
+[package]
+name = "const_generics_gats_hrtb"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+

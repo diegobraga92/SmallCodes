@@ -1,44 +1,17 @@
 #!/usr/bin/env python3
-"""Validate the exercise ladders against the filesystem and the docs.
+"""Validate the two implementation-first ladders.
 
-Checks
-------
-1. Manifest schema: three-digit numbers, unique slugs, contiguous numbering,
-   known ``action`` values, tiers in ascending number order.
-2. Directory mapping in both directions: every ``done`` row has its directory,
-   every numbered directory has a row (no orphan directories).
-3. Artefact contract: a Rust item has ``Cargo.toml`` + ``src/main.rs|lib.rs``;
-   a C++ item has ``main.cpp`` + ``CMakeLists.txt``.
-4. Generated indexes are not stale (same logic as ``gen_index.py --check``).
-5. Every relative markdown link in the repo resolves on disk (fenced code blocks
-   and inline code are skipped, so ``[x](auto&&)`` in a snippet is not a link).
-6. Every ``<lang>/README.md`` agrees with the manifest: each catalogue row links to an
-   existing ``NNN --- slug`` directory, the number/slug/priority match the row, the
-   Drills column is exactly the row's ``drills`` list, and the ladder is covered once.
-7. Drill anchors resolve. ``README.md#w06--stack-heap-box-rcrefcell`` in an item README
-   must be a heading in the merged track README, and no document may still name a
-   retired per-language file (``exercises.md``, ``theory_drills.md``, …).
-8. Study contract, reported as *quality debt*: a ``README.md`` that answers the
-   four questions below, at least one registered test, no leftover ``TODO`` /
-   ``FIXME``, and a ``// SAFETY:`` note on every ``unsafe``.  ``--strict`` makes
-   that debt fatal -- it is the release gate once the retrofit wave lands.
+Checks:
+  1. schema and numbering: contiguous 001..N, unique slugs, bounded values;
+  2. directories: one per row, no missing or orphan numbered directory;
+  3. artefact contract: C++ main.cpp + add_test; Rust Cargo.toml + src + tests;
+  4. generated READMEs and track READMEs are in sync with ladder.toml;
+  5. markdown links resolve;
+  6. no TODO/FIXME and every Rust unsafe has a // SAFETY: note.
 
-An item README is expected to carry these sections:
-
-    ## Problem          what is asked, and the input/output shape
-    ## Why this design  the tradeoffs chosen, and the alternatives rejected
-    ## Complexity       time/space per operation, and what it costs
-    ## What breaks      edge cases that a naive implementation gets wrong
-
-Usage
------
-    python3 catalog/verify.py             # human summary
-    python3 catalog/verify.py --quiet     # only problems
-    python3 catalog/verify.py --no-build  # skip the artefact contract
-    python3 catalog/verify.py --strict    # treat quality debt as failure
-    python3 catalog/verify.py --audit     # comment/why density per item
-
-Exit code 0 = clean, 1 = at least one problem.
+Usage:
+    python3 catalog/verify.py
+    python3 catalog/verify.py --quiet
 """
 
 from __future__ import annotations
@@ -46,493 +19,213 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from pathlib import Path
 from urllib.parse import unquote
 
-import gen_index as gi
+import render as r
 
+ROOT = r.ROOT
 NUM_RE = re.compile(r"^(\d{3}) --- (.+)$")
 SLUG_RE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
-ACTIONS = {"move", "refactor", "merge", "new", "dropped"}
-REQUIRED = ("num", "slug", "title", "tier", "prio", "box", "action", "drills")
-
-#: Sections every item README must contain (the study contract).
-README_SECTIONS = ("## Problem", "## Why this design", "## Complexity", "## What breaks")
-
-#: Either a `// SAFETY:` note on the block or a `/// # Safety` doc section on the
-#: function; both are the documented convention, so both count.
-SAFETY_RE = re.compile(r"// SAFETY:|# Safety")
-
-#: Real unsafe syntax only -- `unsafe {`, `unsafe fn`, `unsafe impl`, `unsafe trait`,
-#: `unsafe extern`. The bare word also occurs in prose, which is why the check
-#: skips comment lines.
-UNSAFE_RE = re.compile(r"\bunsafe\s*(?:\{|fn\b|impl\b|trait\b|extern\b)")
-
-SOURCE_SUFFIXES = {".rs", ".cpp", ".cc", ".cxx", ".hpp", ".hh", ".h"}
-BUILD_PARTS = {"target", "build"}
-
-#: A registered test. `#[test]` is the plain case; `#[tokio::test]` and
-#: `#[actix_web::test]` are just as much tests, and missing them made the debt
-#: report claim three tested items were untested.
+REQUIRED = ("num", "slug", "title", "difficulty", "minutes", "topics", "modes", "prereqs", "summary")
 TEST_RE = re.compile(r"#\[\s*(?:[A-Za-z_][A-Za-z0-9_]*::)?test\b")
-
-#: Item subdirectories that hold context material -- the other side of an FFI
-#: boundary, an earlier prototype the item supersedes -- rather than the
-#: artefact itself. Never compiled by the item, so never part of its contract,
-#: its test count or its audit numbers.
-NON_ARTEFACT = {"reference"}
-
-MD_SKIP = {".git", "target", "node_modules", "__pycache__", "build"}
-FENCE_RE = re.compile(r"^[ \t]*(?:```|~~~).*?^[ \t]*(?:```|~~~)", re.S | re.M)
-INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
-
-problems: list[str] = []
-notes: list[str] = []
-quality: list[str] = []
+UNSAFE_RE = re.compile(r"\bunsafe\s*(?:\{|fn\b|impl\b|trait\b|extern\b)")
+SAFETY_RE = re.compile(r"// SAFETY:|# Safety")
+SKIP_PARTS = {"target", "build", "build-asan", ".git", ".cache", "reference"}
+PROBLEMS: list[str] = []
 
 
-def fail(msg: str) -> None:
-    problems.append(msg)
+def fail(message: str) -> None:
+    PROBLEMS.append(message)
 
 
-def check_row(meta: dict, lang: str, row: dict, seen: dict[str, str]) -> None:
-    where = f"{lang} {row.get('num', '???')}"
-    for key in REQUIRED:
-        if key not in row:
-            fail(f"{where}: missing required key `{key}`")
-    if not re.fullmatch(r"\d{3}", str(row.get("num", ""))):
-        fail(f"{where}: num must be three digits")
-    if not SLUG_RE.fullmatch(str(row.get("slug", ""))):
-        fail(f"{where}: slug `{row.get('slug')}` is not snake_case")
-    if row.get("action") not in ACTIONS:
-        fail(f"{where}: unknown action `{row.get('action')}`")
-    if row.get("prio") not in {"P0", "P1", "P2", "P3"}:
-        fail(f"{where}: unknown priority `{row.get('prio')}`")
-    slug = row.get("slug", "")
-    if slug in seen:
-        fail(f"{where}: duplicate slug `{slug}` (also {seen[slug]})")
-    else:
-        seen[slug] = where
-    for drill in row.get("drills", []):
-        if not re.fullmatch(r"[WSDXP]\d{2}", drill):
-            fail(f"{where}: malformed drill id `{drill}`")
-
-
-def check_numbering(meta: dict, lang: str, rows: list[dict]) -> None:
-    nums = [r["num"] for r in rows]
-    expected = [f"{i:03d}" for i in range(1, len(rows) + 1)]
-    if nums != expected:
-        missing = sorted(set(expected) - set(nums))
-        extra = sorted(set(nums) - set(expected))
-        fail(
-            f"{lang}: numbering is not 001..{len(rows):03d} "
-            f"(missing={missing or '-'}, unexpected={extra or '-'})"
-        )
-    seen_tier: dict[str, int] = {}
-    for row in rows:
-        last = seen_tier.get(row["tier"])
-        if last is not None and int(row["num"]) < last:
-            fail(f"{lang} {row['num']}: tier `{row['tier']}` is out of order")
-        seen_tier[row["tier"]] = int(row["num"])
-    tiers = list(seen_tier)
-    firsts = [int(next(r["num"] for r in rows if r["tier"] == t)) for t in tiers]
-    if firsts != sorted(firsts):
-        fail(f"{lang}: tier blocks are not in ascending order: {tiers}")
-
-
-def check_dirs(meta: dict, lang: str, rows: list[dict]) -> tuple[int, int]:
-    root = gi.ROOT / meta[f"{lang}_root"]
-    done = sorted(
-        p.name for p in root.iterdir() if p.is_dir() and NUM_RE.match(p.name)
-    )
-    known = {f"{r['num']} --- {r['slug']}" for r in rows}
-    for name in done:
-        m = NUM_RE.match(name)
-        if name not in known:
-            fail(f"{lang}: orphan directory `{name}` has no ladder row")
-        elif m and m.group(2) != next(
-            r["slug"] for r in rows if r["num"] == m.group(1)
-        ):
-            fail(f"{lang}: directory `{name}` slug does not match the manifest")
-    live = 0
-    for row in rows:
-        d = gi.item_dir(meta, lang, row)
-        if not d.is_dir():
+def source_text(directory: Path) -> str:
+    chunks = []
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file() or path.suffix not in {".rs", ".cpp", ".hpp", ".h", ".cc", ".cxx"}:
             continue
-        live += 1
-        check_artefact(lang, row, d)
-    return live, len(done)
+        if SKIP_PARTS & set(path.relative_to(directory).parts):
+            continue
+        chunks.append(path.read_text(encoding="utf-8", errors="replace"))
+    return "\n".join(chunks)
 
 
-def check_artefact(lang: str, row: dict, d) -> None:
-    """Structure is a hard error; missing tests are a quality note.
-
-    An item is either a single crate/program or a *container*: a numbered
-    directory that groups several (``054 --- simple_router/{axum,actix}``).
-    README content is checked by ``check_study_contract``.
-    """
-    where = f"{lang} {row['num']} ({d.name})"
-    if lang == "rust":
-        roots = sorted(
-            {
-                p.parent
-                for p in d.rglob("Cargo.toml")
-                if "target" not in p.parts
-                and not NON_ARTEFACT & set(p.relative_to(d).parts)
-            }
-        )
-        if not roots:
-            fail(f"{where}: no Cargo.toml (not even nested)")
-        for root in roots:
-            sub = f"{where}/{root.relative_to(d)}" if root != d else where
-            if not any((root / "src" / f).is_file() for f in ("main.rs", "lib.rs")):
-                fail(f"{sub}: missing src/main.rs or src/lib.rs")
-            src = "".join(
-                p.read_text(encoding="utf-8", errors="replace")
-                for p in root.rglob("*.rs")
-                if "target" not in p.parts
-            )
-            if not TEST_RE.search(src):
-                quality.append(f"{sub}: no #[test] (demo main only)")
-    else:
-        roots = sorted(
-            {
-                p.parent
-                for p in d.rglob("CMakeLists.txt")
-                if not NON_ARTEFACT & set(p.relative_to(d).parts)
-            }
-        )
-        if not (d / "main.cpp").is_file() and not roots:
-            fail(f"{where}: missing main.cpp and any CMakeLists.txt")
-        if not (d / "main.cpp").is_file() and not any(
-            (r / "main.cpp").is_file() for r in roots
-        ):
-            fail(f"{where}: no main.cpp anywhere")
-        if not roots and not (d / "CMakeLists.txt").is_file():
-            fail(f"{where}: missing CMakeLists.txt")
+def check_row(meta: dict, lang: str, row: dict, seen: set[str], previous: int) -> None:
+    where = f"{lang} {row.get('num', '?')}"
+    missing = [key for key in REQUIRED if key not in row]
+    if missing:
+        fail(f"{where}: missing {', '.join(missing)}")
+        return
+    num = row["num"]
+    if not re.fullmatch(r"\d{3}", num):
+        fail(f"{where}: num must be three digits")
+    elif int(num) != previous + 1:
+        fail(f"{where}: expected number {previous + 1:03d}")
+    if not SLUG_RE.fullmatch(row["slug"]):
+        fail(f"{where}: invalid slug {row['slug']!r}")
+    if row["slug"] in seen:
+        fail(f"{where}: duplicate slug {row['slug']}")
+    seen.add(row["slug"])
+    if not 1 <= row["difficulty"] <= 5:
+        fail(f"{where}: difficulty outside 1..5")
+    if not 1 <= row["minutes"] <= 60:
+        fail(f"{where}: minutes outside 1..60")
+    if not row["topics"] or not all(isinstance(topic, str) and topic for topic in row["topics"]):
+        fail(f"{where}: topics must be a non-empty string list")
+    if "implement" not in row["modes"] or "tests" not in row["modes"]:
+        fail(f"{where}: modes must include implement and tests")
+    for prereq in row["prereqs"]:
+        if not re.fullmatch(r"\d{3}", prereq) or int(prereq) >= int(num):
+            fail(f"{where}: invalid prerequisite {prereq!r}")
+    if not row["summary"].strip():
+        fail(f"{where}: empty summary")
+    if not r.item_dir(meta, lang, row).is_dir():
+        fail(f"{where}: missing directory {r.item_dir(meta, lang, row).name}")
 
 
-def source_text(d: Path) -> str:
-    """Every hand-written source file under an item, build output excluded."""
-    return "".join(
-        p.read_text(encoding="utf-8", errors="replace")
-        for p in sorted(d.rglob("*"))
-        if p.suffix in SOURCE_SUFFIXES
-        and not BUILD_PARTS & set(p.parts)
-        and not NON_ARTEFACT & set(p.relative_to(d).parts)
-    )
+def check_cpp(directory: Path, where: str) -> None:
+    if not (directory / "main.cpp").is_file():
+        fail(f"{where}: missing main.cpp")
+    cmake = directory / "CMakeLists.txt"
+    if not cmake.is_file():
+        fail(f"{where}: missing CMakeLists.txt")
+    elif "add_test" not in cmake.read_text(encoding="utf-8", errors="replace"):
+        fail(f"{where}: CMakeLists.txt has no add_test()")
 
 
-def check_study_contract(lang: str, row: dict, d: Path) -> None:
-    """The 'what and why' bar: measured, reported, fatal only under ``--strict``."""
-    where = f"{lang} {row['num']} ({d.name})"
-    if not (d / "README.md").is_file():
-        quality.append(f"{where}: no README.md")
-    else:
-        text = (d / "README.md").read_text(encoding="utf-8", errors="replace")
-        missing = [h for h in README_SECTIONS if h not in text]
-        if missing:
-            quality.append(f"{where}: README.md lacks {', '.join(missing)}")
-    src = source_text(d)
-    if "TODO" in src or "FIXME" in src:
-        quality.append(f"{where}: TODO/FIXME left in the source")
-    # The convention is "a comment directly above the block", so measure lines,
-    # not bytes: five lines of headroom covers a `///` doc comment plus the
-    # `// SAFETY:` paragraph it belongs to.
-    lines = src.splitlines()
-    for i, line in enumerate(lines):
-        # Only real code counts: `unsafe impl` appears in prose in these files,
-        # and a comment explaining safety is not a block that needs one.
+def check_rust(directory: Path, where: str) -> None:
+    manifests = [
+        path for path in directory.rglob("Cargo.toml")
+        if not SKIP_PARTS & set(path.relative_to(directory).parts)
+    ]
+    if not manifests:
+        fail(f"{where}: no Cargo.toml")
+        return
+    if not any((path.parent / "src").is_dir() for path in manifests):
+        fail(f"{where}: no src/ beside a Cargo.toml")
+    text = source_text(directory)
+    if not TEST_RE.search(text):
+        fail(f"{where}: no #[test] anywhere")
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
         if line.lstrip().startswith(("//", "*", "/*")):
             continue
-        if not UNSAFE_RE.search(line):
+        if UNSAFE_RE.search(line):
+            if not any(SAFETY_RE.search(previous) for previous in lines[max(0, index - 5): index + 1]):
+                fail(f"{where}: unsafe without // SAFETY: note")
+                break
+
+
+def check_dirs(meta: dict, lang: str, rows: list[dict]) -> None:
+    root = ROOT / meta[f"{lang}_root"]
+    expected = {f"{row['num']} --- {row['slug']}" for row in rows}
+    actual = {
+        path.name for path in root.iterdir()
+        if path.is_dir() and NUM_RE.fullmatch(path.name)
+    }
+    for name in sorted(expected - actual):
+        fail(f"{lang}: missing numbered directory {name}")
+    for name in sorted(actual - expected):
+        fail(f"{lang}: orphan numbered directory {name}")
+    for row in rows:
+        directory = r.item_dir(meta, lang, row)
+        if not directory.is_dir():
             continue
-        if not any(SAFETY_RE.search(prev) for prev in lines[max(0, i - 5): i + 1]):
-            quality.append(f"{where}: `unsafe` without a // SAFETY: note")
-            break
-    if lang == "cpp":
-        cmake = "".join(
-            p.read_text(encoding="utf-8", errors="replace")
-            for p in sorted(d.rglob("CMakeLists.txt"))
-            if not NON_ARTEFACT & set(p.relative_to(d).parts)
-        )
-        if "add_test" not in cmake:
-            quality.append(f"{where}: no add_test() in CMakeLists.txt")
+        where = f"{lang} {row['num']} ({directory.name})"
+        if lang == "cpp":
+            check_cpp(directory, where)
+        else:
+            check_rust(directory, where)
+        text = source_text(directory)
+        if "TODO" in text or "FIXME" in text:
+            fail(f"{where}: TODO/FIXME left in source")
+
+
+def check_extended(meta: dict, lang: str) -> None:
+    root = ROOT / meta[f"{lang}_root"] / "extended"
+    if not root.is_dir():
+        return
+    for directory in sorted(root.iterdir()):
+        if not directory.is_dir() or not NUM_RE.fullmatch(directory.name):
+            continue
+        where = f"{lang} extended {directory.name}"
+        readme = directory / "README.md"
+        if not readme.is_file():
+            fail(f"{where}: missing README.md")
+        else:
+            text = readme.read_text(encoding="utf-8", errors="replace")
+            for heading in ("## Problem", "## Examples", "## Interface", "## Run"):
+                if heading not in text:
+                    fail(f"{where}: README lacks {heading}")
+        if lang == "cpp":
+            check_cpp(directory, where)
+        else:
+            check_rust(directory, where)
+
+
+def check_docs(doc: dict) -> None:
+    for lang in r.LANGS:
+        for path, expected in r.outputs(doc, lang):
+            current = path.read_text(encoding="utf-8") if path.exists() else None
+            if current != expected:
+                fail(f"{path.relative_to(ROOT)}: stale (run `python3 catalog/render.py`)")
 
 
 def _prose(text: str) -> str:
-    """Drop fenced blocks and inline code: a link there is an example, not a link."""
-    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    return re.sub(r"`[^`]*`", "", text)
 
 
-def check_doc_links(doc: Path) -> None:
-    if not doc.is_file():
-        fail(f"{doc.relative_to(gi.ROOT)}: missing")
-        return
-    text = doc.read_text(encoding="utf-8")
-    for raw in re.findall(r"\]\((<[^>]+>|[^)#\s]+)", _prose(text)):
-        target = raw[1:-1] if raw.startswith("<") else raw
-        target = unquote(target)
-        if target.startswith(("http://", "https://", "mailto:", "#", "/")):
-            continue
-        if not (doc.parent / target).exists():
-            fail(f"{doc.relative_to(gi.ROOT)}: broken link -> {target}")
-
-
-def check_all_doc_links() -> int:
-    """Check every markdown file in the repo, not just the three per ladder."""
+def check_links() -> int:
     count = 0
-    for doc in sorted(gi.ROOT.rglob("*.md")):
-        if MD_SKIP & set(doc.relative_to(gi.ROOT).parts):
+    for doc in sorted(ROOT.rglob("*.md")):
+        if SKIP_PARTS & set(doc.relative_to(ROOT).parts):
             continue
-        check_doc_links(doc)
         count += 1
+        text = _prose(doc.read_text(encoding="utf-8", errors="replace"))
+        for raw in re.findall(r"\]\((<[^>]+>|[^)#\s]+)", text):
+            target = raw[1:-1] if raw.startswith("<") else raw
+            target = unquote(target)
+            if target.startswith(("http://", "https://", "mailto:", "#", "/")):
+                continue
+            if not (doc.parent / target).exists():
+                fail(f"{doc.relative_to(ROOT)}: broken link -> {target}")
     return count
-
-
-# -- the track README is the written track: check it against the manifest ----
-
-#: The five documents that used to sit beside each track's README. The merge folded
-#: them into `<lang>/README.md`; a reference to one of these is now a dangling path
-#: that no link check can see, because the name only appears in prose or inline code.
-RETIRED = ("exercises.md", "theory_drills.md", "practice_plan.md",
-           "readiness_scorecard.md", "REFS.md")
-
-CATALOGUE_ROW = re.compile(
-    r"^\| \[(\d{3})\]\(<practices/(\d{3}) --- ([a-z0-9_]+)>\) \| (\w\w) \|")
-
-
-def heading_anchor(text: str) -> str:
-    """GitHub's anchor for a heading: lower-case, punctuation dropped, spaces -> '-'."""
-    t = text.strip().lower().replace("`", "")
-    t = re.sub(r"[^\w\- ]", "", t, flags=re.UNICODE)
-    return t.replace(" ", "-")
-
-
-def readme_anchors(text: str) -> dict[str, str]:
-    """Anchor -> heading text, for every `##`/`###`/`####` heading in a README."""
-    out: dict[str, str] = {}
-    fence = False
-    for line in text.split("\n"):
-        if line.lstrip().startswith(("```", "~~~")):
-            fence = not fence
-            continue
-        if fence:
-            continue
-        m = re.match(r"^#{2,6} (.+)$", line)
-        if m:
-            out[heading_anchor(m.group(1))] = m.group(1)
-    return out
-
-
-def check_track_readme(lang: str, meta: dict, rows: list[dict]) -> None:
-    """The README must agree with the manifest, row for row, and its anchors resolve.
-
-    This is the check whose absence let the old catalogue claim ``41 items`` beside a
-    ``43 of 43`` status line, and let 32 rows show "no crate" for a crate that existed.
-    """
-    path = gi.ROOT / lang / "README.md"
-    if not path.is_file():
-        fail(f"{lang}: README.md is missing")
-        return
-    text = path.read_text(encoding="utf-8")
-    anchors = readme_anchors(text)
-
-    seen: dict[str, str] = {}
-    for line in text.split("\n"):
-        m = CATALOGUE_ROW.match(line)
-        if not m:
-            continue
-        num, dirnum, slug = m.group(1), m.group(2), m.group(3)
-        if num != dirnum:
-            fail(f"{lang} README: row {num} links to directory {dirnum}")
-            continue
-        if num in seen:
-            fail(f"{lang} README: row {num} appears twice")
-        seen[num] = slug
-        row = next((r for r in rows if r["num"] == num), None)
-        if row is None:
-            fail(f"{lang} README: row {num} has no ladder row")
-            continue
-        if slug != row["slug"]:
-            fail(f"{lang} README: row {num} links to `{slug}`, manifest says `{row['slug']}`")
-        if not gi.item_dir(meta, lang, row).is_dir():
-            fail(f"{lang} README: row {num} links to a directory that does not exist")
-        if m.group(4) != row["prio"]:
-            fail(f"{lang} README: row {num} says {m.group(4)}, manifest says {row['prio']}")
-        drills = set(re.findall(r"\[([WSDXP]\d{2})\]\(#", line))
-        if drills != set(row["drills"]):
-            fail(
-                f"{lang} README: row {num} drills {sorted(drills)} != manifest "
-                f"{sorted(row['drills'])}"
-            )
-    missing = sorted({r["num"] for r in rows} - set(seen))
-    if missing:
-        fail(f"{lang} README: catalogue is missing rows {missing}")
-
-    # every drill id in the manifest must be a heading, exactly once
-    for row in rows:
-        for drill in row["drills"]:
-            heads = [a for a, h in anchors.items() if h.split(" ")[0].startswith(drill)]
-            if not heads:
-                fail(f"{lang} README: drill `{drill}` has no heading")
-
-    # every in-README anchor must resolve to a heading
-    for anchor_id in re.findall(r"\]\(#([\w-]+)\)", text):
-        if anchor_id not in anchors:
-            fail(f"{lang} README: anchor `#{anchor_id}` has no heading")
-
-
-def check_repo_references() -> None:
-    """Cross-file drill/anchor links resolve, and no retired filename survives."""
-    readmes = {
-        lang: gi.ROOT / lang / "README.md" for lang in gi.LANGS
-    }
-    cache = {lang: readme_anchors(p.read_text(encoding="utf-8"))
-             for lang, p in readmes.items() if p.is_file()}
-    for doc in sorted(gi.ROOT.rglob("*.md")):
-        if MD_SKIP & set(doc.relative_to(gi.ROOT).parts):
-            continue
-        body = doc.read_text(encoding="utf-8", errors="replace")
-        for m in re.finditer(r"\]\(\s*<?([^)\s>]*README\.md)#([\w-]+)", body):
-            ref = m.group(1)
-            if ref.startswith("http"):
-                continue
-            lang = (doc.parent / ref).resolve().parent.name
-            if lang not in cache:
-                continue
-            if m.group(2) not in cache[lang]:
-                fail(
-                    f"{doc.relative_to(gi.ROOT)}: `{ref}#{m.group(2)}` "
-                    "does not resolve to a heading"
-                )
-        for old in RETIRED:
-            if re.search(rf"(?<![\w/]){re.escape(old)}", body):
-                fail(f"{doc.relative_to(gi.ROOT)}: still refers to retired `{old}`")
-
-
-
-def audit(lang: str, meta: dict, rows: list[dict]) -> None:
-    """Comment density per live item: makes the study surface visible."""
-    print(f"\n{lang} — comment audit (informational, never fatal)")
-    print(f"  {'item':38s} {'lines':>6} {'cmt':>5} {'why':>4} {'tests':>5} {'doc':>4} {'readme':>6}")
-    for row in rows:
-        d = gi.item_dir(meta, lang, row)
-        if not d.is_dir():
-            continue
-        lines = cmt = why = tests = doc = 0
-        for p in sorted(d.rglob("*")):
-            if p.suffix not in SOURCE_SUFFIXES or BUILD_PARTS & set(p.parts):
-                continue
-            if NON_ARTEFACT & set(p.relative_to(d).parts):
-                continue
-            for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
-                s = line.strip()
-                lines += 1
-                if s.startswith(("//", "/*", "*")):
-                    cmt += 1
-                if s.startswith(("///", "//!")):
-                    doc += 1
-                if re.search(r"\b(why|because|trade-?off|rationale|invariant)\b", s, re.I):
-                    why += 1
-                if TEST_RE.search(s):
-                    tests += 1
-        readme = "yes" if (d / "README.md").is_file() else "-"
-        print(
-            f"  {d.name:38s} {lines:6d} {cmt:5d} {why:4d} {tests:5d} {doc:4d} {readme:>6}"
-        )
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--quiet", action="store_true", help="only print problems")
-    ap.add_argument(
-        "--no-build",
-        action="store_true",
-        help="skip the artefact contract (Cargo.toml/main.cpp/#[test] checks)",
-    )
-    ap.add_argument(
-        "--strict",
-        action="store_true",
-        help="treat missing tests/READMEs as errors (use from Wave 2 onwards)",
-    )
-    ap.add_argument(
-        "--audit",
-        action="store_true",
-        help="print comment/why density per item (informational)",
-    )
+    ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
 
-    doc = gi.load()
+    doc = r.load()
     meta = doc["meta"]
-    summary: list[str] = []
+    if meta.get("schema") != 2:
+        fail("meta.schema must be 2")
+    for lang in r.LANGS:
+        rows = doc.get(lang, [])
+        seen: set[str] = set()
+        for index, row in enumerate(rows, 1):
+            check_row(meta, lang, row, seen, index - 1)
+        check_dirs(meta, lang, rows)
+        check_extended(meta, lang)
+    check_docs(doc)
+    links = check_links()
 
-    for lang in gi.LANGS:
-        rows = doc[lang]
-        seen: dict[str, str] = {}
-        for row in rows:
-            check_row(meta, lang, row, seen)
-        check_numbering(meta, lang, rows)
-        if args.no_build:
-            live = sum(1 for r in rows if gi.item_dir(meta, lang, r).is_dir())
-            dirs = live
-        else:
-            live, dirs = check_dirs(meta, lang, rows)
-            for row in rows:
-                d = gi.item_dir(meta, lang, row)
-                if d.is_dir():
-                    check_study_contract(lang, row, d)
-        if live != dirs:
-            fail(f"{lang}: {dirs} numbered dirs but {live} matched rows")
-        check_track_readme(lang, meta, rows)
-        summary.append(
-            f"{lang:<5} {len(rows):>3} rows | {live:>3} done | "
-            f"{len(rows) - live:>3} planned"
-        )
+    for leftover in ("rust/practices/000 --- INDEX.md", "cpp/practices/000 --- INDEX.md"):
+        if (ROOT / leftover).exists():
+            fail(f"{leftover}: obsolete generated index")
 
-    docs = check_all_doc_links()
-    check_repo_references()
-
-    for lang in gi.LANGS:
-        text = gi.render(meta, lang, doc[lang])
-        target = gi.ROOT / meta[f"{lang}_root"] / gi.INDEX_NAME
-        if not target.is_file():
-            fail(f"{target.relative_to(gi.ROOT)} is missing")
-        elif target.read_text(encoding="utf-8") != text:
-            fail(
-                f"{target.relative_to(gi.ROOT)} is stale "
-                "(run `python3 catalog/gen_index.py`)"
-            )
-
-    if not args.quiet:
-        print("ladder verification")
-        for line in summary:
-            print(f"  {line}")
-        for note in notes:
-            print(f"  note: {note}")
-        print(f"  links: {docs} markdown file(s) checked")
-        if quality:
-            print(f"  quality debt: {len(quality)} item(s)")
-            if args.strict:
-                for q in quality:
-                    print(f"    ! {q}")
-            else:
-                print("    (run with --strict to list; cleared by the retrofit wave)")
-    if args.audit:
-        for lang in gi.LANGS:
-            audit(lang, meta, doc[lang])
-
-    if args.strict:
-        problems.extend(quality)
-
-    if problems:
-        print(f"\n{len(problems)} problem(s):", file=sys.stderr)
-        for p in problems:
-            print(f"  - {p}", file=sys.stderr)
+    if PROBLEMS:
+        print(f"{len(PROBLEMS)} problem(s):", file=sys.stderr)
+        for problem in PROBLEMS:
+            print(f"  - {problem}", file=sys.stderr)
         return 1
-
     if not args.quiet:
-        print("\nOK: numbering, directories, artefact contract, links and indexes agree.")
+        for lang in r.LANGS:
+            rows = doc[lang]
+            print(f"  {lang:<4} {len(rows):>3} items | {sum(row['minutes'] for row in rows):>3} min")
+        print(f"  links: {links} markdown file(s) checked")
+        print("OK: schema, directories, artefacts, READMEs and links agree.")
     return 0
 
 

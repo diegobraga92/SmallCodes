@@ -1,0 +1,2 @@
+add_executable(format_and_source_location main.cpp)
+add_test(NAME format_and_source_location COMMAND format_and_source_location --selftest)
