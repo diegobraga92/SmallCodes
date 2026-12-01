@@ -3,8 +3,13 @@ name = "axum_jwt"
 version = "0.1.0"
 edition = "2024"
 
+# The item is called `jwt_auth`, so the crate actually signs and verifies JWTs now.
+# `jsonwebtoken` 9 is the version already resolved elsewhere in this workspace.
 [dependencies]
 axum = "0.8.9"
+jsonwebtoken = "9.3.1"
 serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.149"
 sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
-tokio = { version = "1.54.1", features = ["rt-multi-thread"] }
+tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
+
