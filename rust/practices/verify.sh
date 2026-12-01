@@ -12,12 +12,11 @@ filter="${1:-}"
 pass=0; fail=0; skip=0
 log="${TMPDIR:-/tmp}/rust-ladder-test.log"
 
-# Items whose source exists but whose manifest is still incomplete: 057 is a
-# sketch that never declared the dependencies its code uses (`action = "refactor"`
-# in ladder.toml). Remove a line here when its wave lands.
-declare -A SKIP=(
-    ["057 --- sql_backend_endpoint"]="sketch, manifest incomplete"
-)
+# Items that exist but cannot be tested yet. Empty on purpose: the mechanism is
+# kept because a platform-gated item is a normal thing to have (049 was in here
+# until it grew a portable backend). Format: ["NNN --- slug"]="why"
+# `action = "refactor"` rows in ladder.toml are the candidates.
+declare -A SKIP=()
 
 while IFS= read -r cargo; do
     crate=$(dirname "$cargo")

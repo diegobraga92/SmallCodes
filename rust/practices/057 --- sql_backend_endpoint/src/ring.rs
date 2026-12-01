@@ -400,4 +400,25 @@ mod tests {
     //   - concurrent `check` from many threads
     //   - `prune` behaviour over time
     //   - `cargo +nightly miri test` to catch UB in the unsafe code
+
+    #[test]
+    fn length_accessors_track_the_window() {
+        let mut rb = RingBuffer::with_capacity(3);
+        assert_eq!(rb.capacity(), 3);
+        assert!(rb.is_empty());
+        assert!(!rb.is_full());
+
+        rb.push_back(1);
+        rb.push_back(2);
+        assert_eq!(rb.len(), 2);
+        assert!(!rb.is_full());
+
+        rb.push_back(3);
+        assert_eq!(rb.len(), 3);
+        assert!(rb.is_full());
+
+        assert_eq!(rb.pop_front(), Some(1));
+        assert!(!rb.is_full());
+        assert!(!rb.is_empty());
+    }
 }

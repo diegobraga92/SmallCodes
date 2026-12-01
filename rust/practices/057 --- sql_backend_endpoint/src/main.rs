@@ -375,6 +375,33 @@ async fn rate_limit_mw(
 // ─────────────────────────────────────────────────────────────────────
 // main
 // ─────────────────────────────────────────────────────────────────────
+/// Creates the tables and seeds the demo user. Idempotent on purpose: `IF NOT
+/// EXISTS` and `OR IGNORE` make re-runs safe now that the DB persists to disk,
+/// and the tests rely on that to call it twice.
+///
+/// PROD: run `sqlx::migrate!()` at startup instead of inline `CREATE TABLE`, and
+/// never ship a hardcoded password -- the seed exists so `cargo run` + `curl
+/// /login` work out of the box.
+async fn init_db(db: &SqlitePool) -> sqlx::Result<()> {
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, password TEXT NOT NULL)",
+    )
+    .execute(db)
+    .await?;
+    sqlx::query(
+        "CREATE TABLE IF NOT EXISTS notes (\
+            id INTEGER PRIMARY KEY AUTOINCREMENT, \
+            author TEXT NOT NULL, \
+            content TEXT NOT NULL)",
+    )
+    .execute(db)
+    .await?;
+    sqlx::query("INSERT OR IGNORE INTO users (username, password) VALUES ('alice', 'secret')")
+        .execute(db)
+        .await?;
+    Ok(())
+}
+
 #[tokio::main]
 async fn main() {
     // ── SQLite setup ────────────────────────────────────────────────
@@ -394,23 +421,9 @@ async fn main() {
         .await
         .expect("open sqlite");
 
-    // SIMPLE: Idempotent schema setup — `IF NOT EXISTS` and `OR IGNORE` make
-    // re-runs safe now that the DB is persisted to disk.
-    sqlx::query(
-        "CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, password TEXT NOT NULL)",
-    ).execute(&db).await.unwrap();
-    sqlx::query(
-        "CREATE TABLE IF NOT EXISTS notes (\
-            id INTEGER PRIMARY KEY AUTOINCREMENT, \
-            author TEXT NOT NULL, \
-            content TEXT NOT NULL)",
-    ).execute(&db).await.unwrap();
-
-    // SIMPLE: Seed user. PROD: never ship a hardcoded password, and if you
-    // seed, hash it with argon2 first. This line exists so `cargo run` and
-    // `curl /login` work out of the box.
-    sqlx::query("INSERT OR IGNORE INTO users (username, password) VALUES ('alice', 'secret')")
-        .execute(&db).await.unwrap();
+    // SIMPLE: Idempotent schema setup, shared with the tests -- one definition,
+    // so a test can never pass against a schema the server does not create.
+    init_db(&db).await.expect("schema");
 
     // SIMPLE: 10 requests per user per 60 seconds.
     let limiter = Arc::new(SlidingWindowLimiter::new(10, Duration::from_secs(60)));
@@ -488,4 +501,135 @@ async fn main() {
     // SIMPLE: belt-and-braces cleanup. In practice `axum::serve` returns only
     // after graceful shutdown, so this runs on the way out.
     reaper.abort();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A pool over `sqlite::memory:` with the real schema applied.
+    ///
+    /// why: `max_connections(1)` is load-bearing. An in-memory SQLite database
+    /// lives inside its connection -- a second pooled connection would open a
+    /// *different*, empty database, and the tables would appear to vanish
+    /// halfway through a test. This is the classic in-memory-SQLite trap.
+    async fn memory_db() -> SqlitePool {
+        let db = SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect("sqlite::memory:")
+            .await
+            .expect("open in-memory sqlite");
+        init_db(&db).await.expect("schema");
+        db
+    }
+
+    fn state(db: SqlitePool) -> AppState {
+        AppState {
+            jwt_secret: Arc::new("test-secret".into()),
+            db,
+            limiter: Arc::new(SlidingWindowLimiter::new(100, Duration::from_secs(60))),
+        }
+    }
+
+    #[tokio::test]
+    async fn schema_setup_is_idempotent() {
+        let db = memory_db().await;
+        init_db(&db).await.expect("second run must not fail");
+
+        let users: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users")
+            .fetch_one(&db)
+            .await
+            .expect("count users");
+        assert_eq!(users, 1, "`INSERT OR IGNORE` must not duplicate the seed");
+    }
+
+    #[tokio::test]
+    async fn login_mints_a_token_only_for_known_credentials() {
+        let app = state(memory_db().await);
+
+        let response = login(
+            State(app.clone()),
+            Json(LoginRequest {
+                username: "alice".into(),
+                password: "secret".into(),
+            }),
+        )
+        .await
+        .expect("the seeded credentials are valid");
+
+        // The token must be a real JWT for alice, not merely non-empty: decode it
+        // with the same secret the handler signed it with.
+        let decoded = decode::<Claims>(
+            &response.token,
+            &DecodingKey::from_secret(b"test-secret"),
+            &Validation::default(),
+        )
+        .expect("token verifies");
+        assert_eq!(decoded.claims.sub, "alice");
+        assert_eq!(decoded.claims.token_type, "access");
+
+        let wrong_password = login(
+            State(app.clone()),
+            Json(LoginRequest {
+                username: "alice".into(),
+                password: "guess".into(),
+            }),
+        )
+        .await;
+        assert!(matches!(wrong_password, Err(AppError::InvalidCredentials)));
+
+        let unknown_user = login(
+            State(app),
+            Json(LoginRequest {
+                username: "mallory".into(),
+                password: "secret".into(),
+            }),
+        )
+        .await;
+        assert!(matches!(unknown_user, Err(AppError::InvalidCredentials)));
+    }
+
+    #[tokio::test]
+    async fn create_note_stores_the_signed_author_and_list_notes_reads_it_back() {
+        let app = state(memory_db().await);
+
+        let created = create_note(
+            State(app.clone()),
+            Claims::new("alice".into(), ChronoDuration::hours(1)),
+            Json(NewNote {
+                content: "first note".into(),
+            }),
+        )
+        .await
+        .expect("insert");
+        assert!(created.id > 0, "`RETURNING id` must give the new row id");
+        assert_eq!(created.author, "alice");
+
+        let listed = list_notes(State(app)).await.expect("select").0;
+        assert_eq!(listed.len(), 1);
+        assert_eq!(listed[0].content, "first note");
+        assert_eq!(listed[0].author, "alice");
+    }
+
+    #[tokio::test]
+    async fn a_missing_table_surfaces_as_a_generic_database_error() {
+        let db = memory_db().await;
+        sqlx::query("DROP TABLE notes")
+            .execute(&db)
+            .await
+            .expect("drop");
+
+        let result = create_note(
+            State(state(db)),
+            Claims::new("alice".into(), ChronoDuration::hours(1)),
+            Json(NewNote {
+                content: "lost".into(),
+            }),
+        )
+        .await;
+
+        // The handler must not leak the SQL error to the client -- only `Db`,
+        // which maps to a generic 500.
+        assert!(matches!(result, Err(AppError::Db)));
+    }
 }
