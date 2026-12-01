@@ -87,7 +87,7 @@ def render(meta: dict, lang: str, rows: list[dict]) -> str:
         f"{NEXT_STEP[lang]}.",
         "",
         "Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** defer.",
-        "`Drills` are time-boxed theory drills from `theory_drills.md` "
+        "`Drills` are time-boxed theory drills from `<lang>/README.md` §5 "
         "(empty = not mapped yet).",
         "",
     ]

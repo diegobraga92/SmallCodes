@@ -20,7 +20,7 @@
 #       new      = nothing existed; implement from scratch (a `source` may name a seed)
 #       dropped  = number reserved, never to be used
 #   * Whether a directory exists is *derived* (verify.py / gen_index.py), never declared.
-#   * Drill ids refer to `<lang>/theory_drills.md`.  An empty list means
+#   * Drill ids refer to `<lang>/README.md` §5.  An empty list means
 #     "no drill mapped yet", not "no drill exists".
 #
 # Regenerate the indexes with:  python3 catalog/gen_index.py
@@ -70,7 +70,7 @@ prio = "P2"
 box = "15-30 min"
 action = "move"
 source = "vowel_counter"
-drills = []
+drills = ["W02"]
 
 [[rust]]
 num = "004"
@@ -92,7 +92,7 @@ prio = "P2"
 box = "15-30 min"
 action = "move"
 source = "palindrome_check"
-drills = []
+drills = ["W02"]
 
 [[rust]]
 num = "006"
@@ -103,7 +103,7 @@ prio = "P2"
 box = "15-30 min"
 action = "move"
 source = "prime_check"
-drills = []
+drills = ["W01"]
 
 [[rust]]
 num = "007"
@@ -125,7 +125,7 @@ prio = "P2"
 box = "15-30 min"
 action = "move"
 source = "two_sum"
-drills = []
+drills = ["W10"]
 
 # --- T1 core language: ownership, errors, iterators, lifetimes -------------
 
@@ -294,7 +294,7 @@ prio = "P1"
 box = "30-45 min"
 action = "move"
 source = "stream_median"
-drills = []
+drills = ["D01"]
 
 [[rust]]
 num = "024"
@@ -338,7 +338,7 @@ prio = "P2"
 box = "30-45 min"
 action = "new"
 source = ""
-drills = []
+drills = ["X01"]
 
 [[rust]]
 num = "028"
@@ -406,7 +406,7 @@ prio = "P1"
 box = "30-45 min"
 action = "move"
 source = "simple_logger"
-drills = []
+drills = ["S01"]
 
 [[rust]]
 num = "034"
@@ -461,7 +461,7 @@ prio = "P2"
 box = "40-60 min"
 action = "new"
 source = ""
-drills = []
+drills = ["S08"]
 
 # --- T4 protocols, parsing, resilience -------------------------------------
 
@@ -1123,7 +1123,7 @@ prio = "P1"
 box = "30-45 min"
 action = "new"
 source = ""
-drills = []
+drills = ["X08"]
 
 [[cpp]]
 num = "035"

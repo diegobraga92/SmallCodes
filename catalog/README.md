@@ -68,8 +68,8 @@ sections below, at least one registered test, no stranded `TODO`/`FIXME`, and a
   number), `new` (written from scratch; `source` may name a seed), `dropped`.
 - **`source`** is relative to the language root and `;`-separated. It is displayed in the
   INDEX, so the reader can always see where an item came from or what it was seeded from.
-- **`drills`** are ids from `<lang>/theory_drills.md` (`W01`… `P05`). An empty
-  list means "not mapped yet", never "no drill".
+- **`drills`** are ids from `<lang>/README.md` §5 (`W01`… `P05`). An empty
+  list means "not mapped yet", never "no drill"; every row is mapped today.
 
 ## Adding an item
 
@@ -87,26 +87,17 @@ each a standalone crate; the checker recurses into them.
 
 ## Status
 
-- **Wave 0** (tooling, manifest, this file): done.
-- **Wave 1** (Rust renumbering of the 24 existing crates + 2 merges, both indexes, both
-  catalogues, C++ umbrella project): done — 28 of 62 Rust items live, 0 of 41 C++.
-- **Wave 1.5a** (layout): `interviewing/` became `practices/`; the reference tracks
-  (`refreshers/`, `projects/`, `examples/`, `algorithms/`) became lowercase siblings at the
-  language root instead of being folded into the ladder; the docs moved up beside them; and
-  this tooling moved to `catalog/`.
-- **Wave 1.5b–h** (study retrofit): done. The three broken items were repaired first (`019` hand-rolled
-  its LRU, `049` grew a portable backend, `057` declared its manifest), then every remaining live
-  item got a README with the four sections, `//!`/`///` documentation and `// why:` notes on the
-  non-obvious decisions, and named tests replacing `println!`-and-`assert` in `main`.
-  `--strict` went from 55 reported problems to zero, so it is now the gate rather than a counter.
-- **Wave 2a** (Rust T1): done — `007`–`018` live. **Wave 2b–2c** (C++ T0–T3): done — `001`–`032`
-  live, so the whole C++ ladder through the protocols tier is implemented and green under
-  `ctest` (32 tests) and under `-DLADDER_SANITIZE=ON`.
-- **Waves 2a–3e** (Rust T1 and the whole C++ ladder): done — C++ is **43 of 43**, every
-  item built, every self-test registered with CTest, and the whole suite green in both
-  configurations (`ctest` 43/43, and 43/43 again under `-DLADDER_SANITIZE=ON`).
-- **Waves 4a–4c** (Rust T4 protocols): in progress — `039` TLV, `040` manifest diff, `041` framing
-  and `055` CRUD are live. Current tallies: 43 of 43 C++, 62 of 62 Rust.
+| Ladder | Items | Gate |
+|--------|-------|------|
+| Rust | **62 of 62** | `./rust/practices/verify.sh` — `cargo test` per crate |
+| C++ | **43 of 43** | `ctest` 43/43, and 43/43 again under `-DLADDER_SANITIZE=ON` |
 
-Quality debt is zero and `--strict` is the gate: a new item that ships without a README or a test
-fails verification instead of adding to a number.
+Quality debt is zero and `--strict` is the gate: a new item that ships without a README or a
+test fails verification instead of adding to a number.
+
+How it got there, in order: **Wave 1** renumbered the 24 existing Rust crates and merged the
+duplicates; **Wave 1.5** moved the layout to `practices/` plus lowercase reference tracks, and
+moved this tooling to `catalog/`; **Wave 1.5b–h** retrofitted the study contract (four README
+sections, `//!`/`///` docs, `// why:` notes, named tests) until `--strict` went from 55
+problems to zero; **Waves 2–4** filled the remainder of both ladders; **Wave 5** merged each
+language's five track documents into a single `README.md` per language.

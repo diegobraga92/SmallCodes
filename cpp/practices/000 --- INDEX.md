@@ -14,7 +14,7 @@ Inside a tier the order runs deterministic → stateful → concurrent → I/O �
 Each item is `<num> --- <slug>/` under `cpp/practices/`. Verify with `cmake --build` + `ctest` from `cpp/practices`.
 
 Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** defer.
-`Drills` are time-boxed theory drills from `theory_drills.md` (empty = not mapped yet).
+`Drills` are time-boxed theory drills from `<lang>/README.md` §5 (empty = not mapped yet).
 
 ## T0 value semantics — 6 items (6 done)
 
@@ -73,7 +73,7 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 031 | [Length-prefixed TCP framing](<031 --- length_prefixed_tcp_framing>) | P1 | 45-60 min | done | seed: `refreshers/22_network_ipc.cpp` | X06 |
 | 032 | [Backup manifest diff](<032 --- backup_manifest_diff>) | P0 | 40-60 min | done | — | S07 |
 | 033 | [Retry with backoff and jitter](<033 --- retry_backoff_jitter>) | P1 | 30-45 min | done | — | D02 |
-| 034 | [Token bucket rate limiter](<034 --- token_bucket_rate_limiter>) | P1 | 30-45 min | done | — | — |
+| 034 | [Token bucket rate limiter](<034 --- token_bucket_rate_limiter>) | P1 | 30-45 min | done | — | X08 |
 | 035 | [Circuit breaker](<035 --- circuit_breaker>) | P1 | 40-60 min | done | seed: `refreshers/26_design_patterns.cpp` | W02, D08 |
 
 ## T5 memory — 4 items (4 done)

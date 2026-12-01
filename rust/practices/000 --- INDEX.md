@@ -14,7 +14,7 @@ Inside a tier the order runs deterministic → stateful → concurrent → I/O �
 Each item is `<num> --- <slug>/` under `rust/practices/`. Verify with `cargo test --offline` inside the numbered directory.
 
 Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** defer.
-`Drills` are time-boxed theory drills from `theory_drills.md` (empty = not mapped yet).
+`Drills` are time-boxed theory drills from `<lang>/README.md` §5 (empty = not mapped yet).
 
 ## T0 warm-up — 8 items (8 done)
 
@@ -22,12 +22,12 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 |---|------|---|-----|-------|------------|--------|
 | 001 | [FizzBuzz](<001 --- fizzbuzz>) | P2 | 15-30 min | done | from `fizzbuzz` | W01 |
 | 002 | [Reverse a string (UTF-8 aware)](<002 --- reverse_string>) | P2 | 15-30 min | done | from `reverse_string` | W02 |
-| 003 | [Count vowels](<003 --- vowel_counter>) | P2 | 15-30 min | done | from `vowel_counter` | — |
+| 003 | [Count vowels](<003 --- vowel_counter>) | P2 | 15-30 min | done | from `vowel_counter` | W02 |
 | 004 | [Max of a slice without indexing](<004 --- max_value>) | P2 | 15-30 min | done | from `max_val` | W10 |
-| 005 | [Palindrome check](<005 --- palindrome_check>) | P2 | 15-30 min | done | from `palindrome_check` | — |
-| 006 | [Prime check](<006 --- prime_check>) | P2 | 15-30 min | done | from `prime_check` | — |
+| 005 | [Palindrome check](<005 --- palindrome_check>) | P2 | 15-30 min | done | from `palindrome_check` | W02 |
+| 006 | [Prime check](<006 --- prime_check>) | P2 | 15-30 min | done | from `prime_check` | W01 |
 | 007 | [Fibonacci: iterative and memoised](<007 --- fibonacci>) | P2 | 15-30 min | done | from `fibonacci` | W01 |
-| 008 | [Two-sum indices](<008 --- two_sum>) | P2 | 15-30 min | done | from `two_sum` | — |
+| 008 | [Two-sum indices](<008 --- two_sum>) | P2 | 15-30 min | done | from `two_sum` | W10 |
 
 ## T1 core language — 10 items (10 done)
 
@@ -52,11 +52,11 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 020 | [Ring buffer with overwrite semantics](<020 --- ring_buffer>) | P1 | 30-45 min | done | — | D02 |
 | 021 | [TTL key-value store with deterministic clock](<021 --- ttl_kv_store>) | P1 | 40-60 min | done | from `inmem_kv_store` | S07 |
 | 022 | [Generic keyed cache with expiration](<022 --- generic_cache_with_expiration>) | P2 | 40-60 min | done | — | S07 |
-| 023 | [Streaming median with two heaps](<023 --- streaming_median>) | P1 | 30-45 min | done | from `stream_median` | — |
+| 023 | [Streaming median with two heaps](<023 --- streaming_median>) | P1 | 30-45 min | done | from `stream_median` | D01 |
 | 024 | [Generic binary search tree with inorder iterator](<024 --- binary_search_tree>) | P1 | 45-60 min | done | from `bin_search_tree` | S05 |
 | 025 | [Top-K frequent elements](<025 --- top_k_frequent>) | P2 | 30-45 min | done | — | W10 |
 | 026 | [Merge k sorted streams](<026 --- merge_k_sorted_streams>) | P1 | 30-45 min | done | — | W10 |
-| 027 | [Graph with BFS and DFS](<027 --- graph_bfs_dfs>) | P2 | 30-45 min | done | — | — |
+| 027 | [Graph with BFS and DFS](<027 --- graph_bfs_dfs>) | P2 | 30-45 min | done | — | X01 |
 | 028 | [Streaming deduplicator with bounded memory](<028 --- deduplicator_bounded_memory>) | P2 | 30-45 min | done | — | P03 |
 
 ## T3 concurrency — 10 items (10 done)
@@ -67,12 +67,12 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 030 | [Bounded blocking queue (Mutex + Condvar)](<030 --- bounded_blocking_queue>) | P0 | 45-60 min | done | from `bounded_blocking_q` | S04, X04 |
 | 031 | [Thread pool with graceful shutdown](<031 --- thread_pool>) | P0 | 45-60 min | done | from `mini_thread_pool` | D02, X03 |
 | 032 | [Producer-consumer with many consumers](<032 --- producer_consumer>) | P1 | 40-60 min | done | — | S04, X04 |
-| 033 | [Thread-safe levelled logger](<033 --- simple_logger>) | P1 | 30-45 min | done | from `simple_logger` | — |
+| 033 | [Thread-safe levelled logger](<033 --- simple_logger>) | P1 | 30-45 min | done | from `simple_logger` | S01 |
 | 034 | [Event bus with subscribe/publish](<034 --- event_bus_observer>) | P2 | 40-60 min | done | — | S06 |
 | 035 | [Timer heap scheduler (schedule/cancel/expire)](<035 --- timer_heap_scheduler>) | P2 | 45-60 min | done | — | D04 |
 | 036 | [Debouncer](<036 --- debouncer>) | P2 | 30-45 min | done | — | X05 |
 | 037 | [Metrics collector: counters, gauges, histograms](<037 --- metrics_collector>) | P2 | 30-45 min | done | — | D11, S08 |
-| 038 | [Consistent hashing ring with vnodes](<038 --- consistent_hashing_ring>) | P2 | 40-60 min | done | — | — |
+| 038 | [Consistent hashing ring with vnodes](<038 --- consistent_hashing_ring>) | P2 | 40-60 min | done | — | S08 |
 
 ## T4 protocols — 9 items (9 done)
 
