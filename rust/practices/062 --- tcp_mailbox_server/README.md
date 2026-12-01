@@ -78,7 +78,8 @@ serve(listener: TcpListener) -> io::Result<()>                      // one scope
 
 ## Drills
 
-`X01` in [`../../theory_drills.md`](../../theory_drills.md).
+[`X01`](../../README.md#x01--borrow-checker-archaeology) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

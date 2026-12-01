@@ -64,7 +64,8 @@ fib_memo(n: usize) -> u64 // memoised recursion: O(n) time, O(n) space + O(n) st
 
 ## Drills
 
-`W01` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W01`](../../README.md#w01--scalars-shadowing-overflow) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

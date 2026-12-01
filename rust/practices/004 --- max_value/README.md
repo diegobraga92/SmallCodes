@@ -59,7 +59,8 @@ max_of_any<T: Ord>(xs: &[T]) -> Option<&T> // the same, without copying
 
 ## Drills
 
-`W10` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W10`](../../README.md#w10--iterator-laziness-and-its-cost) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

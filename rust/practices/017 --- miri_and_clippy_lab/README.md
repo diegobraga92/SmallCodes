@@ -74,7 +74,8 @@ cargo +nightly miri test              # the *sound* tests must pass under Miri t
 
 ## Drills
 
-`W14`, `X06` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W14`](../../README.md#w14--clippy-fmt-miri-audit--the-tool-gauntlet),
+[`X06`](../../README.md#x06--miri-deep-dive-nightly) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

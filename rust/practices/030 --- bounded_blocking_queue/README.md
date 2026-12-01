@@ -73,7 +73,9 @@ BoundedQueue::new(capacity)          // panics on 0
 
 ## Drills
 
-`S04` and `X04` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S04`](../../README.md#s04--bounded-blocking-queue-with-condvar) and
+[`X04`](../../README.md#x04--deadlock-and-poisoning-lab) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

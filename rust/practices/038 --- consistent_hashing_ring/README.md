@@ -95,10 +95,12 @@ than mutated per request.
 
 ## Drills
 
-No drill id is reserved for this row in the manifest (`drills = []`). The exercise is the bug this item contains:
-revert `get` and `add_node` to raw `fnv1a`, run the suite, and explain why `virtual_nodes_flatten_the_distribution`
-sees *identical* counts for 1 and for 8 replicas — then confirm the diagnosis with the top-bit band histogram in
-`raw_fnv1a_high_bits_collapse_for_shared_prefixes`.
+[`S08`](../../README.md#s08--arcmutex-vs-arcatomic-vs-rwlock-measured)
+(shared-state placement measured, not assumed) in [§5](../../README.md#5-theory-drills).
+The exercise local to this item is the bug it contains: revert `get` and `add_node` to
+raw `fnv1a`, run the suite, and explain why `virtual_nodes_flatten_the_distribution`
+sees *identical* counts for 1 and for 8 replicas — then confirm the diagnosis with
+the top-bit band histogram in `raw_fnv1a_high_bits_collapse_for_shared_prefixes`.
 
 ## Provenance
 

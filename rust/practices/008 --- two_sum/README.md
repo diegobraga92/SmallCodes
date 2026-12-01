@@ -62,7 +62,8 @@ two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)>   // indices, ascen
 
 ## Drills
 
-No drill mapped yet (`—` in the INDEX).
+[`W10`](../../README.md#w10--iterator-laziness-and-its-cost) (the cost of `collect`
+versus a one-pass iterator) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

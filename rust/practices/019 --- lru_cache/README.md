@@ -98,8 +98,8 @@ chooses the keys and can force collisions — the reason a production cache uses
 
 ## Drills
 
-`D01` (complexity and data-structure tradeoffs) in
-[`../../theory_drills.md`](../../theory_drills.md).
+[`D01`](../../README.md#d01--unsafe-free-o1-lru) (complexity and data-structure tradeoffs) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

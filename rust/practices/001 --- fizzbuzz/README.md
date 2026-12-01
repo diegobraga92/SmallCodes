@@ -61,7 +61,8 @@ instead of being parsed back out of stdout.
 
 ## Drills
 
-`W01` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W01`](../../README.md#w01--scalars-shadowing-overflow) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

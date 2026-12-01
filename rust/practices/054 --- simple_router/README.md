@@ -75,9 +75,9 @@ cargo test --offline --manifest-path "054 --- simple_router/actix/Cargo.toml"
 2. Give the actix half shared state (`web::Data<Mutex<HashMap<..>>>`) and prove with a test that two
    requests served by one app see the same map.
 3. Add a 404 and a 400 path, and assert the status from a test — not from a manual `curl`.
-4. Run `P05 · Axum versus Actix bake-off` in [`../../theory_drills.md`](../../theory_drills.md) and
-   argue aloud which you would pick for a small internal service, and why the answer might differ
-   for a team of five.
+4. Run [`P05`](../../README.md#p05--axum-versus-actix-bake-off) (`P05 · Axum versus Actix
+   bake-off`) in [§5](../../README.md#5-theory-drills) and argue aloud which you would pick
+   for a small internal service, and why the answer might differ for a team of five.
 
 ## Where this leads
 
@@ -86,7 +86,9 @@ authentication to it; 058 (repository DI) replaces the in-memory map with a trai
 
 ## Drills
 
-`D09` and `P05` in [`../../theory_drills.md`](../../theory_drills.md).
+[`D09`](../../README.md#d09--axum-crud-extractors-tower-tests) and
+[`P05`](../../README.md#p05--axum-versus-actix-bake-off) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

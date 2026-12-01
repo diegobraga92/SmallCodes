@@ -60,7 +60,10 @@ pub struct Token<'a> { pub start: usize, pub text: &'a str }
 
 ## Drills
 
-`W11`, `S05`, `X01` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W11`](../../README.md#w11--fn-fnmut-fnonce-move),
+[`S05`](../../README.md#s05--iterator-adapter-with-lifetimes),
+[`X01`](../../README.md#x01--borrow-checker-archaeology) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

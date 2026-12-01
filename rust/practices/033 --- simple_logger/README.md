@@ -74,7 +74,8 @@ Logger::with_writer(max, writer: impl Write + Send + 'static)
 
 ## Drills
 
-No drill mapped yet (`—` in the INDEX).
+[`S01`](../../README.md#s01--newtype-display-fromstr) (a small utility with
+`Display` and a named error type) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

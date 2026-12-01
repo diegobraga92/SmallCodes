@@ -120,7 +120,8 @@ Nine, all runnable offline with `cargo test`:
 
 ## Drills
 
-`D10` in [`../../theory_drills.md`](../../theory_drills.md).
+[`D10`](../../README.md#d10--sqlx-layer-with-a-transaction) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

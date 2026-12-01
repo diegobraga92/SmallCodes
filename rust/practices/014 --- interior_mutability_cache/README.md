@@ -64,7 +64,7 @@ OnceInit::new() / .get_or_init_with(&self, FnOnce() -> T) -> &T / .is_ready(&sel
 
 ## Drills
 
-`W06` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W06`](../../README.md#w06--stack-heap-box-rcrefcell) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

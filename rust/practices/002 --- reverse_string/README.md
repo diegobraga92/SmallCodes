@@ -58,7 +58,7 @@ reverse(s: &str) -> String    // reverses Unicode scalar values
 
 ## Drills
 
-`W02` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W02`](../../README.md#w02--str-string-cow-utf-8) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

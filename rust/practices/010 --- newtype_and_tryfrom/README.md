@@ -68,7 +68,8 @@ enum EmailError { Empty, MissingAt, EmptyLocal, MissingDomain }
 
 ## Drills
 
-`W04` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W04`](../../README.md#w04--aliasing-xor-mutation-nll) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

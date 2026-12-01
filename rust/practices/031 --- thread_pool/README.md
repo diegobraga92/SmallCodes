@@ -76,7 +76,9 @@ bound, which is why real pools take a bounded queue (item `030`) or a rejection 
 
 ## Drills
 
-`D02` and `X03` in [`../../theory_drills.md`](../../theory_drills.md).
+[`D02`](../../README.md#d02--thread-pool-with-graceful-shutdown) and
+[`X03`](../../README.md#x03--contention-migration-with-measurements) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

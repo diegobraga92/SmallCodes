@@ -65,7 +65,9 @@ interview strings the difference is noise, for a 10 MB log line it is not.
 
 ## Drills
 
-No drill mapped yet (`—` in the INDEX); the complexity comparison above is `D01`-shaped.
+[`W02`](../../README.md#w02--str-string-cow-utf-8) (UTF-8, `&str` vs `String`)
+in [§5](../../README.md#5-theory-drills); the complexity comparison above is
+`D01`-shaped.
 
 ## Provenance
 

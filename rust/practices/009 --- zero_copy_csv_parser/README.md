@@ -61,7 +61,7 @@ enum CsvError { Parse(ParseIntError), Overflow }
 
 ## Drills
 
-`W03` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W03`](../../README.md#w03--moves-copy-clone) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

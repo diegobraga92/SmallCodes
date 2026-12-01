@@ -76,7 +76,8 @@ enum ConfigError { Io(io::Error), Json(serde_json::Error), Toml(toml::de::Error)
 
 ## Drills
 
-`W07` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W07`](../../README.md#w07--generics-impl-trait-closures-as-parameters) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

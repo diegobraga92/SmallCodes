@@ -64,7 +64,8 @@ ThreadLog::new() / .clone()  / .shares_buffer_with(&other) -> bool
 
 ## Drills
 
-`S08`, `W06` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S08`](../../README.md#s08--arcmutex-vs-arcatomic-vs-rwlock-measured),
+[`W06`](../../README.md#w06--stack-heap-box-rcrefcell) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

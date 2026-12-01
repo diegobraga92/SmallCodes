@@ -97,7 +97,10 @@ are zero by contract, which is why zeroing is not an extra pass (the portable ba
 
 ## Drills
 
-`D06`, `X07`, `X10` and `P04` in [`../../theory_drills.md`](../../theory_drills.md).
+[`D06`](../../README.md#d06--sound-unsafe-wrapper), [`X07`](../../README.md#x07--ffi-boundary),
+[`X10`](../../README.md#x10--cross-platform-split) and
+[`P04`](../../README.md#p04--windows-and-unsafe-deep-dive--p3-optional) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

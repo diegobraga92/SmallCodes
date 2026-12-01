@@ -67,7 +67,9 @@ ownership of the same cache line, so throughput plateaus and can even fall as th
 
 ## Drills
 
-`S08` and `X03` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S08`](../../README.md#s08--arcmutex-vs-arcatomic-vs-rwlock-measured) and
+[`X03`](../../README.md#x03--contention-migration-with-measurements) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

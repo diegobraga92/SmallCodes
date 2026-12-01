@@ -74,7 +74,8 @@ BinSearchTree<T: Ord>::new()
 
 ## Drills
 
-`S05` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S05`](../../README.md#s05--iterator-adapter-with-lifetimes) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

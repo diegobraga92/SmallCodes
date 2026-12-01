@@ -77,7 +77,8 @@ time by whoever asks.
 
 ## Drills
 
-`S08` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S08`](../../README.md#s08--arcmutex-vs-arcatomic-vs-rwlock-measured) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

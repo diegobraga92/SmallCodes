@@ -57,7 +57,9 @@ count_vowels(s: &str) -> usize    // a, e, i, o, u in either ASCII case
 
 ## Drills
 
-No drill mapped yet (the INDEX shows `—`); `W01`-style complexity work covers this item.
+[`W02`](../../README.md#w02--str-string-cow-utf-8) (UTF-8, `&str` vs `String`)
+in [§5](../../README.md#5-theory-drills) covers the byte-vs-char question this item
+turns on.
 
 ## Provenance
 

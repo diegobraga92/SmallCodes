@@ -73,7 +73,9 @@ process_all_files(paths: Vec<String>, max_concurrency: usize)
 
 ## Drills
 
-`S09` and `D03` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S09`](../../README.md#s09--tokio-tasks-spawn-join-select) and
+[`D03`](../../README.md#d03--tokio-joinset-backpressure-cancellation) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

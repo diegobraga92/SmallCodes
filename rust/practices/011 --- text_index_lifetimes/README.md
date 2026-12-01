@@ -68,7 +68,8 @@ TextFinder::new(text: &'a str) -> Self
 
 ## Drills
 
-`W05` in [`../../theory_drills.md`](../../theory_drills.md).
+[`W05`](../../README.md#w05--lifetimes-elision-and-a-borrowing-struct) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

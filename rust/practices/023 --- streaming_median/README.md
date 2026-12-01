@@ -67,7 +67,8 @@ MedianFinder::new()
 
 ## Drills
 
-No drill mapped yet (`—` in the INDEX).
+[`D01`](../../README.md#d01--unsafe-free-o1-lru) (data-structure and complexity
+tradeoffs) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

@@ -106,10 +106,12 @@ construction; that is the optimisation to reach for when a traversal hot loop sh
 
 ## Drills
 
-No drill id is reserved for this row in the manifest (`drills = []`), so the exercise is the item itself:
-delete `rev`, reimplement `topological_order` and `components` without it, and write down which complexity class
-you lost. Then swap `BTreeSet` for `HashSet` and watch which tests become nondeterministic — that is the bug
-this item exists to prevent.
+[`X01`](../../README.md#x01--borrow-checker-archaeology) (four ways to own a graph,
+and the signature failure of each) in [§5](../../README.md#5-theory-drills).
+The exercise local to this item is still worth doing: delete `rev`, reimplement
+`topological_order` and `components` without it, and write down which complexity
+class you lost. Then swap `BTreeSet` for `HashSet` and watch which tests become
+nondeterministic — that is the bug this item exists to prevent.
 
 ## Provenance
 

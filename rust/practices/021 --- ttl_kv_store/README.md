@@ -79,7 +79,8 @@ KvStore::new()
 
 ## Drills
 
-`S07` in [`../../theory_drills.md`](../../theory_drills.md).
+[`S07`](../../README.md#s07--generic-cache-and-coherence) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

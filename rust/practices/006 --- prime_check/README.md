@@ -60,7 +60,8 @@ is_prime(n: u32) -> bool
 
 ## Drills
 
-No drill mapped yet (`—` in the INDEX).
+[`W01`](../../README.md#w01--scalars-shadowing-overflow) (overflow, `wrapping_*` vs
+`checked_*`) in [§5](../../README.md#5-theory-drills).
 
 ## Provenance
 

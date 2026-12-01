@@ -77,7 +77,8 @@ Claims { sub: String, exp: usize, iat: usize }
 
 ## Drills
 
-`P05` in [`../../theory_drills.md`](../../theory_drills.md).
+[`P05`](../../README.md#p05--axum-versus-actix-bake-off) in
+[§5](../../README.md#5-theory-drills).
 
 ## Provenance
 
