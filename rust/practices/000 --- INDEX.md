@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**51/62 implemented.** Numbers are permanent: they are assigned by
+**54/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -74,7 +74,7 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 037 | [Metrics collector: counters, gauges, histograms](<037 --- metrics_collector>) | P2 | 30-45 min | done | — | D11, S08 |
 | 038 | [Consistent hashing ring with vnodes](<038 --- consistent_hashing_ring>) | P2 | 40-60 min | done | — | — |
 
-## T4 protocols — 9 items (6 done)
+## T4 protocols — 9 items (9 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
@@ -84,9 +84,9 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 042 | [Retry with backoff and jitter](<042 --- retry_backoff_jitter>) | P1 | 30-45 min | done | — | W11, S09 |
 | 043 | [Token bucket rate limiter](<043 --- token_bucket_rate_limiter>) | P1 | 30-45 min | done | from `rate_limiter` | S08 |
 | 044 | [Circuit breaker (closed/open/half-open)](<044 --- circuit_breaker>) | P1 | 40-60 min | done | — | D05 |
-| 045 | Parallel file scanner with error aggregation | P1 | 40-60 min | planned | — | D13 |
-| 046 | Versioned API payload handling | P1 | 40-60 min | planned | — | S06 |
-| 047 | HTTP client trait with a mock | P1 | 30-45 min | planned | — | S06 |
+| 045 | [Parallel file scanner with error aggregation](<045 --- parallel_file_scanner>) | P1 | 40-60 min | done | — | D13 |
+| 046 | [Versioned API payload handling](<046 --- versioned_api_payload>) | P1 | 40-60 min | done | — | S06 |
+| 047 | [HTTP client trait with a mock](<047 --- http_client_abstraction>) | P1 | 30-45 min | done | — | S06 |
 
 ## T5 unsafe — 2 items (1 done)
 
