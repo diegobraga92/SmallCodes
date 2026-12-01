@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**55/62 implemented.** Numbers are permanent: they are assigned by
+**56/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -95,12 +95,12 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 048 | [Lock-free SPSC queue](<048 --- lockfree_spsc_queue>) | P2 | 60+ min | done | — | X02, X06 |
 | 049 | [Safe wrapper around an unsafe OS API](<049 --- safe_wrapper_over_ffi>) | P2 | 30-45 min | done | from `windows_os` | D06, X07, X10, P04 |
 
-## T6 async — 4 items (1 done)
+## T6 async — 4 items (2 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 050 | [Async worker pool with bounded work](<050 --- async_worker_pool>) | P1 | 45-60 min | done | from `async_file_proc` | S09, D03 |
-| 051 | Async job runner with Semaphore | P1 | 45-60 min | planned | — | S09, S10, X05 |
+| 051 | [Async job runner with Semaphore](<051 --- async_job_runner_tokio>) | P1 | 45-60 min | done | — | S09, S10, X05 |
 | 052 | Graceful shutdown of a worker system | P1 | 45-60 min | planned | from `system_backend_prep` | D04, S10 |
 | 053 | Mini async executor | P3 | 60+ min | planned | — | P01, X08 |
 
