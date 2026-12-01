@@ -36,7 +36,7 @@ broken directory behind.
 | T7 | 054–061 | Backend: routers, CRUD, JWT, SQLx, DI, typestate, plugins, DDD |
 | T8 | 062 | Servers: TCP mailbox |
 
-**43 of 62** are implemented today; the rest are reserved in
+**46 of 62** are implemented today; the rest are reserved in
 [`../../catalog/ladder.toml`](../catalog/ladder.toml) and listed as `planned` in
 the INDEX. The manifest is the source of truth; the INDEX is generated from it, and
 `python3 catalog/verify.py` proves the numbers, directories, links and indexes agree.

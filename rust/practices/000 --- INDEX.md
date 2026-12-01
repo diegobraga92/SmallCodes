@@ -3,7 +3,7 @@
 
 # Rust exercise ladder — 62 numbered crates
 
-**43/62 implemented.** Numbers are permanent: they are assigned by
+**46/62 implemented.** Numbers are permanent: they are assigned by
 increasing difficulty, are never reused and never shift. A `planned` row is a
 reserved slot — the directory does not exist yet, so nothing is broken by its
 absence.
@@ -59,17 +59,17 @@ Priority: **P0** practise first · **P1** next · **P2** specialised · **P3** d
 | 027 | [Graph with BFS and DFS](<027 --- graph_bfs_dfs>) | P2 | 30-45 min | done | — | — |
 | 028 | [Streaming deduplicator with bounded memory](<028 --- deduplicator_bounded_memory>) | P2 | 30-45 min | done | — | P03 |
 
-## T3 concurrency — 10 items (4 done)
+## T3 concurrency — 10 items (7 done)
 
 | # | Item | P | Box | State | Provenance | Drills |
 |---|------|---|-----|-------|------------|--------|
 | 029 | [Thread-safe counter: atomic vs mutex](<029 --- threadsafe_counter>) | P1 | 20-30 min | done | from `threadsafe_counter` | S08, X03 |
 | 030 | [Bounded blocking queue (Mutex + Condvar)](<030 --- bounded_blocking_queue>) | P0 | 45-60 min | done | from `bounded_blocking_q` | S04, X04 |
 | 031 | [Thread pool with graceful shutdown](<031 --- thread_pool>) | P0 | 45-60 min | done | from `mini_thread_pool` | D02, X03 |
-| 032 | Producer-consumer with many consumers | P1 | 40-60 min | planned | — | S04, X04 |
+| 032 | [Producer-consumer with many consumers](<032 --- producer_consumer>) | P1 | 40-60 min | done | — | S04, X04 |
 | 033 | [Thread-safe levelled logger](<033 --- simple_logger>) | P1 | 30-45 min | done | from `simple_logger` | — |
-| 034 | Event bus with subscribe/publish | P2 | 40-60 min | planned | — | S06 |
-| 035 | Timer heap scheduler (schedule/cancel/expire) | P2 | 45-60 min | planned | — | D04 |
+| 034 | [Event bus with subscribe/publish](<034 --- event_bus_observer>) | P2 | 40-60 min | done | — | S06 |
+| 035 | [Timer heap scheduler (schedule/cancel/expire)](<035 --- timer_heap_scheduler>) | P2 | 45-60 min | done | — | D04 |
 | 036 | Debouncer | P2 | 30-45 min | planned | — | X05 |
 | 037 | Metrics collector: counters, gauges, histograms | P2 | 30-45 min | planned | — | D11, S08 |
 | 038 | Consistent hashing ring with vnodes | P2 | 40-60 min | planned | — | — |
