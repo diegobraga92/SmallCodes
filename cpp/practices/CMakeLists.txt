@@ -23,7 +23,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
 endif()
 
-option(LADDER_SANITIZE "Build with ASan+UBSan (used by 035)" OFF)
+option(LADDER_SANITIZE "Build with ASan+UBSan (used by 037)" OFF)
 if(LADDER_SANITIZE)
     add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
     add_link_options(-fsanitize=address,undefined)

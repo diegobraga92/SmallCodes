@@ -5,9 +5,9 @@ Two **independent** numbered ladders, one per language:
 | Ladder | Root | Range | Items |
 |--------|------|-------|-------|
 | Rust | [`rust/practices/`](../rust/practices) | 001–062 | 62 |
-| C++ | [`cpp/practices/`](../cpp/practices) | 001–041 | 41 |
+| C++ | [`cpp/practices/`](../cpp/practices) | 001–043 | 43 |
 
-They are independent on purpose: `bounded_blocking_queue` is Rust 030 and C++ 022, because
+They are independent on purpose: `bounded_blocking_queue` is Rust 030 and C++ 024, because
 each language's ladder is ordered by *its own* difficulty curve, and pretending the numbers
 match would force an artificial ordering in one of them.
 
@@ -99,8 +99,12 @@ each a standalone crate; the checker recurses into them.
   item got a README with the four sections, `//!`/`///` documentation and `// why:` notes on the
   non-obvious decisions, and named tests replacing `println!`-and-`assert` in `main`.
   `--strict` went from 55 reported problems to zero, so it is now the gate rather than a counter.
-- **Waves 2–6** (implement the reserved numbers, then point the plans and scorecards at
-  them): see `ladder.toml` for the exact `planned` set.
+- **Wave 2a** (Rust T1): done — `007`–`018` live. **Wave 2b–2c** (C++ T0–T3): done — `001`–`032`
+  live, so the whole C++ ladder through the protocols tier is implemented and green under
+  `ctest` (32 tests) and under `-DLADDER_SANITIZE=ON`.
+- **Waves 3+** (implement the reserved numbers, then point the plans and scorecards at
+  them): see `ladder.toml` for the exact `planned` set — `033`–`043` in C++, `020`–`061`
+  (the holes) in Rust. Current tallies: 32 of 43 C++, 33 of 62 Rust.
 
 Quality debt is zero and `--strict` is the gate: a new item that ships without a README or a test
 fails verification instead of adding to a number.

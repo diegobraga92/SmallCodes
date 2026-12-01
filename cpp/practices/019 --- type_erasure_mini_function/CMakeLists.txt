@@ -1,0 +1,2 @@
+add_executable(type_erasure_mini_function main.cpp)
+add_test(NAME type_erasure_mini_function COMMAND type_erasure_mini_function --selftest)

@@ -21,22 +21,22 @@ practice guide) and *Senior Engineer Interview Preparation* (Topics 3, 4, 7).
 ## The numbered ladder
 
 Every exercise becomes a directory named `NNN --- slug`, numbered by **increasing
-difficulty** — `001` is the Rule of Five, `041` is a C++20 coroutine mini-task. Numbers are
+difficulty** — `001` is the Rule of Five, `043` is a C++20 coroutine mini-task. Numbers are
 permanent: they never shift and are never reused, so a reserved-but-empty number costs
 nothing and leaves no broken directory behind.
 
 | Tier | Numbers | Theme |
 |------|---------|-------|
 | T0 | 001–006 | Value semantics, RAII, error modelling |
-| T1 | 007–016 | Containers and algorithmics |
-| T2 | 017–020 | Templates, type erasure, parsing |
-| T3 | 021–027 | Concurrency and synchronisation |
-| T4 | 028–033 | Protocols, parsing, resilience |
-| T5 | 034–037 | Memory, allocation, diagnosis |
-| T6 | 038–041 | Design and senior judgement |
+| T1 | 007–018 | Containers and algorithmics |
+| T2 | 019–022 | Templates, type erasure, parsing |
+| T3 | 023–029 | Concurrency and synchronisation |
+| T4 | 030–035 | Protocols, parsing, resilience |
+| T5 | 036–039 | Memory, allocation, diagnosis |
+| T6 | 040–043 | Design and senior judgement |
 
-**0 of 41** are implemented today: the ladder is reserved in
-[`../../catalog/ladder.toml`](../catalog/ladder.toml) and every row reads
+**32 of 43** are implemented today: the ladder is reserved in
+[`../../catalog/ladder.toml`](../catalog/ladder.toml), every other row still reads
 `planned`. The manifest is the source of truth, the INDEX is generated from it, and
 `python3 catalog/verify.py` proves numbers, directories, links and indexes agree.
 
@@ -47,7 +47,7 @@ ctest --test-dir cpp/practices/build --output-on-failure
 ```
 
 An item `NNN --- slug/` must contain `main.cpp` and a `CMakeLists.txt` that registers at
-least one `add_test`; the umbrella picks it up in number order with no edit. Item `035`
+least one `add_test`; the umbrella picks it up in number order with no edit. Item `037`
 (sanitizers) is built with `-DLADDER_SANITIZE=ON`.
 
 ## How to use

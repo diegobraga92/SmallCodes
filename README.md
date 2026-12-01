@@ -8,6 +8,7 @@ per kind of work. Every directory either builds, or says in its own README why i
 | Path | What lives there |
 |------|------------------|
 | `catalog/` | Tooling for the two exercise ladders: `ladder.toml` (single source of truth), `gen_index.py`, `verify.py`. |
+| `docs/` | [`docs/ARTEFACT.md`](docs/ARTEFACT.md) — the contract every numbered item must satisfy (`main.cpp` + `--selftest` + README). |
 | `rust/` | Rust track — start at [`rust/README.md`](rust/README.md). |
 | `cpp/` | C++ track — start at [`cpp/README.md`](cpp/README.md). |
 | `csharp/`, `golang/`, `javascript/`, `python/`, `ruby/`, `html/`, `css/`, `sql/` | Refreshers and small programs, kept per language. |

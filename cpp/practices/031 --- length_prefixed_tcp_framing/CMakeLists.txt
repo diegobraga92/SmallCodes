@@ -1,0 +1,2 @@
+add_executable(length_prefixed_tcp_framing main.cpp)
+add_test(NAME length_prefixed_tcp_framing COMMAND length_prefixed_tcp_framing --selftest)

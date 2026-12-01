@@ -29,7 +29,7 @@
 
 [meta]
 schema = 1
-updated = "2026-11-30"
+updated = "2026-12-01"
 rust_root = "rust/practices"
 cpp_root = "cpp/practices"
 
@@ -738,7 +738,7 @@ source = "mailbox"
 drills = ["X01"]
 
 # ----------------------------------------------------------------------------
-# C++ — 41 items, 001 (Rule of Five) ... 041 (coroutine mini-task)
+# C++ — 43 items, 001 (Rule of Five) ... 043 (coroutine mini-task)
 # ----------------------------------------------------------------------------
 
 # --- T0 value semantics, RAII and error modelling ----------------------------
@@ -921,10 +921,32 @@ action = "new"
 source = "examples/file_int_iter.cpp"
 drills = ["S06"]
 
+[[cpp]]
+num = "017"
+slug = "string_view_pitfalls"
+title = "string_view lifetime and lookup pitfalls"
+tier = "T1 structures"
+prio = "P1"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S05"]
+
+[[cpp]]
+num = "018"
+slug = "regex_log_parser"
+title = "Regex log parser and std::regex traps"
+tier = "T1 structures"
+prio = "P2"
+box = "30-45 min"
+action = "new"
+source = ""
+drills = ["S04", "S05"]
+
 # --- T2 abstraction: templates, type erasure, parsing -----------------------
 
 [[cpp]]
-num = "017"
+num = "019"
 slug = "type_erasure_mini_function"
 title = "Type-erased callable (mini std::function)"
 tier = "T2 abstraction"
@@ -935,7 +957,7 @@ source = "refreshers/23_advanced_templates.cpp"
 drills = ["D02", "S03"]
 
 [[cpp]]
-num = "018"
+num = "020"
 slug = "sfinae_to_concepts"
 title = "SFINAE to concepts"
 tier = "T2 abstraction"
@@ -946,7 +968,7 @@ source = "examples/template_sfinae.cpp"
 drills = ["D07", "W14"]
 
 [[cpp]]
-num = "019"
+num = "021"
 slug = "plugin_system_interfaces"
 title = "Plugin system with virtual interfaces"
 tier = "T2 abstraction"
@@ -957,7 +979,7 @@ source = "examples/factory.cpp;examples/observer.cpp"
 drills = ["D08", "D12", "X07"]
 
 [[cpp]]
-num = "020"
+num = "022"
 slug = "expression_evaluator"
 title = "Expression evaluator"
 tier = "T2 abstraction"
@@ -970,7 +992,7 @@ drills = ["S02", "D13"]
 # --- T3 concurrency and synchronisation --------------------------------------
 
 [[cpp]]
-num = "021"
+num = "023"
 slug = "threadsafe_counter"
 title = "Thread-safe counter: mutex vs atomic"
 tier = "T3 concurrency"
@@ -981,7 +1003,7 @@ source = "refreshers/31_advanced_concurrency.cpp"
 drills = ["D14", "X08"]
 
 [[cpp]]
-num = "022"
+num = "024"
 slug = "bounded_blocking_queue"
 title = "Bounded blocking queue"
 tier = "T3 concurrency"
@@ -992,7 +1014,7 @@ source = "examples/Performance/queue_thread_safe.cpp;examples/thread_queue.cpp"
 drills = ["X08"]
 
 [[cpp]]
-num = "023"
+num = "025"
 slug = "thread_pool"
 title = "Thread pool with result propagation"
 tier = "T3 concurrency"
@@ -1003,7 +1025,7 @@ source = "examples/thread_pool.cpp"
 drills = ["D02", "X08"]
 
 [[cpp]]
-num = "024"
+num = "026"
 slug = "producer_consumer"
 title = "Producer-consumer with many consumers"
 tier = "T3 concurrency"
@@ -1014,7 +1036,7 @@ source = "examples/request_queue.cpp"
 drills = ["X08"]
 
 [[cpp]]
-num = "025"
+num = "027"
 slug = "event_bus_observer"
 title = "Event bus with weak_ptr observers"
 tier = "T3 concurrency"
@@ -1025,7 +1047,7 @@ source = "examples/observer.cpp;examples/event_dispatcher.cpp"
 drills = ["D08"]
 
 [[cpp]]
-num = "026"
+num = "028"
 slug = "timer_heap_scheduler"
 title = "Timer heap scheduler"
 tier = "T3 concurrency"
@@ -1036,7 +1058,7 @@ source = "examples/watchdog.cpp;examples/Performance/monitor_cv_adv.cpp"
 drills = ["X08"]
 
 [[cpp]]
-num = "027"
+num = "029"
 slug = "lockfree_spsc_queue"
 title = "Lock-free SPSC queue"
 tier = "T3 concurrency"
@@ -1049,7 +1071,7 @@ drills = ["D14", "X08"]
 # --- T4 protocols, parsing, resilience ---------------------------------------
 
 [[cpp]]
-num = "028"
+num = "030"
 slug = "tlv_binary_protocol"
 title = "TLV binary protocol"
 tier = "T4 protocols"
@@ -1060,7 +1082,7 @@ source = "examples/bin_parser.cpp;examples/packet_receiver.cpp"
 drills = ["W06", "S05"]
 
 [[cpp]]
-num = "029"
+num = "031"
 slug = "length_prefixed_tcp_framing"
 title = "Length-prefixed TCP framing"
 tier = "T4 protocols"
@@ -1071,7 +1093,7 @@ source = "refreshers/22_network_ipc.cpp"
 drills = ["X06"]
 
 [[cpp]]
-num = "030"
+num = "032"
 slug = "backup_manifest_diff"
 title = "Backup manifest diff"
 tier = "T4 protocols"
@@ -1082,7 +1104,7 @@ source = ""
 drills = ["S07"]
 
 [[cpp]]
-num = "031"
+num = "033"
 slug = "retry_backoff_jitter"
 title = "Retry with backoff and jitter"
 tier = "T4 protocols"
@@ -1093,7 +1115,7 @@ source = ""
 drills = ["D02"]
 
 [[cpp]]
-num = "032"
+num = "034"
 slug = "token_bucket_rate_limiter"
 title = "Token bucket rate limiter"
 tier = "T4 protocols"
@@ -1104,7 +1126,7 @@ source = ""
 drills = []
 
 [[cpp]]
-num = "033"
+num = "035"
 slug = "circuit_breaker"
 title = "Circuit breaker"
 tier = "T4 protocols"
@@ -1117,7 +1139,7 @@ drills = ["W02", "D08"]
 # --- T5 memory, allocation, diagnosis ----------------------------------------
 
 [[cpp]]
-num = "034"
+num = "036"
 slug = "arena_allocator"
 title = "Arena / pool allocator"
 tier = "T5 memory"
@@ -1128,7 +1150,7 @@ source = "examples/Performance/allocator_arena.cpp;examples/Performance/allocato
 drills = ["P02"]
 
 [[cpp]]
-num = "035"
+num = "037"
 slug = "sanitizer_debugging"
 title = "Sanitizer debugging (ASan/TSan/UBSan)"
 tier = "T5 memory"
@@ -1139,7 +1161,7 @@ source = ""
 drills = ["D14", "P05"]
 
 [[cpp]]
-num = "036"
+num = "038"
 slug = "deduplicator_bounded_memory"
 title = "Deduplicator with bounded memory"
 tier = "T5 memory"
@@ -1150,7 +1172,7 @@ source = ""
 drills = ["P05"]
 
 [[cpp]]
-num = "037"
+num = "039"
 slug = "consistent_hashing_ring"
 title = "Consistent hashing ring"
 tier = "T5 memory"
@@ -1163,7 +1185,7 @@ drills = ["S04"]
 # --- T6 design and senior judgement ------------------------------------------
 
 [[cpp]]
-num = "038"
+num = "040"
 slug = "domain_model_invariants"
 title = "Domain model with enforced invariants"
 tier = "T6 design"
@@ -1174,7 +1196,7 @@ source = "refreshers/16_classes.cpp"
 drills = ["S09", "S10"]
 
 [[cpp]]
-num = "039"
+num = "041"
 slug = "metrics_collector"
 title = "Metrics collector"
 tier = "T6 design"
@@ -1185,7 +1207,7 @@ source = ""
 drills = ["D14", "X08"]
 
 [[cpp]]
-num = "040"
+num = "042"
 slug = "refactor_bad_api"
 title = "Refactor a bad API"
 tier = "T6 design"
@@ -1196,7 +1218,7 @@ source = "refreshers/18_solid.cpp"
 drills = ["D10", "S07"]
 
 [[cpp]]
-num = "041"
+num = "043"
 slug = "coroutine_mini_task"
 title = "C++20 coroutine mini-task"
 tier = "T6 design"
