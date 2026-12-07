@@ -1,7 +1,0 @@
-[package]
-name = "miri_and_clippy_lab"
-version = "0.1.0"
-edition = "2024"
-
-# No dependencies. Miri itself is a `rustup component`, not a crate: see the README.
-[dependencies]

@@ -15,949 +15,401 @@ cpp_root = "cpp/practices"
 
 [[rust]]
 num = "001"
-slug = "fizzbuzz"
-title = "FizzBuzz"
+slug = "language_basics"
+title = "Language basics: strings, numbers and iteration"
 difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+minutes = 25
+topics = ["basics", "iteration", "strings"]
 modes = ["implement", "tests"]
 prereqs = []
-summary = "Print 1..=100, replacing multiples of 3 with `Fizz`, multiples of 5 with `Buzz`, and multiples of both with `FizzBuzz`. The question is not \"can you loop\"; it is whether your answer is right *by construction* or right by luck."
+summary = "Fold the classic warm-ups into one crate: FizzBuzz words, Unicode-aware reversal, vowel counting, `max` without indexing, palindrome and primality checks, iterative and memoised Fibonacci, and a one-pass two-sum."
 
 [[rust]]
 num = "002"
-slug = "reverse_string"
-title = "Reverse a string (UTF-8 aware)"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "language_foundations"
+title = "Types, modules and traits"
+difficulty = 2
+minutes = 40
+topics = ["enums", "modules", "traits", "generics"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Reverse a `&str` into a `String`. The trap is not the loop; it is that \"a character\" means three different things in Rust — a byte, a Unicode scalar value, or a grapheme cluster — and the answer is only correct with respect to one of them."
+prereqs = ["001"]
+summary = "Model temperatures with an enum and methods, dispatch heterogeneous shapes through a trait, write a generic `largest`, and hide a range invariant behind a module's public API."
 
 [[rust]]
 num = "003"
-slug = "vowel_counter"
-title = "Count vowels"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "error_handling"
+title = "Validated types and error handling"
+difficulty = 2
+minutes = 40
+topics = ["errors", "tryfrom", "typestate"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Count the vowels in a string. The hard part is the definition, not the loop: which letters count, and what \"letter\" means once the input is Unicode."
+prereqs = ["002"]
+summary = "A custom error type implementing `std::error::Error`, an `Email` newtype built with `TryFrom`, error composition with `?` and `From`, and a typestate `Account` that can only be sent once verified."
 
 [[rust]]
 num = "004"
-slug = "max_value"
-title = "Max of a slice without indexing"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "ownership_lifetimes"
+title = "Ownership, borrowing and lifetimes"
+difficulty = 2
+minutes = 45
+topics = ["ownership", "lifetimes", "borrowing"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Return the largest value in `&[i32]`. The question is entirely about the empty slice and about what a \"missing\" answer looks like in the type system."
+prereqs = ["002"]
+summary = "Return borrowed slices from functions, spell out `'a` so the borrow checker proves safety, and build a word index whose entries point straight into the source text."
 
 [[rust]]
 num = "005"
-slug = "palindrome_check"
-title = "Palindrome check"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "iterators_closures"
+title = "Iterators, adapters and closures"
+difficulty = 2
+minutes = 40
+topics = ["iterators", "closures"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Decide whether a string reads the same backwards, **ignoring everything that is not alphanumeric and ignoring case** — `\"A man, a plan, a canal: Panama\"` is a palindrome, `\"\"` and `\"!!!\"` are too. The clause is where the work is: it turns a comparison into a filtered comparison."
+prereqs = ["002"]
+summary = "Implement `Iterator` by hand (a countdown and an infinite Fibonacci), return closures from functions, and combine filters, maps, `scan` and `windows`."
 
 [[rust]]
 num = "006"
-slug = "prime_check"
-title = "Prime check"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "smart_pointers"
+title = "Smart pointers and shared state"
+difficulty = 3
+minutes = 45
+topics = ["rc", "refcell", "arc", "mutex"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Decide whether a number is prime, fast enough that the interviewer stops at \"how would you make it faster\". The classic answer checks divisibility up to √n; the interesting part is *how you compute that bound*."
+prereqs = ["004"]
+summary = "A `Rc<RefCell<..>>` tree whose parent links are `Weak` (so no reference cycle), and an `Arc<Mutex<..>>` counter hammered by real threads."
 
 [[rust]]
 num = "007"
-slug = "fibonacci"
-title = "Fibonacci: iterative and memoised"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "interior_mutability_cache"
+title = "Interior-mutability memo cache"
+difficulty = 3
+minutes = 30
+topics = ["refcell", "caching"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Return the nth Fibonacci number. The question is really \"which implementation, and what does each one cost\" — naive recursion is O(2ⁿ), memoisation is O(n) time with O(n) space, an iterative loop is O(n) time with O(1) space, and fast doubling is O(log n)."
+prereqs = ["006"]
+summary = "Use `RefCell` so `get_or_insert_with` can compute-and-store through `&self`, computing each key exactly once (proven by a counter)."
 
 [[rust]]
 num = "008"
-slug = "two_sum"
-title = "Two-sum indices"
-difficulty = 1
-minutes = 15
-topics = ["basics", "iteration"]
+slug = "serde_config"
+title = "Typed configuration with serde"
+difficulty = 3
+minutes = 45
+topics = ["serde", "json", "toml", "config"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Given `&[i32]` and a target, return the indices of two elements that add to it. O(n) is the expected answer; O(n²) is the answer that gets you asked \"can you do better\", and sorting is the answer that quietly loses the indices."
+prereqs = ["003"]
+summary = "One `AppConfig` deserialised from both JSON and TOML with `#[serde(default)]`, serialised back, and patched field-by-field from an all-optional overrides struct."
 
 [[rust]]
 num = "009"
-slug = "types_control_functions"
-title = "Types, control flow and functions"
+slug = "cargo_tooling"
+title = "Cargo features and testing technique"
 difficulty = 2
-minutes = 45
-topics = ["types", "pattern-matching", "functions"]
+minutes = 30
+topics = ["cargo", "features", "testing"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Use scalar types, pattern matching, loops and functions to implement small parsing and classification tasks."
+prereqs = ["001"]
+summary = "Gate code behind a `#[cfg(feature = ...)]` flag, and write table-driven tests plus a non-panicking approximate-equality helper that reports every mismatch."
 
 [[rust]]
 num = "010"
-slug = "modules_visibility"
-title = "Modules and visibility"
-difficulty = 2
-minutes = 45
-topics = ["modules", "visibility", "re-exports"]
+slug = "text_parsing"
+title = "Zero-copy parsing and regex"
+difficulty = 3
+minutes = 40
+topics = ["parsing", "regex", "borrowing"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Split a crate into modules with pub(crate), re-exports and a narrow public API."
+prereqs = ["004"]
+summary = "A CSV reader whose fields are slices of the input (no per-field `String`), column lookup by header, e-mail extraction with a regex, and multi-delimiter splitting."
 
 [[rust]]
 num = "011"
-slug = "traits_generics"
-title = "Traits and generics"
-difficulty = 2
+slug = "lru_and_ring"
+title = "LRU cache and ring buffer"
+difficulty = 3
 minutes = 45
-topics = ["traits", "generics", "associated-types", "cow", "from-str", "as-ref", "deref", "index", "operators"]
+topics = ["data-structures", "lru", "ring-buffer"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Design traits, generic functions and associated types; implement FromStr, AsRef, Deref, Index, operator overloading and Cow-returning APIs."
+prereqs = ["005"]
+summary = "An LRU cache that tracks recency with a tick index for O(log n) eviction, and a fixed-capacity ring buffer that overwrites the oldest value and iterates oldest-to-newest."
 
 [[rust]]
 num = "012"
-slug = "errors_thiserror_anyhow"
-title = "Domain and application errors"
-difficulty = 2
-minutes = 45
-topics = ["errors", "thiserror", "anyhow"]
+slug = "expiring_caches"
+title = "Expiring caches with a deterministic clock"
+difficulty = 3
+minutes = 40
+topics = ["caching", "ttl", "generics"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Model domain errors and application errors with source chains and ergonomic conversions."
+prereqs = ["011"]
+summary = "A generic `TtlCache` that takes an explicit integer clock, so expiry, purging and survival are all testable to the exact tick."
 
 [[rust]]
 num = "013"
-slug = "ownership_lifetimes"
-title = "Ownership and lifetimes"
-difficulty = 2
-minutes = 60
-topics = ["ownership", "borrowing", "lifetimes"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Borrow, move and return references with explicit lifetimes; fix the classic borrow-checker traps."
-
-[[rust]]
-num = "014"
-slug = "collections_iterators_closures"
-title = "Collections, iterators and closures"
-difficulty = 2
-minutes = 45
-topics = ["collections", "iterators", "closures"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Use HashMap, iterators, adapters and closures to transform data lazily and collect deterministically."
-
-[[rust]]
-num = "015"
-slug = "smart_pointers_interior_mutability"
-title = "Smart pointers and interior mutability"
-difficulty = 2
-minutes = 60
-topics = ["box", "rc", "arc", "refcell", "mutex"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Choose Box, Rc, Arc, RefCell, Cell and Mutex correctly for shared and mutable ownership."
-
-[[rust]]
-num = "016"
-slug = "cli_config_serde"
-title = "CLI and typed configuration"
-difficulty = 2
-minutes = 60
-topics = ["cli", "config", "serde"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Parse argv, merge flags over environment over files, and deserialize typed configuration."
-
-[[rust]]
-num = "017"
-slug = "cargo_workspace_features"
-title = "Cargo workspaces, features and build scripts"
-difficulty = 2
-minutes = 60
-topics = ["cargo", "workspace", "features", "build-rs"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Structure a workspace with feature flags, profiles and a build script; explain what each changes."
-
-[[rust]]
-num = "018"
-slug = "zero_copy_csv_parser"
-title = "Zero-copy CSV line parser"
-difficulty = 2
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Sum one line of comma-separated integers. The interesting constraint is the one the name carries: no `Vec<String>`, so the parser has to work on borrowed slices and stop at the first bad field. It is the warm-up for \"parse a file too big to hold in memory\"."
-
-[[rust]]
-num = "019"
-slug = "newtype_and_tryfrom"
-title = "Validated domain newtype via TryFrom"
-difficulty = 2
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Wrap an email address in a type that cannot hold an invalid one: validate at the boundary, then let every downstream function assume the invariant instead of re-checking it. The question is about *where* validation lives, not about email grammar."
-
-[[rust]]
-num = "020"
-slug = "text_index_lifetimes"
-title = "Borrowing word index (explicit lifetimes)"
-difficulty = 2
-minutes = 40
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Build a small search index over a borrowed string. The point is not `find` — it is the lifetime on the return type: results are slices of the *source text*, so they must outlive the index object that produced them."
-
-[[rust]]
-num = "021"
-slug = "custom_iterator"
-title = "Custom Iterator implementation"
-difficulty = 3
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement `Iterator` by hand. `next` is the easy part; the question is whether the iterator behaves like a built-in one — exact `size_hint`, staying finished after it ends, and not overflowing at the edge of its range."
-
-[[rust]]
-num = "022"
-slug = "iterator_adapter_lifetimes"
-title = "Iterator adapter with lifetimes"
-difficulty = 3
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Write an iterator that *borrows* from its input: tokenize a `&str` and yield one slice per token, allocating nothing. The interesting part is not the scanning loop but the lifetime — where `'a` is declared, what it is tied to, and what changes if you elide it."
-
-[[rust]]
-num = "023"
-slug = "interior_mutability_cache"
-title = "Interior-mutability cache (get_or_init)"
-difficulty = 3
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Memoise a pure function behind `&self`, so callers can share one cache without threading `&mut` through every function that reads a value. `RefCell` makes that possible and charges for it in run-time borrows — the item is about paying that price knowingly."
-
-[[rust]]
-num = "024"
-slug = "shared_state_primitives"
-title = "Rc/RefCell vs Arc/Mutex, chosen deliberately"
-difficulty = 3
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Show the same shared mutable structure built on both pairs of primitives, and make the trade explicit rather than deciding it by habit. `Rc<RefCell<Vec<String>>>` and `Arc<Mutex<Vec<String>>>` can express *the same* API; they differ in cost, in failure mode, and in whether the type can cross a thread at all."
-
-[[rust]]
-num = "025"
-slug = "config_loader"
-title = "Config loader: JSON and TOML files"
-difficulty = 3
-minutes = 45
-topics = ["serde", "errors", "io"]
-modes = ["implement", "tests"]
-prereqs = ["004", "008"]
-summary = "Load an `AppConfig` from a file whose format is chosen by its extension. Keep I/O errors, syntax errors and invalid values distinct, and keep parsing testable without touching the filesystem."
-
-[[rust]]
-num = "026"
-slug = "expression_evaluator"
-title = "Expression evaluator (3 + 4 * 2)"
-difficulty = 3
-minutes = 45
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Evaluate integer arithmetic written as text, respecting precedence, associativity, unary minus and parentheses, and report *where* the input is wrong instead of panicking. The classic three-stage exercise (lex → parse → evaluate) done with one stage folded away."
-
-[[rust]]
-num = "027"
-slug = "lru_cache"
-title = "LRU cache with O(1) get/put"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement a fixed-capacity cache that evicts the *least recently used* entry when a new key arrives at capacity. Both `get` and `put` must be O(1) — a \"scan for the oldest entry\" solution is the one being screened out. \"Used\" means `put` or `get`; an overwrite counts as a use and moves the key to the front."
-
-[[rust]]
-num = "028"
-slug = "ring_buffer"
-title = "Ring buffer with overwrite semantics"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`RingBuffer::new(capacity)` allocates the slots once; a `capacity` of zero panics, because a ring that cannot hold anything would silently drop every write. - `push(value)` writes at `(head + len) % capacity` and returns the element it displaced — `Some(oldest)` when the buffer was full, `None` otherwise. - `pop_front()` returns the oldest element in O(1); `get(index)`, `front()`, `back()` read without removing."
-
-[[rust]]
-num = "029"
-slug = "ttl_kv_store"
-title = "TTL key-value store with deterministic clock"
-difficulty = 3
-minutes = 40
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "An in-memory key-value map where a value can carry a deadline. Two questions decide the design: *where* expiry happens (on read, or in a background sweep) and *how you test it* without sleeping for the TTL."
-
-[[rust]]
-num = "030"
-slug = "generic_cache_with_expiration"
-title = "Generic keyed cache with expiration"
-difficulty = 3
-minutes = 40
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`Cache<K, V>` holds at most `capacity` entries; inserting past that evicts the least-recently-used. - Each entry may have a TTL. `now >= expires_at` means expired (half-open), and `ttl = None` means never. - Every mutating method takes `now: Millis` — the cache owns no clock and spawns no timers. - `get` marks an entry most-recently-used; `peek` does not. Both hide expired entries."
-
-[[rust]]
-num = "031"
 slug = "streaming_median"
 title = "Streaming median with two heaps"
 difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
+minutes = 35
+topics = ["heaps", "streaming"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Insert numbers one at a time and report the median after every insert. Re-sorting on each step is O(n log n) per insert; the two-heap trick makes insert O(log n) and the query O(1), which is the answer the question is looking for."
+prereqs = ["005"]
+summary = "Maintain a running median in O(log n) per element with a max-heap and a min-heap kept within one of each other, checked against brute force."
 
 [[rust]]
-num = "032"
+num = "014"
 slug = "binary_search_tree"
-title = "Generic binary search tree with inorder iterator"
+title = "Generic binary search tree and iterator"
 difficulty = 3
 minutes = 45
-topics = ["containers", "algorithms"]
+topics = ["trees", "iterators", "generics"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "A binary search tree with insert, contains and in-order traversal, generic over `Ord`. The interesting parts are the ownership shape of an intrusive tree in safe Rust and the fact that a plain BST has no balance guarantee at all."
+prereqs = ["005"]
+summary = "A generic `Ord` BST with insert/contains and an in-order iterator built on an explicit stack, yielding borrowed values in sorted order."
 
 [[rust]]
-num = "033"
-slug = "top_k_frequent"
-title = "Top-K frequent elements"
+num = "015"
+slug = "heaps_topk"
+title = "Top-K and k-way merge with heaps"
 difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
+minutes = 40
+topics = ["heaps", "selection"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`top_k_frequent(&[i64], k) -> Vec<(usize, i64)>` returns `(count, value)` pairs, ordered by **count descending** and then by **value ascending**. - `k == 0` and an empty input return an empty vector, not a panic. - Ties are broken deterministically by value, because `HashMap` iteration order is randomised per process — an output that depends on it is an output that changes between runs."
+prereqs = ["013"]
+summary = "Find the `k` most frequent values with a bounded min-heap, and merge many sorted streams with a heap of per-stream cursors."
 
 [[rust]]
-num = "034"
-slug = "merge_k_sorted_streams"
-title = "Merge k sorted streams"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`MergeK::new(sources: Vec<I>)` takes `k` already-sorted iterators and produces one sorted iterator. - Memory is O(k): at most one buffered item per stream, never the whole input. - Equal values across streams come out in **stream order** (lower index first), so the output is stable. - An exhausted source is dropped from the heap rather than polled forever."
-
-[[rust]]
-num = "035"
+num = "016"
 slug = "graph_bfs_dfs"
-title = "Graph with BFS and DFS"
+title = "Graph traversal: BFS and DFS"
 difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
+minutes = 40
+topics = ["graphs", "bfs", "dfs"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`Graph` over `usize` node ids: `add_node`, `add_edge` (directed), `add_undirected_edge`. - `bfs(start)` → visit order, distance table, parent table; unreachable nodes stay `None`. - `dfs_preorder(start)` → depth-first order, **iteratively** (a 100k chain must not overflow the stack). - `shortest_path(start, goal)` → the fewest-edges route, or `None`. - `components()` → weakly connected components, direction ignored."
+prereqs = ["005"]
+summary = "An adjacency-list graph with deterministic breadth-first and depth-first orders and a reachability check."
 
 [[rust]]
-num = "036"
-slug = "deduplicator_bounded_memory"
-title = "Streaming deduplicator with bounded memory"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
+num = "017"
+slug = "deduplicator"
+title = "Bounded-memory streaming deduplication"
+difficulty = 4
+minutes = 40
+topics = ["hashing", "bloom-filter", "streaming"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`observe(key)` → `Verdict::New` or `Verdict::Duplicate`, with memory bounded by `2 * capacity`. - A key repeated while it is remembered is always suppressed; a key older than two generations may be re-emitted (a false negative, documented and tested). - **No false positives**: a key that has never been seen is never reported as a duplicate."
+prereqs = ["016"]
+summary = "A Bloom filter (fixed bits, double-hashing) and a deduplicator that reports first-seen keys in bounded memory, with no false negatives."
 
 [[rust]]
-num = "037"
-slug = "threadsafe_counter"
-title = "Thread-safe counter: atomic vs mutex"
-difficulty = 3
-minutes = 20
-topics = ["concurrency", "synchronisation"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "A counter that many threads increment. The API is one line; the interview is about *why* an atomic replaces a mutex, and whether `Ordering::Relaxed` is a bug or a decision."
-
-[[rust]]
-num = "038"
-slug = "bounded_blocking_queue"
-title = "Bounded blocking queue (Mutex + Condvar)"
+num = "018"
+slug = "expression_evaluator"
+title = "Recursive-descent expression evaluator"
 difficulty = 3
 minutes = 45
-topics = ["concurrency", "synchronisation"]
+topics = ["parsing", "recursion"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "A FIFO queue with a capacity: producers block when it is full, consumers block when it is empty. The buffer is trivial (`VecDeque`); the item is the *coordination* — two condition variables, the `while` loop around each wait, and what happens when a thread panics."
+prereqs = ["010"]
+summary = "Tokenise and evaluate integer arithmetic with correct `*`/`/` precedence over `+`/`-`, parentheses, unary minus, and strict error reporting."
 
 [[rust]]
-num = "039"
+num = "019"
+slug = "threadsafe_counter"
+title = "Thread-safe counters and producer/consumer"
+difficulty = 3
+minutes = 40
+topics = ["threads", "atomics", "channels"]
+modes = ["implement", "tests"]
+prereqs = ["006"]
+summary = "An atomic counter shared across threads, and a producer/consumer pipeline where many workers drain one shared channel."
+
+[[rust]]
+num = "020"
+slug = "blocking_queue"
+title = "Bounded blocking queue"
+difficulty = 3
+minutes = 45
+topics = ["threads", "condvar", "mutex"]
+modes = ["implement", "tests"]
+prereqs = ["019"]
+summary = "A bounded MPMC queue using a `Mutex` and two `Condvar`s, with blocking `push`/`pop` and `close` that wakes every waiter."
+
+[[rust]]
+num = "021"
 slug = "thread_pool"
 title = "Thread pool with graceful shutdown"
 difficulty = 3
 minutes = 45
-topics = ["concurrency", "synchronisation"]
+topics = ["threads", "channels", "raii"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "A fixed set of worker threads pulling jobs from a channel. The happy path is thirty lines; the item is the three failure modes — a pool with no workers, a job that panics, and a pool that must not hang on drop."
+prereqs = ["020"]
+summary = "A fixed-size pool that runs boxed closure jobs and, on `Drop`, closes the channel and joins every worker so no job is abandoned."
 
 [[rust]]
-num = "040"
-slug = "producer_consumer"
-title = "Producer-consumer with many consumers"
+num = "022"
+slug = "logging_tracing"
+title = "Thread-safe logging and spans"
 difficulty = 3
 minutes = 40
-topics = ["concurrency", "synchronisation"]
+topics = ["logging", "tracing", "threads"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`map_many(jobs, workers, work)` applies `work` to every job on up to `workers` threads. - Results come back in **input order**, regardless of which worker finished first. - `map_many_fallible` returns `Vec<Result<R, E>>` in the same order, so a failed job does not abort the batch. - `map_many_reporting` also returns the numbers: jobs submitted, workers actually spawned."
+prereqs = ["019"]
+summary = "A levelled logger behind a `Mutex`, safe to share across threads, plus RAII spans that record entry and exit around a block."
 
 [[rust]]
-num = "041"
-slug = "simple_logger"
-title = "Thread-safe levelled logger"
-difficulty = 3
-minutes = 30
-topics = ["concurrency", "synchronisation"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "A logger with levels. The original had the levels — defined, ordered, formatted — and printed every message regardless. So the item is really two questions: what does a level *do*, and how do you test something whose only output is stdout?"
-
-[[rust]]
-num = "042"
+num = "023"
 slug = "event_bus_observer"
-title = "Event bus with subscribe/publish"
+title = "Event bus / observer pattern"
 difficulty = 3
-minutes = 40
-topics = ["concurrency", "synchronisation"]
+minutes = 35
+topics = ["observer", "closures"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`EventBus<E>` is a channel for one event type: `subscribe`, `unsubscribe`, `publish`. - Subscribers are stored as `Weak<dyn EventHandler<E>>`, so dropping the observer's `Arc` unsubscribes it — no `unsubscribe` call required for correctness, and a dead observer never leaks. - Delivery order is subscription order (oldest first), every time."
+prereqs = ["005"]
+summary = "A typed publish/subscribe bus where subscribers are closures, with filtering and per-subscriber transforms."
 
 [[rust]]
-num = "043"
-slug = "timer_heap_scheduler"
-title = "Timer heap scheduler (schedule/cancel/expire)"
+num = "024"
+slug = "scheduler_timers"
+title = "Timer scheduler and debouncer"
 difficulty = 3
 minutes = 45
-topics = ["concurrency", "synchronisation"]
+topics = ["scheduling", "heaps", "debounce"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`schedule_in(delay, payload)` / `schedule_at(deadline, payload)` → `TimerId`. - `cancel(id)` → `false` if the id is unknown or has already fired. - `advance_to(now)` / `advance_by(delta)` → the timers that became due, in `(deadline, seq)` order. - `next_deadline()` → the earliest live deadline, or `None`; `pending()` counts live timers only."
+prereqs = ["015"]
+summary = "A min-heap timer scheduler that fires due timers in order (and honours cancellation), plus a debouncer that collapses bursts."
 
 [[rust]]
-num = "044"
-slug = "debouncer"
-title = "Debouncer"
-difficulty = 3
-minutes = 30
-topics = ["concurrency", "synchronisation"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`notify(now)` records a call; it returns `true` when it *opened* a new batch (a leading-edge consumer's signal). - `tick(now)` returns `Some(Batch { calls, first_at, last_at })` when the batch is due, and `None` otherwise. - `window = 0` fires on the next tick; the boundary is inclusive (`>= window`, not `>`). - `with_max_wait(window, max_wait)` forces an emission `max_wait` after the *first* call of a batch."
-
-[[rust]]
-num = "045"
+num = "025"
 slug = "metrics_collector"
-title = "Metrics collector: counters, gauges, histograms"
+title = "Metrics: counters, gauges, histograms"
 difficulty = 3
-minutes = 30
-topics = ["concurrency", "synchronisation"]
+minutes = 40
+topics = ["metrics", "observability"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`Counter` — monotonic `u64`, `inc`/`add`/`get`, safe to share across threads. - `Gauge` — signed `i64`, `set`/`add`/`inc`/`dec`/`get`. - `Histogram` — fixed bounds, `observe(value)`, `snapshot()` with per-bucket counts, count, sum, mean and `estimate_quantile(q)`. - `Registry` — one namespace: `counter(name)`, `gauge(name)`, `histogram(name, bounds)`, `snapshot()`."
+prereqs = ["022"]
+summary = "Counters, gauges and histograms in one registry, reducing samples to count/mean/min/max."
 
 [[rust]]
-num = "046"
+num = "026"
+slug = "sync_primitives"
+title = "OnceLock, RwLock and Barrier"
+difficulty = 3
+minutes = 40
+topics = ["sync", "threads"]
+modes = ["implement", "tests"]
+prereqs = ["019"]
+summary = "One-time global init with `OnceLock`, many-reader/one-writer sharing with `RwLock`, and a `Barrier` rendezvous that every thread must reach."
+
+[[rust]]
+num = "027"
 slug = "consistent_hashing_ring"
-title = "Consistent hashing ring with vnodes"
+title = "Consistent hashing ring"
 difficulty = 4
-minutes = 40
-topics = ["concurrency", "synchronisation"]
+minutes = 45
+topics = ["hashing", "distributed"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`Ring::new(replicas)`; `add_node` / `remove_node` (idempotent, both report whether anything changed). - `get(key)` → the owning node, or `None` on an empty ring. - `owner_counts(keys)` → per-node key counts, for the distribution checks. - A key past the last point wraps to the first: the circle has no end. - Deterministic across processes: identical layouts on every machine, with **no RNG** anywhere."
+prereqs = ["017"]
+summary = "Place nodes at many virtual points on a hash circle and map keys clockwise, so adding a node only remaps a fraction of keys."
 
 [[rust]]
-num = "047"
+num = "028"
 slug = "tlv_binary_protocol"
-title = "TLV binary protocol encoder/decoder"
+title = "TLV binary protocol"
 difficulty = 4
-minutes = 40
-topics = ["protocols", "reliability"]
+minutes = 45
+topics = ["binary", "protocol", "encoding"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`Writer::new()` builds a frame field by field: `put_u8`, `put_u16`, `put_u32`, `put_u64`, `put_str`, `put_bytes`, then `finish()` writes `\"TLV1\"`, the version byte and the little-endian `body_len` around it. Every `put_*` returns `Result<(), TlvError>` because a limit can be hit at any of them."
+prereqs = ["018"]
+summary = "Encode and strictly decode Type-Length-Value records, rejecting truncated or oversized input instead of reading past the buffer."
 
 [[rust]]
-num = "048"
+num = "029"
 slug = "backup_manifest_diff"
 title = "Backup manifest diff"
 difficulty = 4
 minutes = 40
-topics = ["protocols", "reliability"]
+topics = ["diff", "hashing"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "The format is one record per line, tab-separated, with the path percent-escaped (`%25`, `%09`, `%0a`, `%0d`): `path \\t size \\t hash \\t mtime \\t mode`, where `hash` is exactly 16 hex digits (`0` = not computed). - `Manifest::parse(&str)` establishes both invariants in one place: **sorted by path** and **one entry per path**."
+prereqs = ["017"]
+summary = "Diff two manifests of `(path, hash)` entries into added, removed and modified sets, with order-independent, sorted output."
 
 [[rust]]
-num = "049"
-slug = "length_prefixed_tcp_framing"
+num = "030"
+slug = "tcp_framing_mailbox"
 title = "Length-prefixed TCP framing"
 difficulty = 4
 minutes = 45
-topics = ["protocols", "reliability"]
+topics = ["framing", "protocol", "tcp"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`encode(payload)` prefixes the payload with its `u32` big-endian length. - `FrameDecoder::push(&[u8])` appends what `read` returned; `next_frame()` yields `Ok(Some(payload))`, `Ok(None)` when more bytes are needed, or `Err(FrameError)` when the stream can never be valid."
+prereqs = ["028"]
+summary = "Frame a byte stream with a big-endian length prefix, decode every complete frame while tolerating a partial tail, and queue messages in a FIFO mailbox."
 
 [[rust]]
-num = "050"
-slug = "retry_backoff_jitter"
-title = "Retry with backoff and jitter"
+num = "031"
+slug = "resilience_patterns"
+title = "Retry, rate limiting and circuit breaker"
 difficulty = 4
-minutes = 30
-topics = ["protocols", "reliability"]
+minutes = 50
+topics = ["resilience", "retry", "circuit-breaker"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`RetryPolicy { max_attempts, base, cap, jitter }`; `delay(attempt, entropy)` gives the wait before an attempt. - Four jitter strategies: `None`, `Full`, `Equal`, `Decorrelated`. - `retry(policy, operation, on_delay, entropy)` runs the operation, calls `on_delay` between attempts, and returns `Outcome { result, attempts, total_delay }`."
+prereqs = ["030"]
+summary = "Exponential-backoff retry with a capped delay, a token-bucket rate limiter, and a three-state circuit breaker, all driven by an explicit clock."
 
 [[rust]]
-num = "051"
-slug = "token_bucket_rate_limiter"
-title = "Token bucket rate limiter"
-difficulty = 4
-minutes = 30
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Allow up to `capacity` requests in a burst and then `rate` per second, forever. The bucket is the easy part; the interview questions are the refill boundary, the retry hint, and how you test any of it without `sleep`."
-
-[[rust]]
-num = "052"
-slug = "circuit_breaker"
-title = "Circuit breaker (closed/open/half-open)"
-difficulty = 4
-minutes = 40
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`CircuitBreaker::new(failure_threshold, open_for)`; `call(now, operation)` runs the operation or refuses it. - `state(now)` → `Closed` / `Open` / `HalfOpen`, computed from `opened_at` and `now` (no mutation). - `CallError::Rejected` (the operation never ran) vs `CallError::Inner(e)` (it ran and failed). - A failed probe re-opens the breaker **and restarts the window**; a successful probe closes it."
-
-[[rust]]
-num = "053"
-slug = "parallel_file_scanner"
-title = "Parallel file scanner with error aggregation"
-difficulty = 4
-minutes = 40
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`scan(sources, workers) -> ScanReport` over a `Vec<Source>` (name + body, in memory so tests are deterministic). - Records parse `key=value` with an integer value; blank lines and `#` comments are skipped. - A bad line produces a `ScanError { file, line, message }` — the scan **continues**. - Both `records` and `errors` come back sorted by `(file, line)`, so the report is schedule-independent."
-
-[[rust]]
-num = "054"
-slug = "versioned_api_payload"
-title = "Versioned API payload handling"
-difficulty = 4
-minutes = 40
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "The wire payload is a string map with a mandatory `version` field. - `upgrade(&Wire) -> Result<PayloadV3, VersionError>` accepts v1, v2 and v3 and returns the current struct. - A payload without `version` is `MissingVersion`; an unknown number is `UnknownVersion(n)`. - A required-but-absent field is `MissingField`; a present-but-unparseable field is `InvalidValue { field, reason }`."
-
-[[rust]]
-num = "055"
-slug = "http_client_abstraction"
-title = "HTTP client trait with a mock"
-difficulty = 4
-minutes = 30
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`HttpClient::send(&Request) -> Result<Response, TransportError>` — one method, two data types. - `Service<C: HttpClient>` exposes `fetch_user(id)` and `create_user(name)` and maps status codes to its own errors. - `ServiceError::{NotFound, Server(u16), Transport(TransportError), Decode(String)}`. - A hand-written `MockClient` scripts responses and records the requests it received."
-
-[[rust]]
-num = "056"
-slug = "safe_wrapper_over_ffi"
-title = "Safe wrapper around an unsafe OS API"
-difficulty = 4
-minutes = 30
-topics = ["unsafe", "memory"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Give a raw, page-granular OS allocation a safe Rust API: free it exactly once, never touch it afterwards, never alias a read and a write, and allow it to move between threads. The original version of this item wrapped `VirtualAlloc`/`VirtualFree`; the subject is not the FFI call, it is the *safety argument* around it — every `unsafe` block has to name the invariant it relies on, and the type has to make the…"
-
-[[rust]]
-num = "057"
-slug = "async_worker_pool"
-title = "Async worker pool with bounded work"
+num = "032"
+slug = "ffi_and_no_std"
+title = "FFI boundary and safe wrappers over unsafe"
 difficulty = 4
 minutes = 45
-topics = ["async", "concurrency"]
+topics = ["ffi", "unsafe", "abi"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Count the lines in many files, concurrently, with a cap on how many run at once — and report per-file success or failure. Each of the three pieces (`spawn_blocking`, `JoinSet`, `Semaphore`) is a question in its own right."
+prereqs = ["006"]
+summary = "Cross a `repr(C)` / `extern \"C\"` boundary, keep every `unsafe` block justified with `// SAFETY:`, and expose only safe functions to callers."
 
 [[rust]]
-num = "058"
-slug = "async_job_runner_tokio"
-title = "Async job runner with Semaphore"
+num = "033"
+slug = "parallel_and_http"
+title = "Data parallelism and an HTTP client trait"
 difficulty = 4
-minutes = 45
-topics = ["async", "concurrency"]
+minutes = 50
+topics = ["threads", "parallelism", "http", "traits"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`JobRunner::new(max_concurrent)`; `run(job)` awaits a permit, runs the job, releases it however the job ends. - A job is a closure returning a future: `F: FnOnce() -> Fut`, `Fut: Future<Output = Result<T, E>>`. - `available()`, `max_concurrent()`, `stats()` → started / completed / failed / in_flight / peak_in_flight. - `max_concurrent == 0` panics at construction: a semaphore with no permits parks every job forever."
+prereqs = ["019"]
+summary = "Map over data with scoped threads (no `'static`), round-trip a versioned message, and depend on an `HttpClient` trait with a mock instead of a real network."
 
 [[rust]]
-num = "059"
-slug = "graceful_shutdown_service"
-title = "Graceful shutdown of a worker system"
+num = "034"
+slug = "macros_and_advanced_types"
+title = "Declarative macros, const generics and GATs"
 difficulty = 4
-minutes = 45
-topics = ["async", "concurrency"]
+minutes = 50
+topics = ["macros", "const-generics", "gats"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`WorkerPool::new(workers, policy)` — `Policy::Drain` finishes everything accepted; `Policy::Cancel` finishes what is in flight and drops the queue. - `submit(job) -> Result<(), SubmitError>` — `Err(ShuttingDown)` means the job will never run, and the caller knows it. - `request_stop()` — non-blocking; `ShutdownHandle` is the cloneable version a *job* may call."
+prereqs = ["014"]
+summary = "A `macro_rules!` range assertion, a const-generic dot product whose sizes must match, and a trait with a generic associated type that borrows from `self`."
 
 [[rust]]
-num = "060"
-slug = "simple_router"
-title = "Simple router in Axum and Actix"
-difficulty = 4
-minutes = 30
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "One route table — `POST /users` and `GET /users/{id}` — implemented twice, once per framework. The point is that the *shape* of a router is framework-independent while the plumbing (extractors, state, testing) is not, so the comparison is only honest if both halves actually run."
-
-[[rust]]
-num = "061"
-slug = "crud_endpoint"
-title = "CRUD endpoint with validation and tests"
-difficulty = 4
-minutes = 40
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`POST /items` → `201` with the stored item, or `422` with `{\"error\":\"validation failed\",\"errors\":[…]}` where each error is `{\"field\":\"name\",\"message\":\"must not be empty\"}`. The id is assigned by the server. - `GET /items` → `200` with every item, ordered by id; `GET /items/{id}` → `200` or `404` (the body names the id)."
-
-[[rust]]
-num = "062"
-slug = "jwt_auth"
-title = "JWT authentication with Axum"
-difficulty = 4
-minutes = 45
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Protect an endpoint with a bearer token: mint an HS256 JWT, verify it once at the edge, and let every handler below assume the caller is authenticated. The crate was already named `axum_jwt`; it contained no JWT at all — an unauthenticated `/notes` list, a non-idempotent `CREATE TABLE` and `.unwrap()` on every query. This is the token layer the name promises."
-
-[[rust]]
-num = "063"
-slug = "sql_backend_endpoint"
-title = "SQL-backed endpoint (SQLx, in-memory test DB)"
-difficulty = 4
-minutes = 45
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "One small HTTP service, wiring the pieces a backend interview actually probes: 1. `POST /login` — check credentials against SQLite, mint an HS256 JWT. 2. Protected routes — verify the JWT, apply a per-user sliding-window rate limit, then run the handler. `POST /notes` writes a row whose author is the *signed* user id. 3. `GET /notes` — public read, so you can see the data without a token. 4."
-
-[[rust]]
-num = "064"
-slug = "repository_dependency_injection"
-title = "Repository trait with dependency injection"
-difficulty = 4
-minutes = 40
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`UserRepository` — the seam: `find(id)`, `find_by_email(email)`, `insert(NewUser) -> User`, `update(User)`. - `UserService<R: UserRepository>` — `register`, `rename`, `lookup`, with validation and the uniqueness rule. - `ServiceError` — `InvalidEmail`, `InvalidName`, `EmailTaken`, `NotFound`, `Unavailable`."
-
-[[rust]]
-num = "065"
-slug = "typestate_state_machine"
-title = "Typestate / enum state machine"
-difficulty = 4
-minutes = 30
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`Order::new(id).add_item(name, price)` → `Order<Draft>`, with `total` maintained as items are added. - `submit()` → `Result<Order<Submitted>, (Self, TransitionError)>`; an empty order is refused **and handed back**. - `pay(amount)` → `Result<Order<Paid>, (Self, TransitionError)>`; an underpayment is refused and handed back. - `cancel()` exists only on `Order<Submitted>`; `ship()` only on `Order<Paid>`."
-
-[[rust]]
-num = "066"
-slug = "trait_object_plugin_system"
-title = "Trait-object plugin system"
-difficulty = 4
-minutes = 40
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`Plugin: Send + Sync` — `name() -> &'static str`, `transform(&str) -> Result<String, PluginError>`. - `Registry` — `register`, `names`, `len`, `is_empty`, `get`, `run`, `run_all`, `concrete_type`. - `RegistryError::Duplicate` for registration; `RunError::{Unknown, Plugin}` for running. - Chain semantics: registration order, stop at the first failure."
-
-[[rust]]
-num = "067"
-slug = "ddd_domain_module"
-title = "Domain-driven module with valid transitions"
-difficulty = 4
-minutes = 40
-topics = ["backend", "http"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Value objects: `Quantity` (1..=1 000), `Money` (non-negative cents, checked arithmetic), `Sku` (normalised, validated). - Entity: `OrderLine` — private fields, built only by the root. - Root: `Order` — `place`, `add_line`, `total`, `submit`, `drain_events`, `peek_events`, plus read-only accessors. - `Status::{Draft, Submitted}`, `OrderEvent::{LineAdded, OrderPlaced}`, `OrderError` (7 variants)."
-
-[[rust]]
-num = "068"
-slug = "tcp_mailbox_server"
-title = "TCP mailbox server with a shared queue"
-difficulty = 4
-minutes = 45
-topics = ["servers", "tcp"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "A line-oriented TCP server with two commands: `PUBLISH <payload>` appends to a shared mailbox and answers `OK`; `RETRIEVE` pops the oldest message or answers `EMPTY`. Many clients, one queue. The question is where the protocol ends and the I/O begins."
-
-[[rust]]
-num = "069"
-slug = "miri_and_clippy_lab"
-title = "Miri and clippy diagnosis lab"
-difficulty = 4
-minutes = 30
-topics = ["ownership", "errors", "iterators"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Learn the two tools that find what the type checker cannot, by looking at real findings: five clippy lints whose fix preserves behaviour, one `unsafe` block that Miri *accepts*, and four that it rejects. The artefact is the diagnosis — the command run and the message that came back — not an algorithm."
-
-[[rust]]
-num = "070"
-slug = "declarative_macros"
-title = "Declarative macros"
+num = "035"
+slug = "async_service"
+title = "Async service on Tokio"
 difficulty = 5
-minutes = 60
-topics = ["macros", "macro-rules", "hygiene"]
+minutes = 150
+topics = ["async", "tokio", "concurrency", "shutdown"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Write macro_rules! macros with repetition, hygiene and a small DSL, including the shapes that fail to compile."
+prereqs = ["021"]
+summary = "Bounded concurrency with a `Semaphore`, graceful shutdown via `watch` and `select!`, cooperative cancellation with `timeout`, and an `async fn` trait."
+capstone = true
 
 [[rust]]
-num = "071"
-slug = "proc_macros"
-title = "Procedural macros"
+num = "036"
+slug = "web_service"
+title = "HTTP JSON service in Axum"
 difficulty = 5
-minutes = 60
-topics = ["proc-macro", "derive", "codegen"]
+minutes = 150
+topics = ["async", "axum", "http", "web"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement a derive-style proc macro that generates code from a struct definition."
-
-[[rust]]
-num = "072"
-slug = "testing_toolkit"
-title = "Testing toolkit"
-difficulty = 5
-minutes = 60
-topics = ["testing", "property-tests", "benchmark-shape"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Write unit, integration, property and documentation tests, plus a deterministic benchmark-shaped loop with black_box and stable output."
-
-[[rust]]
-num = "073"
-slug = "tokio_advanced"
-title = "Tokio task orchestration"
-difficulty = 5
-minutes = 60
-topics = ["tokio", "join-set", "select", "timeouts"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Use JoinSet, select!, timeouts and cancellation-safe task orchestration."
-
-[[rust]]
-num = "074"
-slug = "tracing_observability"
-title = "Tracing and observability"
-difficulty = 5
-minutes = 60
-topics = ["tracing", "spans", "structured-logs"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Emit spans and events with structured fields, and test an in-memory subscriber."
-
-[[rust]]
-num = "075"
-slug = "ffi_and_abi"
-title = "FFI and the C ABI"
-difficulty = 5
-minutes = 60
-topics = ["ffi", "unsafe", "repr-c", "maybe-uninit", "callbacks"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Call a C function through extern C, pass C-ABI callbacks, initialise storage through MaybeUninit, model repr(C) data and keep the unsafe surface audited."
-
-[[rust]]
-num = "076"
-slug = "const_generics_gats_hrtb"
-title = "Const generics, GATs and HRTBs"
-difficulty = 5
-minutes = 60
-topics = ["const-generics", "gats", "hrtb"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Use const generics, GATs and higher-ranked trait bounds in a small collection API."
-
-[[rust]]
-num = "077"
-slug = "http_client"
-title = "HTTP/1.1 client"
-difficulty = 5
-minutes = 60
-topics = ["http", "tcp", "parsing"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement an HTTP/1.1 client over TcpStream with request serialization, response parsing and timeouts."
-
-[[rust]]
-num = "078"
-slug = "database_transactions"
-title = "Database transactions"
-difficulty = 5
-minutes = 60
-topics = ["sqlx", "sqlite", "transactions"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Use SQLx with an in-memory SQLite database to commit, roll back and test a repository transaction."
-
-[[rust]]
-num = "079"
-slug = "web_middleware"
-title = "Web middleware"
-difficulty = 5
-minutes = 60
-topics = ["middleware", "http", "composition"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Model request middleware as composable layers with ordering, short-circuiting and request context."
-
-[[rust]]
-num = "080"
-slug = "async_cancellation"
-title = "Async cancellation"
-difficulty = 5
-minutes = 60
-topics = ["async", "cancellation", "timeouts"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Cancel async work with select!, timeout and abort, and distinguish cancellation from failure."
-
-[[rust]]
-num = "081"
-slug = "allocators_no_std"
-title = "Allocators and no_std"
-difficulty = 5
-minutes = 60
-topics = ["allocator", "no-std", "unsafe"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement a bump allocator and a GlobalAlloc wrapper, with a no_std library surface."
-
-[[rust]]
-num = "082"
-slug = "data_parallelism"
-title = "Data parallelism"
-difficulty = 5
-minutes = 60
-topics = ["parallelism", "threads", "rayon"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement a Rayon-style parallel map and reduce with scoped threads and deterministic result order."
-
-[[rust]]
-num = "083"
-slug = "sync_primitives"
-title = "Synchronisation primitives"
-difficulty = 5
-minutes = 60
-topics = ["rwlock", "once-lock", "barrier", "condvar"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Use RwLock, OnceLock, LazyLock, Barrier and Condvar to coordinate shared state."
-
-[[rust]]
-num = "084"
-slug = "regex_text"
-title = "Regex and text parsing"
-difficulty = 5
-minutes = 60
-topics = ["regex", "parsing", "captures"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Parse structured text with regex, named captures and explicit error reporting."
-
-[[rust]]
-num = "085"
-slug = "serde_deep_dive"
-title = "Serde deep dive"
-difficulty = 5
-minutes = 60
-topics = ["serde", "json", "toml", "schema-evolution"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Control serde representations with rename, tags, defaults, deny_unknown_fields and JSON/TOML round-trips."
-
-[[rust]]
-num = "086"
-slug = "async_traits"
-title = "Async traits and closures"
-difficulty = 5
-minutes = 60
-topics = ["async-traits", "rpitit", "async-closures"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Use async fn in traits, RPITIT and async closures without dyn-compatibility mistakes."
+prereqs = ["033"]
+summary = "A CRUD JSON service in Axum with shared state, exercised end-to-end through `tower`'s `oneshot` \u2014 no sockets, no ports."
+capstone = true
 
 # --- cpp ---------------------------------------------------------
 

@@ -1,6 +1,0 @@
-[package]
-name = "ddd_domain_module"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]

@@ -1,6 +1,0 @@
-[package]
-name = "merge_k_sorted_streams"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]

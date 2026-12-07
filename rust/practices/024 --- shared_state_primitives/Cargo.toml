@@ -1,7 +1,0 @@
-[package]
-name = "shared_state_primitives"
-version = "0.1.0"
-edition = "2024"
-
-# No dependencies: `Rc`, `RefCell`, `Arc`, `Mutex` are all `std`.
-[dependencies]

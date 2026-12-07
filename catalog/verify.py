@@ -67,8 +67,9 @@ def check_row(meta: dict, lang: str, row: dict, seen: set[str], previous: int) -
     seen.add(row["slug"])
     if not 1 <= row["difficulty"] <= 5:
         fail(f"{where}: difficulty outside 1..5")
-    if not 1 <= row["minutes"] <= 60:
-        fail(f"{where}: minutes outside 1..60")
+    cap = 240 if row.get("capstone") else 120
+    if not 1 <= row["minutes"] <= cap:
+        fail(f"{where}: minutes outside 1..{cap}")
     if not row["topics"] or not all(isinstance(topic, str) and topic for topic in row["topics"]):
         fail(f"{where}: topics must be a non-empty string list")
     if "implement" not in row["modes"] or "tests" not in row["modes"]:

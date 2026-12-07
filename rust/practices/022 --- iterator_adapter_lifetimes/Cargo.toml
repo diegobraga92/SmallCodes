@@ -1,8 +1,0 @@
-[package]
-name = "iterator_adapter_lifetimes"
-version = "0.1.0"
-edition = "2024"
-
-# No dependencies: the item is about the `'a` on an iterator's `Item`, and
-# `char_indices` already hands us the char boundaries we need.
-[dependencies]
