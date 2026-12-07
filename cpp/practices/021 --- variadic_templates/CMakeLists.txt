@@ -1,0 +1,8 @@
+add_library(variadic_templates variadic_templates.cpp)
+target_include_directories(variadic_templates PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(variadic_templates_demo main.cpp)
+target_link_libraries(variadic_templates_demo PRIVATE variadic_templates)
+
+ladder_add_gtest_test(variadic_templates_tests tests.cpp)
+target_link_libraries(variadic_templates_tests PRIVATE variadic_templates)

@@ -7,33 +7,53 @@ part you write.
 
 ## C++
 
-```
-cpp/practices/014 --- config_loader/
-├── CMakeLists.txt      add_executable + add_test
-├── main.cpp            implementation, --selftest and demo
-└── README.md           generated prompt
-```
+Every numbered item is a small multi-file project:
 
-`main.cpp` has three parts: a short `/// @file` header, the implementation in
-`namespace ladder`, and an anonymous-namespace test block. `main` dispatches on
-`--selftest`:
-
-```cpp
-int main(int argc, char** argv) {
-    const bool selftest = argc > 1 && std::string_view(argv[1]) == "--selftest";
-    const int status = run_tests();
-    if (selftest) {
-        std::printf("%s: %d failure(s)\n", status ? "FAILED" : "ok", failures);
-        return status;
-    }
-    demo();
-    return status;
-}
+```
+cpp/practices/014 --- safe_division_expected/
+├── safe_division_expected.hpp   public API in namespace ladder
+├── safe_division_expected.cpp   implementation
+├── tests.cpp                    GoogleTest TEST() cases
+├── main.cpp                     runnable demo (plain main)
+├── CMakeLists.txt               library + _demo exe + gtest test target
+└── README.md                    generated prompt
 ```
 
-The target name is the slug. The umbrella project discovers items with
-`file(GLOB ... "[0-9][0-9][0-9] --- *")`, so `extended/` is deliberately outside
-the main build.
+The header is the contract: declarations live in `namespace ladder`, and
+`<slug>.cpp` holds the definitions. `tests.cpp` proves the behaviour with
+ordinary `TEST(Suite, Name)` cases. `main.cpp` is a plain demo that exercises
+the API and prints a few lines — it never contains tests. `CMakeLists.txt` wires
+the three targets:
+
+```cmake
+add_library(<slug> <slug>.cpp)
+target_include_directories(<slug> PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(<slug>_demo main.cpp)
+target_link_libraries(<slug>_demo PRIVATE <slug>)
+
+ladder_add_gtest_test(<slug>_tests tests.cpp)
+target_link_libraries(<slug>_tests PRIVATE <slug>)
+```
+
+`ladder_add_gtest_test` (defined in the umbrella `CMakeLists.txt`) links
+`GTest::gtest_main` and registers every `TEST()` with CTest through
+`gtest_discover_tests`, so each case runs as `<slug>_tests.<Suite>.<Name>`.
+Concurrency items add `Threads::Threads` to their link line.
+
+The umbrella discovers items, in number order, with
+`file(GLOB ... "[0-9][0-9][0-9] --- *")`; a directory without a `CMakeLists.txt`
+is skipped. `extended/` and `labs/` stay outside this main build. Items that
+predate the multi-file migration keep the legacy single-`main.cpp` `--selftest`
+shape; the umbrella and CTest accept both.
+
+Build and test the whole ladder:
+
+```
+cmake -S cpp/practices -B cpp/practices/build
+cmake --build cpp/practices/build -j
+ctest --test-dir cpp/practices/build --output-on-failure
+```
 
 ## Rust
 

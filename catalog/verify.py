@@ -88,8 +88,10 @@ def check_cpp(directory: Path, where: str) -> None:
     cmake = directory / "CMakeLists.txt"
     if not cmake.is_file():
         fail(f"{where}: missing CMakeLists.txt")
-    elif "add_test" not in cmake.read_text(encoding="utf-8", errors="replace"):
-        fail(f"{where}: CMakeLists.txt has no add_test()")
+        return
+    text = cmake.read_text(encoding="utf-8", errors="replace")
+    if not any(token in text for token in ("add_test", "gtest_discover_tests", "ladder_add_gtest_test")):
+        fail(f"{where}: CMakeLists.txt registers no test (add_test/gtest_discover_tests)")
 
 
 def check_rust(directory: Path, where: str) -> None:

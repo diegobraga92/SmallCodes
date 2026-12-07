@@ -1,0 +1,8 @@
+add_library(streaming_median streaming_median.cpp)
+target_include_directories(streaming_median PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(streaming_median_demo main.cpp)
+target_link_libraries(streaming_median_demo PRIVATE streaming_median)
+
+ladder_add_gtest_test(streaming_median_tests tests.cpp)
+target_link_libraries(streaming_median_tests PRIVATE streaming_median)

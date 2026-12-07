@@ -1,0 +1,8 @@
+add_library(top_k_frequent top_k_frequent.cpp)
+target_include_directories(top_k_frequent PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(top_k_frequent_demo main.cpp)
+target_link_libraries(top_k_frequent_demo PRIVATE top_k_frequent)
+
+ladder_add_gtest_test(top_k_frequent_tests tests.cpp)
+target_link_libraries(top_k_frequent_tests PRIVATE top_k_frequent)

@@ -1,0 +1,9 @@
+add_library(bounded_blocking_queue bounded_blocking_queue.cpp)
+target_include_directories(bounded_blocking_queue PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(bounded_blocking_queue PUBLIC Threads::Threads)
+
+add_executable(bounded_blocking_queue_demo main.cpp)
+target_link_libraries(bounded_blocking_queue_demo PRIVATE bounded_blocking_queue)
+
+ladder_add_gtest_test(bounded_blocking_queue_tests tests.cpp)
+target_link_libraries(bounded_blocking_queue_tests PRIVATE bounded_blocking_queue)

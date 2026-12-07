@@ -1,0 +1,8 @@
+add_library(variant_optional_any variant_optional_any.cpp)
+target_include_directories(variant_optional_any PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(variant_optional_any_demo main.cpp)
+target_link_libraries(variant_optional_any_demo PRIVATE variant_optional_any)
+
+ladder_add_gtest_test(variant_optional_any_tests tests.cpp)
+target_link_libraries(variant_optional_any_tests PRIVATE variant_optional_any)

@@ -1,0 +1,8 @@
+add_library(safe_division_expected safe_division_expected.cpp)
+target_include_directories(safe_division_expected PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(safe_division_expected_demo main.cpp)
+target_link_libraries(safe_division_expected_demo PRIVATE safe_division_expected)
+
+ladder_add_gtest_test(safe_division_expected_tests tests.cpp)
+target_link_libraries(safe_division_expected_tests PRIVATE safe_division_expected)

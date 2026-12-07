@@ -1,0 +1,8 @@
+add_library(concepts_basic concepts_basic.cpp)
+target_include_directories(concepts_basic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(concepts_basic_demo main.cpp)
+target_link_libraries(concepts_basic_demo PRIVATE concepts_basic)
+
+ladder_add_gtest_test(concepts_basic_tests tests.cpp)
+target_link_libraries(concepts_basic_tests PRIVATE concepts_basic)

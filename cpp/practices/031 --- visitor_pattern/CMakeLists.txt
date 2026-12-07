@@ -1,0 +1,8 @@
+add_library(visitor_pattern visitor_pattern.cpp)
+target_include_directories(visitor_pattern PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(visitor_pattern_demo main.cpp)
+target_link_libraries(visitor_pattern_demo PRIVATE visitor_pattern)
+
+ladder_add_gtest_test(visitor_pattern_tests tests.cpp)
+target_link_libraries(visitor_pattern_tests PRIVATE visitor_pattern)

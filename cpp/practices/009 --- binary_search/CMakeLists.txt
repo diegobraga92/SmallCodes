@@ -1,0 +1,8 @@
+add_library(binary_search binary_search.cpp)
+target_include_directories(binary_search PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(binary_search_demo main.cpp)
+target_link_libraries(binary_search_demo PRIVATE binary_search)
+
+ladder_add_gtest_test(binary_search_tests tests.cpp)
+target_link_libraries(binary_search_tests PRIVATE binary_search)

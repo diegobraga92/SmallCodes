@@ -1,0 +1,8 @@
+add_library(stl_algorithms stl_algorithms.cpp)
+target_include_directories(stl_algorithms PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(stl_algorithms_demo main.cpp)
+target_link_libraries(stl_algorithms_demo PRIVATE stl_algorithms)
+
+ladder_add_gtest_test(stl_algorithms_tests tests.cpp)
+target_link_libraries(stl_algorithms_tests PRIVATE stl_algorithms)

@@ -38,6 +38,16 @@ def item_dir(meta: dict, lang: str, row: dict) -> Path:
 def run_block(lang: str, row: dict) -> str:
     name = f"{row['num']} --- {row['slug']}"
     if lang == "cpp":
+        migrated = (ROOT / "cpp" / "practices" / f"{row['num']} --- {row['slug']}" / "tests.cpp").is_file()
+        if migrated:
+            return (
+                "```sh\n"
+                "cd cpp/practices\n"
+                "cmake -S . -B build\n"
+                "cmake --build build -j\n"
+                f"ctest --test-dir build -R '^{row['slug']}' --output-on-failure\n"
+                "```"
+            )
         return (
             "```sh\n"
             "cd cpp/practices\n"
@@ -64,14 +74,26 @@ def run_block(lang: str, row: dict) -> str:
 def item_readme(lang: str, row: dict) -> str:
     topics = ", ".join(f"`{topic}`" for topic in row["topics"])
     if lang == "cpp":
-        examples = (
-            "Run the executable with no arguments for a short demo, or with "
-            "`--selftest` for the assertions CTest runs."
-        )
-        interface = (
-            "`main.cpp` is the complete translation unit. Public helpers live in "
-            "`namespace ladder`; `--selftest` returns non-zero on failure."
-        )
+        migrated = (ROOT / "cpp" / "practices" / f"{row['num']} --- {row['slug']}" / "tests.cpp").is_file()
+        if migrated:
+            examples = (
+                "`ctest` runs the GoogleTest suite; `-R` selects this item's cases. "
+                "Build and run the `_demo` target for a short demonstration."
+            )
+            interface = (
+                "Declarations live in `<slug>.hpp` under `namespace ladder`; the "
+                "GoogleTest cases in `tests.cpp` are the specification, and "
+                "`main.cpp` is a small demo."
+            )
+        else:
+            examples = (
+                "Run the executable with no arguments for a short demo, or with "
+                "`--selftest` for the assertions CTest runs."
+            )
+            interface = (
+                "`main.cpp` is the complete translation unit. Public helpers live in "
+                "`namespace ladder`; `--selftest` returns non-zero on failure."
+            )
     elif row["slug"] == "simple_router":
         examples = "Run `cargo test` in both `axum/` and `actix/`; each crate has its own tests."
         interface = "The two implementations are `axum/src/main.rs` and `actix/src/main.rs`; `reference/` holds the shared sketch."

@@ -1,2 +1,8 @@
-add_executable(operator_overloading main.cpp)
-add_test(NAME operator_overloading COMMAND operator_overloading --selftest)
+add_library(operator_overloading operator_overloading.cpp)
+target_include_directories(operator_overloading PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(operator_overloading_demo main.cpp)
+target_link_libraries(operator_overloading_demo PRIVATE operator_overloading)
+
+ladder_add_gtest_test(operator_overloading_tests tests.cpp)
+target_link_libraries(operator_overloading_tests PRIVATE operator_overloading)

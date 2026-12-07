@@ -1,0 +1,8 @@
+add_library(coroutines_generator coroutines_generator.cpp)
+target_include_directories(coroutines_generator PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(coroutines_generator_demo main.cpp)
+target_link_libraries(coroutines_generator_demo PRIVATE coroutines_generator)
+
+ladder_add_gtest_test(coroutines_generator_tests tests.cpp)
+target_link_libraries(coroutines_generator_tests PRIVATE coroutines_generator)

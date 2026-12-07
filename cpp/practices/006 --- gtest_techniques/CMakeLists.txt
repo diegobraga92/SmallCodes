@@ -1,0 +1,8 @@
+add_library(gtest_techniques gtest_techniques.cpp)
+target_include_directories(gtest_techniques PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(gtest_techniques_demo main.cpp)
+target_link_libraries(gtest_techniques_demo PRIVATE gtest_techniques)
+
+ladder_add_gtest_test(gtest_techniques_tests tests.cpp)
+target_link_libraries(gtest_techniques_tests PRIVATE gtest_techniques)

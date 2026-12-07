@@ -1,0 +1,8 @@
+add_library(atomics_lockfree atomics_lockfree.cpp)
+target_include_directories(atomics_lockfree PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(atomics_lockfree_demo main.cpp)
+target_link_libraries(atomics_lockfree_demo PRIVATE atomics_lockfree Threads::Threads)
+
+ladder_add_gtest_test(atomics_lockfree_tests tests.cpp)
+target_link_libraries(atomics_lockfree_tests PRIVATE atomics_lockfree Threads::Threads)

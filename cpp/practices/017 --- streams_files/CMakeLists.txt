@@ -1,0 +1,8 @@
+add_library(streams_files streams_files.cpp)
+target_include_directories(streams_files PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(streams_files_demo main.cpp)
+target_link_libraries(streams_files_demo PRIVATE streams_files)
+
+ladder_add_gtest_test(streams_files_tests tests.cpp)
+target_link_libraries(streams_files_tests PRIVATE streams_files)

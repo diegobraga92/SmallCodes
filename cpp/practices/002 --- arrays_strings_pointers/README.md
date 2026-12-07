@@ -5,21 +5,21 @@
 
 ## Problem
 
-Traverse C arrays, pointers and strings safely; implement count, reverse and join without overrunning a buffer.
+Traverse raw storage by pointer and explicit length without overrunning a buffer: count, reverse in place and join.
 
 ## Examples
 
-Run the executable with no arguments for a short demo, or with `--selftest` for the assertions CTest runs.
+`ctest` runs the GoogleTest suite; `-R` selects this item's cases. Build and run the `_demo` target for a short demonstration.
 
 ## Interface
 
-`main.cpp` is the complete translation unit. Public helpers live in `namespace ladder`; `--selftest` returns non-zero on failure.
+Declarations live in `<slug>.hpp` under `namespace ladder`; the GoogleTest cases in `tests.cpp` are the specification, and `main.cpp` is a small demo.
 
 ## Run
 
 ```sh
 cd cpp/practices
 cmake -S . -B build
-cmake --build build --target arrays_strings_pointers
-ctest --test-dir build -R '^arrays_strings_pointers$' --output-on-failure
+cmake --build build -j
+ctest --test-dir build -R '^arrays_strings_pointers' --output-on-failure
 ```

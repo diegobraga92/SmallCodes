@@ -1,2 +1,8 @@
-add_executable(arrays_strings_pointers main.cpp)
-add_test(NAME arrays_strings_pointers COMMAND arrays_strings_pointers --selftest)
+add_library(arrays_strings_pointers arrays_strings_pointers.cpp)
+target_include_directories(arrays_strings_pointers PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(arrays_strings_pointers_demo main.cpp)
+target_link_libraries(arrays_strings_pointers_demo PRIVATE arrays_strings_pointers)
+
+ladder_add_gtest_test(arrays_strings_pointers_tests tests.cpp)
+target_link_libraries(arrays_strings_pointers_tests PRIVATE arrays_strings_pointers)

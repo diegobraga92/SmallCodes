@@ -967,10 +967,10 @@ slug = "types_control_functions"
 title = "Types, control flow and functions"
 difficulty = 1
 minutes = 45
-topics = ["types", "control-flow", "functions"]
+topics = ["types", "control-flow", "functions", "expected"]
 modes = ["implement", "tests"]
 prereqs = []
-summary = "Parse, clamp and format integers with explicit error returns; use the type system instead of sentinels."
+summary = "Parse, clamp and classify integers with std::from_chars and std::expected; use the type system and an error enum instead of sentinel values."
 
 [[cpp]]
 num = "002"
@@ -981,785 +981,345 @@ minutes = 45
 topics = ["arrays", "pointers", "strings"]
 modes = ["implement", "tests"]
 prereqs = []
-summary = "Traverse C arrays, pointers and strings safely; implement count, reverse and join without overrunning a buffer."
+summary = "Traverse raw storage by pointer and explicit length without overrunning a buffer: count, reverse in place and join."
 
 [[cpp]]
 num = "003"
 slug = "classes_raii"
 title = "Classes and RAII"
-difficulty = 1
-minutes = 45
+difficulty = 2
+minutes = 60
 topics = ["classes", "raii", "move-semantics"]
 modes = ["implement", "tests"]
 prereqs = []
-summary = "Build a move-only owning class whose destructor releases exactly once and whose invariants survive every operation."
+summary = "Build a move-only owning buffer whose destructor frees exactly once and whose moves never leave two owners pointing at one allocation."
 
 [[cpp]]
 num = "004"
 slug = "operator_overloading"
 title = "Operator overloading"
-difficulty = 1
-minutes = 45
+difficulty = 2
+minutes = 60
 topics = ["operators", "value-types"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Give a small value type arithmetic, comparison, indexing and stream operators with consistent semantics."
+prereqs = ["003"]
+summary = "Give a small value type arithmetic, comparison and streaming operators that stay consistent with one another."
 
 [[cpp]]
 num = "005"
-slug = "inheritance_polymorphism"
-title = "Inheritance and polymorphism"
-difficulty = 1
-minutes = 45
-topics = ["inheritance", "polymorphism", "virtual"]
+slug = "compilation"
+title = "Compilation model and CMake"
+difficulty = 2
+minutes = 60
+topics = ["compilation", "linkage", "preprocessor", "cmake"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Model a polymorphic hierarchy with virtual functions, a virtual destructor and unique_ptr ownership."
+prereqs = ["001"]
+summary = "Split a small program across translation units and prove the linkage rules: an inline variable, an inline function, one extern definition and conditional compilation."
 
 [[cpp]]
 num = "006"
-slug = "stl_containers_algorithms"
-title = "STL containers and algorithms"
-difficulty = 1
-minutes = 45
-topics = ["stl", "containers", "algorithms"]
+slug = "gtest_techniques"
+title = "GoogleTest techniques"
+difficulty = 2
+minutes = 60
+topics = ["testing", "gtest", "fixtures", "parameterized"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Solve counting, filtering, sorting and grouping tasks with STL containers and algorithms rather than hand-written loops."
+prereqs = ["001"]
+summary = "Tour the test framework itself: plain TEST, fixtures (TEST_F), parameterised cases (TEST_P), exception assertions and SCOPED_TRACE."
 
 [[cpp]]
 num = "007"
-slug = "iostream_filesystem"
-title = "Iostreams and filesystem"
-difficulty = 1
-minutes = 45
-topics = ["iostream", "filesystem", "io"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Read and write line-oriented data through iostreams and enumerate files with std::filesystem."
-
-[[cpp]]
-num = "008"
-slug = "exceptions_and_expected"
-title = "Exceptions and std::expected"
-difficulty = 1
-minutes = 45
-topics = ["errors", "exceptions", "expected"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Report failures with exceptions and std::expected; keep both APIs composable and testable."
-
-[[cpp]]
-num = "009"
-slug = "const_constexpr_static_assert"
-title = "const, constexpr and static_assert"
-difficulty = 1
-minutes = 45
-topics = ["constexpr", "compile-time", "static-assert"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Compute values at compile time, enforce invariants with static_assert and expose constexpr APIs."
-
-[[cpp]]
-num = "010"
-slug = "compilation_model_cmake"
-title = "Compilation model and CMake"
-difficulty = 1
-minutes = 45
-topics = ["compilation", "linkage", "cmake", "preprocessor", "attributes"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Split a small program across translation units; use inline, extern, include guards, a macro and conditional compilation correctly under CMake."
-
-[[cpp]]
-num = "011"
-slug = "raii_file_wrapper"
-title = "RAII file descriptor wrapper"
-difficulty = 2
-minutes = 30
-topics = ["value-semantics", "raii"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Wrap a POSIX file descriptor so that it is closed exactly once, never copied, and still usable after being moved from — the three failure modes of hand-written `open`/`close`. Errors are values (`std::optional`), not exceptions, so a failed open cannot leave a half-built owner."
-
-[[cpp]]
-num = "012"
-slug = "scope_guard"
-title = "Scope guard"
-difficulty = 2
-minutes = 30
-topics = ["value-semantics", "raii"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Run a cleanup action when a scope ends, for *every* way a scope can end: fall-through, `return`, `break`, or an exception unwinding through it — without writing the same cleanup line at each exit."
-
-[[cpp]]
-num = "013"
-slug = "safe_division_expected"
-title = "Safe division with std::expected"
-difficulty = 2
-minutes = 30
-topics = ["value-semantics", "raii"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Divide two `int`s and report *both* ways it can fail — zero denominator and `INT_MIN / -1` — without an exception, a sentinel value, or an out-parameter. Then compose two such operations into a pipeline in which the first failure short-circuits the rest."
-
-[[cpp]]
-num = "014"
-slug = "config_loader"
-title = "Config loader"
-difficulty = 2
-minutes = 30
-topics = ["value-semantics", "raii"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Parse `key = value` text: ignore blanks and comments, trim, let later assignments override earlier ones, strip optional quotes, and report malformed lines *with their line numbers* while still parsing the rest. Then hand out typed values (`int`, `bool`) without throwing."
-
-[[cpp]]
-num = "015"
 slug = "ring_buffer"
 title = "Ring buffer with wraparound"
 difficulty = 2
-minutes = 30
+minutes = 45
 topics = ["containers", "algorithms"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "A queue of fixed capacity, allocated once, that never shifts elements on push or pop: a write index and a read index that both wrap. The honest difficulty is not the modulo — it is that a wrapped buffer's contents are **not contiguous**, and that \"full\" and \"empty\" look identical if you only track the two indices."
+prereqs = ["002"]
+summary = "A fixed-capacity FIFO that never shifts elements: a read and a write index that both wrap, and a size that disambiguates full from empty."
 
 [[cpp]]
-num = "016"
+num = "008"
 slug = "top_k_frequent"
-title = "Top-K frequent elements"
+title = "Top-K frequent tokens"
 difficulty = 2
-minutes = 30
+minutes = 45
 topics = ["containers", "algorithms"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Given a stream of tokens, keep the K most frequent ones. Count as they arrive; answer on demand, deterministically, without ever holding the whole stream. K is fixed at construction and may be larger than the vocabulary, or zero."
+prereqs = ["001"]
+summary = "Count tokens as they arrive and answer the K most frequent on demand, ordered by count then token so the result is deterministic."
 
 [[cpp]]
-num = "017"
-slug = "generic_binary_search"
+num = "009"
+slug = "binary_search"
 title = "Generic iterator-based binary search"
 difficulty = 2
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Write `lower_bound` from scratch, generic over the iterator category and over the comparison: return the first position in a partitioned range where a value could be inserted, without ever assuming the element type equals the probe type. Then answer the question `lower_bound` does not answer — \"is it there?\" — without introducing the off-by-one that half the codebase does."
-
-[[cpp]]
-num = "018"
-slug = "flatten_nested_vector"
-title = "Flatten a nested vector"
-difficulty = 2
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Turn `std::vector<std::vector<T>>` into a `std::vector<T>`, preserving row order and skipping empty rows, in one pass and one allocation. Then do it again for a tree of arbitrary depth, where each node carries its own values and any number of children, and produce the same pre-order sequence without recursing."
-
-[[cpp]]
-num = "019"
-slug = "string_view_pitfalls"
-title = "string_view lifetime and lookup pitfalls"
-difficulty = 2
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Pass text around without copying it, and do not corrupt memory doing so. `string_view` is a pointer and a length — nothing more — and every bug in this item follows from forgetting that: it does not own its bytes, it does not end in `'\\0'`, and its lifetime is somebody else's promise."
-
-[[cpp]]
-num = "020"
-slug = "retry_backoff_jitter"
-title = "Retry with backoff and jitter"
-difficulty = 2
-minutes = 30
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`retry(op, policy, hooks, stop)` calls `op` until it returns a value, the attempt count runs out, the caller cancels, or the next delay does not fit the total budget. - `op` reports failure as `std::expected<T, AttemptFailure>`, and `AttemptFailure::kind` says whether another attempt could help. A `Permanent` failure returns on the **first** attempt."
-
-[[cpp]]
-num = "021"
-slug = "move_semantics_rule_of_five"
-title = "Move semantics and the Rule of Five"
-difficulty = 3
-minutes = 30
-topics = ["value-semantics", "raii"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "One class owns a heap buffer, so the compiler's defaults are all wrong: the implicit copy copies the pointer (double free), and declaring a destructor suppresses the implicit move. Write all five special members by hand and prove, with a live-allocation counter, that none of the four combinations leaks, double-frees, or silently degrades to a copy."
-
-[[cpp]]
-num = "022"
-slug = "minimal_unique_ptr"
-title = "Minimal unique_ptr"
-difficulty = 3
 minutes = 45
-topics = ["value-semantics", "raii"]
+topics = ["algorithms", "iterators"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Own one object, exactly. That means: no copy, a move that transfers, a destructor that frees, and `reset`/`release` behaving as the standard ones do — while staying **one pointer in size**, because every byte of state on a smart pointer is a byte paid by every user."
+prereqs = ["002"]
+summary = "Write lower_bound from scratch, generic over iterator and comparison, then answer whether a value is present without the classic off-by-one."
 
 [[cpp]]
-num = "023"
-slug = "dynamic_vector_lite"
-title = "std::vector-like dynamic array"
-difficulty = 3
-minutes = 45
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Grow a contiguous array in place with amortised O(1) `push_back`, without ever constructing an element nobody asked for, without losing the strong exception guarantee when a relocation throws, and without reading a moved-from element when the argument aliases the buffer. The interesting part is not the pointer; it is what growth does to objects that already exist."
-
-[[cpp]]
-num = "024"
+num = "010"
 slug = "lru_cache"
-title = "LRU cache with O(1) get/put"
+title = "LRU cache with O(1) get and put"
 difficulty = 3
-minutes = 30
+minutes = 60
 topics = ["containers", "algorithms"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Hold at most `capacity` entries, evicting the least recently *used* one (not the oldest inserted), with `find` and `put` both O(1) on average. Every operation must also refresh recency in O(1) — which rules out \"search the list for the key\", and forces the lookup structure and the ordering structure to be kept in agreement after every mutation."
+prereqs = ["008"]
+summary = "Hold at most capacity entries, evicting the least recently used, with get and put both O(1) via a usage list and a hash map kept in agreement."
 
 [[cpp]]
-num = "025"
-slug = "ttl_kv_store"
-title = "TTL key-value store"
-difficulty = 3
-minutes = 40
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Store values that stop existing at a deadline: never return an expired value, and still reclaim the memory of keys nobody reads again. Both halves matter — the naive \"check the deadline on read\" leaks every key that is never read, and the naive \"scan everything on a timer\" is O(n) per pass. And the whole thing must be testable without `sleep_for`."
-
-[[cpp]]
-num = "026"
-slug = "merge_k_sorted_streams"
-title = "Merge k sorted streams"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Given `k` ascending streams, produce one ascending stream. The naive answer — read them all into a vector and sort — is O(n log n) time and O(n) memory, and it cannot merge streams that do not fit in memory or do not end. The answer that matters keeps one value per stream and pulls only what the consumer asks for: O(n log k) time, O(k) memory, and no speculative reading."
-
-[[cpp]]
-num = "027"
+num = "011"
 slug = "streaming_median"
-title = "Streaming median"
+title = "Streaming median with two heaps"
 difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
+minutes = 60
+topics = ["containers", "heaps"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "Report the median after every insert, with the whole stream available one value at a time. Sorting on each query is O(n log n) per insert; keeping a sorted vector is O(n) per insert from the shifting. Both are avoidable, because a median does not need the middle *element* — it needs the **boundary between the lower and upper halves**."
+prereqs = ["007"]
+summary = "Insert numbers one at a time and report the median after every insert: two heaps make insert O(log n) and the query O(1)."
 
 [[cpp]]
-num = "028"
-slug = "stl_compatible_iterator"
-title = "STL-compatible custom iterator"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`cpp/examples/file_int_iter.cpp` asks for an iterator over the integers of a text file, one per line, with a strict line grammar: * one or more digits, no leading zeros unless the value is zero; * an optional `+`/`-` sign; * magnitude at most 1 000 000 000; * optional blanks before and after; * every other line is **discarded** — `2u1`, `23.9`, `#12`, `00`, `++1`, `2000000000`."
-
-[[cpp]]
-num = "029"
-slug = "regex_log_parser"
-title = "Regex log parser and std::regex traps"
-difficulty = 3
-minutes = 30
-topics = ["containers", "algorithms"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Turn `[INFO] 2026-01-12T10:30:00 server started` into three fields, for millions of lines. The pattern is the easy part; the five ways `std::regex` is misused in production code are not: recompiling per line, `match` vs `search`, greedy capture, the `match[0]` off-by-one, and storing sub-matches that point into the line you just freed."
-
-[[cpp]]
-num = "030"
-slug = "tlv_binary_protocol"
-title = "TLV binary protocol"
-difficulty = 3
-minutes = 40
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Wire format: `magic:4=\"TLV1\"`, `version:u8=1`, `body_len:u32`, then `body` — a sequence of `tag:u8`, `len:u16`, `payload:len` fields. Nothing is host-endian, nothing is padded, nothing depends on a struct's layout. - `TlvWriter` writes fields by tag with a stated width (`put_u8/u16/u32/u64`, `put_bytes`, `put_string`) and emits a complete frame in `finish()`. - `TlvReader` parses a frame once."
-
-[[cpp]]
-num = "031"
-slug = "length_prefixed_tcp_framing"
-title = "Length-prefixed TCP framing"
-difficulty = 3
-minutes = 45
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Wire format: `len:u32` big-endian, then exactly `len` bytes of payload. The payload is opaque here — this layer frames, it does not parse (that is item 030's job, one layer up). - `send_frame(stream, payload)` writes the prefix and the payload, using two `send_all` calls so no extra copy is needed; `encode_frame(payload)` is the build-then-send alternative."
-
-[[cpp]]
-num = "032"
-slug = "backup_manifest_diff"
-title = "Backup manifest diff"
-difficulty = 3
-minutes = 40
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Text format, one record per line, five tab-separated fields: `path \\t size \\t hash \\t mtime \\t mode`. - `path` is percent-escaped: `%`, TAB (`%09`), LF (`%0a`) and CR (`%0d`) are escaped, and a literal `%41` in a filename is written `%2541`, so decoding is injective. `%00` is refused: a path with a NUL in it cannot be handed to the OS, so accepting it would only move the failure downstream."
-
-[[cpp]]
-num = "033"
-slug = "token_bucket_rate_limiter"
-title = "Token bucket rate limiter"
-difficulty = 3
-minutes = 30
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`try_acquire(n)` refills from elapsed time, then takes `n` tokens if the bucket holds that many. It is all-or-nothing: a refused request changes nothing. - `available()` reports the tokens at *now*, refilled — a report that skips the refill says \"empty\" about a bucket a request would have succeeded against. - The clock is injected."
-
-[[cpp]]
-num = "034"
-slug = "circuit_breaker"
-title = "Circuit breaker"
-difficulty = 3
-minutes = 40
-topics = ["protocols", "reliability"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "A breaker wraps one dependency and answers one question: `allow()` — may this call proceed? - Consecutive failures cross `failure_threshold` → `Open`. A success in `Closed` clears the counter, so \"three in a row\" means three in a row, not three since process start. - `Open` refuses everything until `reset_timeout` has elapsed *since it opened*."
-
-[[cpp]]
-num = "035"
-slug = "event_bus_observer"
-title = "Event bus with weak_ptr observers"
-difficulty = 3
-minutes = 40
-topics = ["concurrency", "synchronisation"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`subscribe<Event>(std::shared_ptr<const void> owner, Handler)` registers a handler for one event type and returns a move-only `Subscription`; dropping the `Subscription` disconnects immediately. - `publish(event)` invokes every live observer of that exact type, in subscription order, and returns how many were invoked. A type with no channel costs one map lookup and invokes nobody."
-
-[[cpp]]
-num = "036"
-slug = "threadsafe_counter"
-title = "Thread-safe counter: mutex vs atomic"
-difficulty = 3
-minutes = 20
-topics = ["concurrency", "synchronisation"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Count increments from four threads, 25 000 each, and get exactly 100 000 every single run. Then: - show that `std::mutex`, `std::atomic::fetch_add(relaxed)` and a CAS retry loop all produce that same number, so the lock is a cost with no correctness benefit *for this operation*; - show what padding changes, in bytes rather than in nanoseconds; - and show the case where the atomic still needs ordering: publishing a…"
-
-[[cpp]]
-num = "037"
+num = "012"
 slug = "bounded_blocking_queue"
 title = "Bounded blocking queue"
 difficulty = 3
-minutes = 45
+minutes = 60
 topics = ["concurrency", "synchronisation"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "N producers, M consumers, one queue with a fixed capacity. - `push` blocks while the queue is full; `pop` blocks while it is empty. - `close()` means \"no more items will be pushed\". Consumers still receive everything already queued and only then see the end. - Shutdown must never hang: closing wakes every producer and every consumer, wherever they are waiting."
+prereqs = ["003"]
+summary = "A FIFO with a capacity: producers block when full, consumers block when empty, and close wakes everyone so shutdown never hangs."
 
 [[cpp]]
-num = "038"
+num = "013"
 slug = "thread_pool"
 title = "Thread pool with result propagation"
 difficulty = 3
-minutes = 45
+minutes = 60
 topics = ["concurrency", "synchronisation"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`ThreadPool(n)` starts `n` workers. - `submit(fn)` queues `fn`, never blocks while the backlog has room, and returns `std::future<invoke_result_t<fn>>`. - A task that throws must deliver the exception to `future.get()`, not kill a worker. - `stop()` (and the destructor) must let queued work finish, then join. After `stop()`, `submit` fails loudly instead of returning a future nobody will ever satisfy."
+prereqs = ["012"]
+summary = "A fixed set of workers pulling jobs from a queue: submit returns a future, a throwing task delivers its exception to that future, and stop drains then joins."
 
 [[cpp]]
-num = "039"
-slug = "producer_consumer"
-title = "Producer-consumer with many consumers"
+num = "014"
+slug = "safe_division_expected"
+title = "Safe division with std::expected"
+difficulty = 2
+minutes = 45
+topics = ["error-handling", "expected"]
+modes = ["implement", "tests"]
+prereqs = ["001"]
+summary = "Integer division and modulo that report failure as a value: divide-by-zero and the one signed overflow case become data the caller must handle, never a trap."
+
+[[cpp]]
+num = "015"
+slug = "inheritance_polymorphism"
+title = "Inheritance and virtual dispatch"
+difficulty = 2
+minutes = 60
+topics = ["inheritance", "polymorphism", "virtual"]
+modes = ["implement", "tests"]
+prereqs = ["003"]
+summary = "An abstract Shape interface with Circle and Rectangle overrides, driven through base-class pointers so one loop computes many areas without a type tag."
+
+[[cpp]]
+num = "016"
+slug = "stl_algorithms"
+title = "Composing the standard algorithms"
+difficulty = 2
+minutes = 60
+topics = ["algorithms", "stl", "functional"]
+modes = ["implement", "tests"]
+prereqs = ["002"]
+summary = "Replace hand-written loops with copy_if, transform, accumulate, sort and count_if so the intent lives in the algorithm name rather than the iteration."
+
+[[cpp]]
+num = "017"
+slug = "streams_files"
+title = "Streams and filesystem I/O"
+difficulty = 2
+minutes = 60
+topics = ["iostream", "filesystem", "parsing"]
+modes = ["implement", "tests"]
+prereqs = ["014"]
+summary = "Parse key=value lines from any std::istream and round-trip whole files through std::filesystem; streams are the seam that makes I/O testable without a console."
+
+[[cpp]]
+num = "018"
+slug = "const_constexpr_static_assert"
+title = "constexpr and static_assert"
+difficulty = 2
+minutes = 45
+topics = ["constexpr", "static-assert", "templates"]
+modes = ["implement", "tests"]
+prereqs = ["001"]
+summary = "Push computation to compile time: constexpr factorial, fibonacci and primality, static_assert to prove them, and if constexpr to specialise category by type."
+
+[[cpp]]
+num = "019"
+slug = "move_semantics_performance"
+title = "Move semantics and value categories"
 difficulty = 3
-minutes = 40
-topics = ["concurrency", "synchronisation"]
+minutes = 60
+topics = ["move-semantics", "raii", "performance"]
 modes = ["implement", "tests"]
-prereqs = []
-summary = "`RequestPipeline(workers, capacity, handler)` starts `workers` consumer threads over a queue that holds at most `capacity` requests. - `submit(id)` returns `std::future<Response>`; when the queue is full it blocks (backpressure) rather than growing without bound. - After `shutdown()` no new request is accepted: `submit` returns `std::nullopt` instead of blocking forever or handing out a future nobody will satisfy."
+prereqs = ["003"]
+summary = "A buffer that tallies every copy and move: the move ctor steals the pointer and empties the source, copy-swap makes assignment exception-safe, and copy elision skips both."
 
 [[cpp]]
-num = "040"
-slug = "timer_heap_scheduler"
-title = "Timer heap scheduler"
+num = "020"
+slug = "templates_generic"
+title = "Function and class templates"
 difficulty = 3
-minutes = 45
-topics = ["concurrency", "synchronisation"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`schedule(delay, fn)` runs `fn` once, no earlier than `delay` from the call, and returns a `TimerId`. - `schedule_at(deadline, fn)` does the same for an absolute `steady_clock::time_point`; `schedule_every(interval, fn)` repeats at a fixed rate until cancelled. - Timers must fire in deadline order regardless of the order they were scheduled in, and a timer must never fire *before* its deadline."
-
-[[cpp]]
-num = "041"
-slug = "type_erasure_mini_function"
-title = "Type-erased callable (mini std::function)"
-difficulty = 4
-minutes = 45
-topics = ["abstraction", "templates"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Implement a `std::function`-shaped wrapper: one class that can hold *any* callable with a given signature — a lambda, a function pointer, a hand-written functor, even another `std::function` — and call it through one uniform `operator()`."
-
-[[cpp]]
-num = "042"
-slug = "sfinae_to_concepts"
-title = "SFINAE to concepts"
-difficulty = 4
-minutes = 40
-topics = ["abstraction", "templates"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Write three-arm `scale` twice, over the same three constraints, in one translation unit: | argument | result | |---|---| | integral | `v * 2`, same type | | floating point | `v / 2`, same type | | contiguous numeric range | the mean as `double` | and the same three constraints as *concepts*, so that \"the concept accepts exactly what the trait accepts\" becomes a `static_assert` rather than a claim."
-
-[[cpp]]
-num = "043"
-slug = "plugin_system_interfaces"
-title = "Plugin system with virtual interfaces"
-difficulty = 4
-minutes = 40
-topics = ["abstraction", "templates"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Two questions that look like one: 1. **In process.** Register plugins by name behind an abstract interface, hand out instances on demand, run them over a line of text, and let interested code hear that the catalogue changed."
-
-[[cpp]]
-num = "044"
-slug = "expression_evaluator"
-title = "Expression evaluator"
-difficulty = 4
-minutes = 45
-topics = ["abstraction", "templates"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "Parse and evaluate a small infix language: numbers, the variable `x`, `+ - * /`, unary signs and parentheses. ``` \"3 + 4 * 2\" -> 11 (precedence) \"(3 + 4) * 2\" -> 14 (parentheses) \"10 - 3 - 2\" -> 5 (left associativity) \"-2 * 3\" -> -6 (unary binds tighter) \"1 / 0\" -> no value (arithmetic failure) \"1 +\" -> error at byte 3: unexpected end of input \"1 $ 2\" -> error at byte 2: unexpected character ``` Then, given a tree,…"
-
-[[cpp]]
-num = "045"
-slug = "arena_allocator"
-title = "Arena / pool allocator"
-difficulty = 4
-minutes = 45
-topics = ["memory", "performance"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`Arena(bytes)` hands out memory by moving an offset: `allocate(bytes, alignment)` returns a slot or `nullptr`, `create<T>(args...)` placement-news a `T` into one, and there is no per-block `free`. - Memory comes back exactly two ways: `rewind(mark)` to an earlier mark (the scoped version) or `reset()` (everything). `reset()` runs no destructors — the arena owns bytes, not lifetimes."
-
-[[cpp]]
-num = "046"
-slug = "sanitizer_debugging"
-title = "Sanitizer debugging (ASan/TSan/UBSan)"
-difficulty = 4
-minutes = 30
-topics = ["memory", "performance"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "The binary contains three minimal defects behind an explicit flag: `--victim=use-after-free`, `--victim=signed-overflow`, `--victim=data-race`. - `--selftest` never runs a defect in the test process. It spawns a child (`popen(\"'<self>' --victim=<name> 2>&1\")`), captures the combined output, and asserts on the report."
-
-[[cpp]]
-num = "047"
-slug = "deduplicator_bounded_memory"
-title = "Deduplicator with bounded memory"
-difficulty = 4
-minutes = 30
-topics = ["memory", "performance"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`ExactDeduplicator(capacity).admit(key)` returns `true` for a key that is new *within the last `capacity` distinct keys*, `false` for a repeat, and counts the repeats. Memory is bounded by construction: the least recently admitted key is the one forgotten."
-
-[[cpp]]
-num = "048"
-slug = "consistent_hashing_ring"
-title = "Consistent hashing ring"
-difficulty = 4
-minutes = 40
-topics = ["memory", "performance"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`ConsistentHashRing(replicas).add_node(name)` places `replicas` virtual points, each hashed from `name#i`. `remove_node(name)` erases exactly those points. `node_for(key)` returns the owner: the first point clockwise, wrapping past the end of the ring to the beginning."
-
-[[cpp]]
-num = "049"
-slug = "domain_model_invariants"
-title = "Domain model with enforced invariants"
-difficulty = 4
-minutes = 30
-topics = ["design", "api"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`Account::open(id, initial)` is the only way to construct an account and it returns `std::expected<Account, AccountError>`; a negative opening balance is an error value, not a half-built object. - `deposit(amount)` and `withdraw(amount)` reject zero and negative amounts, refuse on a closed account, and `withdraw` refuses when the amount exceeds the balance — **without touching the balance**."
-
-[[cpp]]
-num = "050"
-slug = "metrics_collector"
-title = "Metrics collector"
-difficulty = 4
-minutes = 30
-topics = ["design", "api"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "`Metrics::counter(name)` and `Metrics::gauge(name)` resolve a metric by name, creating it on first use. They return a reference, and that reference stays valid for the registry's lifetime — including while other threads register new names. - `Counter::add(delta)` is monotonic by contract. `Gauge::set(value)` replaces, `Gauge::add(delta)` moves it either way."
-
-[[cpp]]
-num = "051"
-slug = "refactor_bad_api"
-title = "Refactor a bad API"
-difficulty = 4
-minutes = 30
-topics = ["design", "api"]
-modes = ["implement", "tests"]
-prereqs = []
-summary = "The legacy signature takes its input **by value**: every call copies the batch, and the caller cannot hand over a slice without building a new vector. It returns `vector<string>`, so every consumer re-parses what the function already parsed. And it cannot report a bad line, so it drops it."
-
-[[cpp]]
-num = "052"
-slug = "bit_operations"
-title = "Bit operations and flags"
-difficulty = 4
 minutes = 60
-topics = ["bitwise", "popcount", "endianness"]
+topics = ["templates", "generics", "specialization"]
 modes = ["implement", "tests"]
-prereqs = ["001", "009"]
-summary = "Implement popcount, bit reversal, RGB packing and flag helpers with shifts, masks and std::bit_cast."
+prereqs = ["018"]
+summary = "Write once for many types: a generic clamp, a Pair class with a deduction guide, and a Kind trait specialised for pointers and references."
 
 [[cpp]]
-num = "053"
-slug = "checked_arithmetic"
-title = "Checked arithmetic and overflow"
-difficulty = 4
-minutes = 60
-topics = ["integers", "overflow", "numeric-limits"]
-modes = ["implement", "tests"]
-prereqs = ["001", "008"]
-summary = "Detect signed overflow before it happens and offer checked add, subtract, multiply and divide."
-
-[[cpp]]
-num = "054"
-slug = "lambdas_and_function_objects"
-title = "Lambdas and function objects"
-difficulty = 4
-minutes = 60
-topics = ["lambdas", "closures", "std-function", "initializer-list", "designated-initializers"]
-modes = ["implement", "tests"]
-prereqs = ["001", "003"]
-summary = "Use capture lists, mutable and generic lambdas, std::function, initializer_list and designated initializers to build composable callables and values."
-
-[[cpp]]
-num = "055"
+num = "021"
 slug = "variadic_templates"
 title = "Variadic templates and fold expressions"
-difficulty = 4
+difficulty = 3
 minutes = 60
 topics = ["templates", "variadic", "fold-expressions"]
 modes = ["implement", "tests"]
-prereqs = ["009", "054"]
-summary = "Implement variadic sum, fold expressions, tuple application and if-constexpr dispatch."
+prereqs = ["020"]
+summary = "Accept any number of arguments and let the compiler fold them: sum_all, count_args and a streamable join built from a comma fold over the parameter pack."
 
 [[cpp]]
-num = "056"
-slug = "cli_and_stdio"
-title = "CLI arguments and stdio"
-difficulty = 4
+num = "022"
+slug = "smart_pointers"
+title = "Smart pointers and ownership"
+difficulty = 3
 minutes = 60
-topics = ["cli", "argv", "stdio"]
+topics = ["smart-pointers", "ownership", "memory"]
 modes = ["implement", "tests"]
-prereqs = ["008"]
-summary = "Parse argv into options, validate them with std::expected and run a filter over stdin/stdout."
+prereqs = ["003"]
+summary = "unique_ptr for sole ownership, shared_ptr for shared, and a weak_ptr back-edge that breaks a parent/child cycle so nothing leaks, proved by a live-object counter."
 
 [[cpp]]
-num = "057"
-slug = "strings_and_unicode"
-title = "Strings and UTF-8"
-difficulty = 4
+num = "023"
+slug = "variant_optional_any"
+title = "Sum types with variant, optional and any"
+difficulty = 3
 minutes = 60
-topics = ["strings", "utf8", "unicode"]
+topics = ["variant", "optional", "any", "visitation"]
+modes = ["implement", "tests"]
+prereqs = ["014"]
+summary = "Model alternatives with std::variant and std::visit, maybe-a-value with std::optional, and genuinely-open types with std::any, each with its idiomatic access pattern."
+
+[[cpp]]
+num = "024"
+slug = "string_view_text"
+title = "Text with std::string_view"
+difficulty = 2
+minutes = 45
+topics = ["string-view", "text", "performance"]
 modes = ["implement", "tests"]
 prereqs = ["002"]
-summary = "Decode and encode UTF-8 code points, count code points and truncate without splitting a sequence."
+summary = "Trim and split without copying by viewing the existing buffer, and allocate an owned string only for the one case that must change the characters."
 
 [[cpp]]
-num = "058"
-slug = "floating_point"
-title = "Floating point and precision"
+num = "025"
+slug = "ranges_views"
+title = "Lazy pipelines with ranges and views"
+difficulty = 3
+minutes = 60
+topics = ["ranges", "views", "lazy-evaluation"]
+modes = ["implement", "tests"]
+prereqs = ["016"]
+summary = "Compose filter, transform and take_while into a single lazy view that allocates no intermediate vectors and runs only when consumed."
+
+[[cpp]]
+num = "026"
+slug = "chrono_time"
+title = "Durations and clocks with chrono"
+difficulty = 2
+minutes = 45
+topics = ["chrono", "time", "parsing"]
+modes = ["implement", "tests"]
+prereqs = ["024"]
+summary = "Model time with typed durations, parse and format MM:SS exactly, and measure elapsed time with a monotonic steady_clock stopwatch."
+
+[[cpp]]
+num = "027"
+slug = "filesystem_traversal"
+title = "Walking the filesystem"
+difficulty = 3
+minutes = 60
+topics = ["filesystem", "recursion", "paths"]
+modes = ["implement", "tests"]
+prereqs = ["017"]
+summary = "Use recursive_directory_iterator to count files by extension, total byte sizes, and list relative paths, tested against a temp tree built in a fixture."
+
+[[cpp]]
+num = "028"
+slug = "format_text"
+title = "Type-safe formatting with std::format"
+difficulty = 2
+minutes = 45
+topics = ["std-format", "formatting", "output"]
+modes = ["implement", "tests"]
+prereqs = ["024"]
+summary = "Replace printf varargs with std::format: aligned table rows, zero-padded hex, and centred text, each a checked format string returning a std::string."
+
+[[cpp]]
+num = "029"
+slug = "coroutines_generator"
+title = "A generator coroutine"
 difficulty = 4
 minutes = 60
-topics = ["floating-point", "ieee754", "formatting"]
+topics = ["coroutines", "lazy", "iterators"]
 modes = ["implement", "tests"]
-prereqs = ["001", "008"]
-summary = "Compare doubles with tolerances, handle NaN and infinity, and format fixed-point output deterministically."
+prereqs = ["023"]
+summary = "Build a pull-based Generator coroutine: co_yield suspends to produce values lazily, and the caller decides how many are computed by how far it iterates."
 
 [[cpp]]
-num = "059"
-slug = "ranges_and_views"
-title = "Ranges and views"
-difficulty = 5
+num = "030"
+slug = "atomics_lockfree"
+title = "Atomics and race-free counters"
+difficulty = 4
 minutes = 60
-topics = ["ranges", "views", "algorithms"]
+topics = ["atomics", "concurrency", "memory-order"]
 modes = ["implement", "tests"]
-prereqs = ["006"]
-summary = "Compose C++20 ranges and views to filter, transform and materialise sequences lazily."
+prereqs = ["012"]
+summary = "Use std::atomic so parallel increments are indivisible, and sum a vector across threads into one atomic total without a mutex, proved correct under 8 threads."
 
 [[cpp]]
-num = "060"
-slug = "constexpr_units"
-title = "Compile-time units"
-difficulty = 5
+num = "031"
+slug = "visitor_pattern"
+title = "The visitor pattern"
+difficulty = 3
 minutes = 60
-topics = ["constexpr", "units", "templates"]
+topics = ["patterns", "visitor", "double-dispatch"]
 modes = ["implement", "tests"]
-prereqs = ["009", "053"]
-summary = "Implement strongly typed quantities with compile-time ratio conversion and checked arithmetic."
+prereqs = ["015"]
+summary = "Classic double dispatch over an expression tree: nodes accept a visitor, and two visitors (evaluate, print) are added without editing the node types."
 
 [[cpp]]
-num = "061"
-slug = "pimpl_nvi_crtp"
-title = "PIMPL, NVI and CRTP"
-difficulty = 5
+num = "032"
+slug = "concepts_basic"
+title = "Constraining templates with concepts"
+difficulty = 4
 minutes = 60
-topics = ["pimpl", "nvi", "crtp"]
+topics = ["concepts", "templates", "constraints"]
 modes = ["implement", "tests"]
-prereqs = ["005", "021"]
-summary = "Hide implementation with PIMPL, enforce pre/postconditions with NVI and inject behaviour with CRTP."
+prereqs = ["020"]
+summary = "Turn template requirements into named concepts: Numeric, Addable and integral-only constraints reject wrong types at the call site with a clear diagnostic."
 
 [[cpp]]
-num = "062"
-slug = "overload_resolution_adl"
-title = "Overload resolution and ADL"
+num = "033"
+slug = "task_engine"
+title = "Capstone: a task engine"
 difficulty = 5
 minutes = 60
-topics = ["overloads", "adl", "conversions", "explicit", "optional"]
+topics = ["capstone", "containers", "threads", "algorithms"]
 modes = ["implement", "tests"]
-prereqs = ["001", "004"]
-summary = "Design overload sets, default arguments, explicit constructors, std::optional results and ADL-friendly customization points; explain which overload wins."
-
-[[cpp]]
-num = "063"
-slug = "modern_sync_primitives"
-title = "Modern synchronisation primitives"
-difficulty = 5
-minutes = 60
-topics = ["jthread", "latch", "barrier", "semaphore", "atomic-ref", "atomic-flag"]
-modes = ["implement", "tests"]
-prereqs = ["036"]
-summary = "Coordinate threads with jthread, latch, barrier, semaphore, atomic_ref and atomic_flag without manual join bookkeeping."
-
-[[cpp]]
-num = "064"
-slug = "pmr_and_mdspan"
-title = "PMR and multidimensional views"
-difficulty = 5
-minutes = 60
-topics = ["pmr", "span", "mdspan"]
-modes = ["implement", "tests"]
-prereqs = ["022", "045"]
-summary = "Allocate from a monotonic pmr resource and expose a two-dimensional view over contiguous storage."
-
-[[cpp]]
-num = "065"
-slug = "format_and_source_location"
-title = "std::format and source_location"
-difficulty = 5
-minutes = 60
-topics = ["format", "source-location", "diagnostics"]
-modes = ["implement", "tests"]
-prereqs = ["007"]
-summary = "Format diagnostics with std::format and capture file, line and function with std::source_location."
-
-[[cpp]]
-num = "066"
-slug = "dlopen_and_abi"
-title = "dlopen and the C ABI"
-difficulty = 5
-minutes = 60
-topics = ["abi", "dlopen", "ffi"]
-modes = ["implement", "tests"]
-prereqs = ["010"]
-summary = "Load a symbol at runtime through dlopen/dlsym and keep the C ABI boundary explicit."
-
-[[cpp]]
-num = "067"
-slug = "tcp_socket_client"
-title = "TCP socket client"
-difficulty = 5
-minutes = 60
-topics = ["sockets", "tcp", "framing"]
-modes = ["implement", "tests"]
-prereqs = ["031"]
-summary = "Send and receive length-prefixed frames over a socketpair or a loopback TCP connection."
-
-[[cpp]]
-num = "068"
-slug = "coroutine_generator"
-title = "Coroutine generator"
-difficulty = 5
-minutes = 60
-topics = ["coroutines", "generators", "iterators"]
-modes = ["implement", "tests"]
-prereqs = ["028"]
-summary = "Write a coroutine generator with co_yield and consume it with an iterator-style interface."
-
-[[cpp]]
-num = "069"
-slug = "async_future"
-title = "Futures and async"
-difficulty = 5
-minutes = 60
-topics = ["futures", "async", "exceptions"]
-modes = ["implement", "tests"]
-prereqs = ["038"]
-summary = "Run work with std::async, propagate values and exceptions through futures, and coordinate promises."
-
-[[cpp]]
-num = "070"
-slug = "multiple_inheritance_rtti"
-title = "Multiple inheritance and RTTI"
-difficulty = 5
-minutes = 60
-topics = ["inheritance", "rtti", "dynamic-cast"]
-modes = ["implement", "tests"]
-prereqs = ["005"]
-summary = "Use multiple inheritance, virtual inheritance, dynamic_cast and typeid without slicing or ambiguity."
-
-[[cpp]]
-num = "071"
-slug = "any_tuple_apply_invoke"
-title = "any, tuple, apply and invoke"
-difficulty = 5
-minutes = 60
-topics = ["any", "variant", "tuple", "invoke", "bind", "mem-fn", "reference-wrapper", "move-only-function"]
-modes = ["implement", "tests"]
-prereqs = ["055"]
-summary = "Store heterogeneous values in any and variant, and apply, bind, invoke or wrap callables over tuples and members."
-
-[[cpp]]
-num = "072"
-slug = "exception_safety"
-title = "Exception safety guarantees"
-difficulty = 5
-minutes = 60
-topics = ["exceptions", "exception-safety", "copy-and-swap"]
-modes = ["implement", "tests"]
-prereqs = ["003", "008"]
-summary = "Provide the basic, strong and nothrow guarantees with copy-and-swap and a throwing test type."
-
-[[cpp]]
-num = "073"
-slug = "testing_toolkit"
-title = "Testing toolkit"
-difficulty = 5
-minutes = 60
-topics = ["testing", "property-tests", "table-driven"]
-modes = ["implement", "tests"]
-prereqs = ["051"]
-summary = "Build a tiny table-driven and property-based test harness with deterministic failure output."
+prereqs = ["013", "016", "030"]
+summary = "Integrate the ladder: a task engine runs std::function jobs in priority order, or concurrently across threads with a result map that is identical regardless of completion order."

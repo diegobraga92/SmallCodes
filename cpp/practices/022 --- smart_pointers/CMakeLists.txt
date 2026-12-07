@@ -1,0 +1,8 @@
+add_library(smart_pointers smart_pointers.cpp)
+target_include_directories(smart_pointers PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(smart_pointers_demo main.cpp)
+target_link_libraries(smart_pointers_demo PRIVATE smart_pointers)
+
+ladder_add_gtest_test(smart_pointers_tests tests.cpp)
+target_link_libraries(smart_pointers_tests PRIVATE smart_pointers)

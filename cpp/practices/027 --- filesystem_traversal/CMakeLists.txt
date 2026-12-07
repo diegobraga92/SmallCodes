@@ -1,0 +1,8 @@
+add_library(filesystem_traversal filesystem_traversal.cpp)
+target_include_directories(filesystem_traversal PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(filesystem_traversal_demo main.cpp)
+target_link_libraries(filesystem_traversal_demo PRIVATE filesystem_traversal)
+
+ladder_add_gtest_test(filesystem_traversal_tests tests.cpp)
+target_link_libraries(filesystem_traversal_tests PRIVATE filesystem_traversal)

@@ -1,0 +1,8 @@
+add_library(templates_generic templates_generic.cpp)
+target_include_directories(templates_generic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(templates_generic_demo main.cpp)
+target_link_libraries(templates_generic_demo PRIVATE templates_generic)
+
+ladder_add_gtest_test(templates_generic_tests tests.cpp)
+target_link_libraries(templates_generic_tests PRIVATE templates_generic)

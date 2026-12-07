@@ -1,2 +1,0 @@
-add_executable(deduplicator_bounded_memory main.cpp)
-add_test(NAME deduplicator_bounded_memory COMMAND deduplicator_bounded_memory --selftest)

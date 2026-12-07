@@ -1,0 +1,8 @@
+add_library(string_view_text string_view_text.cpp)
+target_include_directories(string_view_text PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(string_view_text_demo main.cpp)
+target_link_libraries(string_view_text_demo PRIVATE string_view_text)
+
+ladder_add_gtest_test(string_view_text_tests tests.cpp)
+target_link_libraries(string_view_text_tests PRIVATE string_view_text)

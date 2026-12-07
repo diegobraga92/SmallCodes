@@ -1,0 +1,8 @@
+add_library(inheritance_polymorphism inheritance_polymorphism.cpp)
+target_include_directories(inheritance_polymorphism PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(inheritance_polymorphism_demo main.cpp)
+target_link_libraries(inheritance_polymorphism_demo PRIVATE inheritance_polymorphism)
+
+ladder_add_gtest_test(inheritance_polymorphism_tests tests.cpp)
+target_link_libraries(inheritance_polymorphism_tests PRIVATE inheritance_polymorphism)

@@ -1,0 +1,8 @@
+add_library(move_semantics_performance move_semantics_performance.cpp)
+target_include_directories(move_semantics_performance PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(move_semantics_performance_demo main.cpp)
+target_link_libraries(move_semantics_performance_demo PRIVATE move_semantics_performance)
+
+ladder_add_gtest_test(move_semantics_performance_tests tests.cpp)
+target_link_libraries(move_semantics_performance_tests PRIVATE move_semantics_performance)

@@ -1,0 +1,8 @@
+add_library(const_constexpr_static_assert const_constexpr_static_assert.cpp)
+target_include_directories(const_constexpr_static_assert PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(const_constexpr_static_assert_demo main.cpp)
+target_link_libraries(const_constexpr_static_assert_demo PRIVATE const_constexpr_static_assert)
+
+ladder_add_gtest_test(const_constexpr_static_assert_tests tests.cpp)
+target_link_libraries(const_constexpr_static_assert_tests PRIVATE const_constexpr_static_assert)

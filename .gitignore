@@ -17,6 +17,8 @@ target
 
 # C++ ladder build output
 cpp/practices/build/
+cpp/practices/build-asan/
+cpp/practices/build-check/
 build/
 
 # Python bytecode (the ladder tooling is stdlib-only, no venv needed)

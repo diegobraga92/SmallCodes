@@ -1,2 +1,8 @@
-add_executable(types_control_functions main.cpp)
-add_test(NAME types_control_functions COMMAND types_control_functions --selftest)
+add_library(types_control_functions types_control_functions.cpp)
+target_include_directories(types_control_functions PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(types_control_functions_demo main.cpp)
+target_link_libraries(types_control_functions_demo PRIVATE types_control_functions)
+
+ladder_add_gtest_test(types_control_functions_tests tests.cpp)
+target_link_libraries(types_control_functions_tests PRIVATE types_control_functions)

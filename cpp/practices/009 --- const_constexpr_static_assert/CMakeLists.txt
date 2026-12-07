@@ -1,2 +1,0 @@
-add_executable(const_constexpr_static_assert main.cpp)
-add_test(NAME const_constexpr_static_assert COMMAND const_constexpr_static_assert --selftest)
