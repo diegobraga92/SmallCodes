@@ -38,7 +38,9 @@ while IFS= read -r cargo; do
         printf 'FAIL    %s  (log: %s)\n' "$name" "$log"
         fail=$((fail + 1))
     fi
-done < <(find . -mindepth 2 -maxdepth 3 -name Cargo.toml | sort)
+# One manifest per item: a workspace item keeps its members under the same
+# numbered directory, so testing its root manifest covers every member.
+done < <(find . -mindepth 2 -maxdepth 2 -name Cargo.toml | sort)
 
 printf '\nsummary: %d ok, %d failed, %d skipped\n' "$pass" "$fail" "$skip"
 [ "$fail" -eq 0 ]

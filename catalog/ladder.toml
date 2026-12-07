@@ -15,271 +15,260 @@ cpp_root = "cpp/practices"
 
 [[rust]]
 num = "001"
-slug = "language_basics"
-title = "Language basics: strings, numbers and iteration"
-difficulty = 1
-minutes = 25
-topics = ["basics", "iteration", "strings"]
+slug = "text_processing"
+title = "Zero-copy text processing and regex"
+difficulty = 2
+minutes = 45
+topics = ["text", "borrowing", "regex", "lifetimes"]
 modes = ["implement", "tests"]
 prereqs = []
-summary = "Fold the classic warm-ups into one crate: FizzBuzz words, Unicode-aware reversal, vowel counting, `max` without indexing, palindrome and primality checks, iterative and memoised Fibonacci, and a one-pass two-sum."
+summary = "Borrowing helpers (`first_word`, `longest`) that return slices of their input, a zero-copy `Csv` reader, a `WordIndex` whose entries point into the source text, and regex-based e-mail extraction."
 
 [[rust]]
 num = "002"
-slug = "language_foundations"
-title = "Types, modules and traits"
-difficulty = 2
-minutes = 40
-topics = ["enums", "modules", "traits", "generics"]
+slug = "error_handling"
+title = "Validated types with thiserror and anyhow"
+difficulty = 3
+minutes = 45
+topics = ["errors", "tryfrom", "typestate", "thiserror", "anyhow"]
 modes = ["implement", "tests"]
 prereqs = ["001"]
-summary = "Model temperatures with an enum and methods, dispatch heterogeneous shapes through a trait, write a generic `largest`, and hide a range invariant behind a module's public API."
+summary = "A `thiserror`-derived error type, an `Email` newtype built with `TryFrom`, `AppError` composition via `#[from]` and `?`, an `anyhow` boundary with context, and a typestate `Account` that can only be sent once verified."
 
 [[rust]]
 num = "003"
-slug = "error_handling"
-title = "Validated types and error handling"
-difficulty = 2
-minutes = 40
-topics = ["errors", "tryfrom", "typestate"]
+slug = "traits_and_generics"
+title = "Traits, generics and operator overloading"
+difficulty = 3
+minutes = 50
+topics = ["traits", "generics", "operators", "fromstr", "deref", "cow"]
 modes = ["implement", "tests"]
 prereqs = ["002"]
-summary = "A custom error type implementing `std::error::Error`, an `Email` newtype built with `TryFrom`, error composition with `?` and `From`, and a typestate `Account` that can only be sent once verified."
+summary = "A `Matrix` value type implementing `FromStr`, `Display`, `Add`, scalar `Mul`, `Index`, `Deref` and `AsRef`; an enum with methods, a trait behind `dyn`, a generic `largest`, a bounded module, and a `Cow`-returning helper."
 
 [[rust]]
 num = "004"
-slug = "ownership_lifetimes"
-title = "Ownership, borrowing and lifetimes"
-difficulty = 2
-minutes = 45
-topics = ["ownership", "lifetimes", "borrowing"]
-modes = ["implement", "tests"]
-prereqs = ["002"]
-summary = "Return borrowed slices from functions, spell out `'a` so the borrow checker proves safety, and build a word index whose entries point straight into the source text."
-
-[[rust]]
-num = "005"
-slug = "iterators_closures"
+slug = "iterators_lab"
 title = "Iterators, adapters and closures"
 difficulty = 2
 minutes = 40
 topics = ["iterators", "closures"]
 modes = ["implement", "tests"]
-prereqs = ["002"]
+prereqs = ["003"]
 summary = "Implement `Iterator` by hand (a countdown and an infinite Fibonacci), return closures from functions, and combine filters, maps, `scan` and `windows`."
 
 [[rust]]
+num = "005"
+slug = "smart_pointers_and_interior_mutability"
+title = "Smart pointers and interior mutability"
+difficulty = 3
+minutes = 50
+topics = ["box", "rc", "refcell", "arc", "mutex", "weak"]
+modes = ["implement", "tests"]
+prereqs = ["003"]
+summary = "A `Box`-backed cons list, an `Rc<RefCell<..>>` tree whose parent links are `Weak`, a `RefCell` memo cache that computes each key once, and an `Arc<Mutex<..>>` counter hammered by threads."
+
+[[rust]]
 num = "006"
-slug = "smart_pointers"
-title = "Smart pointers and shared state"
+slug = "config_and_cli"
+title = "Typed config, overrides and CLI flags"
 difficulty = 3
 minutes = 45
-topics = ["rc", "refcell", "arc", "mutex"]
+topics = ["serde", "json", "toml", "config", "cli"]
 modes = ["implement", "tests"]
-prereqs = ["004"]
-summary = "A `Rc<RefCell<..>>` tree whose parent links are `Weak` (so no reference cycle), and an `Arc<Mutex<..>>` counter hammered by real threads."
+prereqs = ["002"]
+summary = "One `AppConfig` deserialised from JSON and TOML with `#[serde(default)]`, a tagged `Backend` enum for schema evolution, all-optional overrides, and `--key=value` command-line patching."
 
 [[rust]]
 num = "007"
-slug = "interior_mutability_cache"
-title = "Interior-mutability memo cache"
-difficulty = 3
-minutes = 30
-topics = ["refcell", "caching"]
+slug = "cargo_workspace"
+title = "Cargo workspace, features and build scripts"
+difficulty = 2
+minutes = 35
+topics = ["cargo", "workspace", "features", "build-rs"]
 modes = ["implement", "tests"]
-prereqs = ["006"]
-summary = "Use `RefCell` so `get_or_insert_with` can compute-and-store through `&self`, computing each key exactly once (proven by a counter)."
+prereqs = ["001"]
+summary = "A two-member workspace sharing a core crate by path, a `build.rs` that stamps the version in via `cargo:rustc-env`, and an optional code path behind a `#[cfg(feature = ...)]` flag."
 
 [[rust]]
 num = "008"
-slug = "serde_config"
-title = "Typed configuration with serde"
-difficulty = 3
-minutes = 45
-topics = ["serde", "json", "toml", "config"]
+slug = "ring_buffer"
+title = "Fixed-capacity ring buffer"
+difficulty = 2
+minutes = 30
+topics = ["data-structures", "ring-buffer"]
 modes = ["implement", "tests"]
-prereqs = ["003"]
-summary = "One `AppConfig` deserialised from both JSON and TOML with `#[serde(default)]`, serialised back, and patched field-by-field from an all-optional overrides struct."
+prereqs = ["005"]
+summary = "A fixed-capacity buffer that overwrites the oldest value once full and iterates oldest-to-newest, accounting for wrap-around."
 
 [[rust]]
 num = "009"
-slug = "cargo_tooling"
-title = "Cargo features and testing technique"
-difficulty = 2
-minutes = 30
-topics = ["cargo", "features", "testing"]
+slug = "lru_cache"
+title = "LRU cache"
+difficulty = 3
+minutes = 40
+topics = ["data-structures", "lru", "caching"]
 modes = ["implement", "tests"]
-prereqs = ["001"]
-summary = "Gate code behind a `#[cfg(feature = ...)]` flag, and write table-driven tests plus a non-panicking approximate-equality helper that reports every mismatch."
+prereqs = ["004"]
+summary = "An LRU cache that tracks recency with a monotonic tick indexed by a `BTreeMap` for O(log n) eviction of the least-recently used entry."
 
 [[rust]]
 num = "010"
-slug = "text_parsing"
-title = "Zero-copy parsing and regex"
+slug = "ttl_cache"
+title = "Expiring cache with a deterministic clock"
 difficulty = 3
-minutes = 40
-topics = ["parsing", "regex", "borrowing"]
-modes = ["implement", "tests"]
-prereqs = ["004"]
-summary = "A CSV reader whose fields are slices of the input (no per-field `String`), column lookup by header, e-mail extraction with a regex, and multi-delimiter splitting."
-
-[[rust]]
-num = "011"
-slug = "lru_and_ring"
-title = "LRU cache and ring buffer"
-difficulty = 3
-minutes = 45
-topics = ["data-structures", "lru", "ring-buffer"]
-modes = ["implement", "tests"]
-prereqs = ["005"]
-summary = "An LRU cache that tracks recency with a tick index for O(log n) eviction, and a fixed-capacity ring buffer that overwrites the oldest value and iterates oldest-to-newest."
-
-[[rust]]
-num = "012"
-slug = "expiring_caches"
-title = "Expiring caches with a deterministic clock"
-difficulty = 3
-minutes = 40
+minutes = 35
 topics = ["caching", "ttl", "generics"]
 modes = ["implement", "tests"]
-prereqs = ["011"]
+prereqs = ["009"]
 summary = "A generic `TtlCache` that takes an explicit integer clock, so expiry, purging and survival are all testable to the exact tick."
 
 [[rust]]
-num = "013"
+num = "011"
 slug = "streaming_median"
 title = "Streaming median with two heaps"
 difficulty = 3
 minutes = 35
 topics = ["heaps", "streaming"]
 modes = ["implement", "tests"]
-prereqs = ["005"]
+prereqs = ["004"]
 summary = "Maintain a running median in O(log n) per element with a max-heap and a min-heap kept within one of each other, checked against brute force."
 
 [[rust]]
-num = "014"
+num = "012"
 slug = "binary_search_tree"
 title = "Generic binary search tree and iterator"
 difficulty = 3
 minutes = 45
 topics = ["trees", "iterators", "generics"]
 modes = ["implement", "tests"]
-prereqs = ["005"]
+prereqs = ["004"]
 summary = "A generic `Ord` BST with insert/contains and an in-order iterator built on an explicit stack, yielding borrowed values in sorted order."
 
 [[rust]]
-num = "015"
-slug = "heaps_topk"
-title = "Top-K and k-way merge with heaps"
+num = "013"
+slug = "top_k_frequent"
+title = "Top-K frequent values with a min-heap"
 difficulty = 3
-minutes = 40
+minutes = 35
 topics = ["heaps", "selection"]
 modes = ["implement", "tests"]
-prereqs = ["013"]
-summary = "Find the `k` most frequent values with a bounded min-heap, and merge many sorted streams with a heap of per-stream cursors."
+prereqs = ["011"]
+summary = "Find the `k` most frequent values with a bounded min-heap, ordering ties deterministically without sorting everything."
 
 [[rust]]
-num = "016"
-slug = "graph_bfs_dfs"
+num = "014"
+slug = "merge_k_sorted"
+title = "k-way merge of sorted streams"
+difficulty = 3
+minutes = 35
+topics = ["heaps", "merging"]
+modes = ["implement", "tests"]
+prereqs = ["011"]
+summary = "Merge many already-sorted streams into one sorted stream with a heap of per-stream cursors, handling empty and ragged inputs."
+
+[[rust]]
+num = "015"
+slug = "graph_traversal"
 title = "Graph traversal: BFS and DFS"
 difficulty = 3
 minutes = 40
 topics = ["graphs", "bfs", "dfs"]
 modes = ["implement", "tests"]
-prereqs = ["005"]
+prereqs = ["004"]
 summary = "An adjacency-list graph with deterministic breadth-first and depth-first orders and a reachability check."
 
 [[rust]]
-num = "017"
-slug = "deduplicator"
+num = "016"
+slug = "streaming_deduplicator"
 title = "Bounded-memory streaming deduplication"
 difficulty = 4
 minutes = 40
 topics = ["hashing", "bloom-filter", "streaming"]
 modes = ["implement", "tests"]
-prereqs = ["016"]
+prereqs = ["015"]
 summary = "A Bloom filter (fixed bits, double-hashing) and a deduplicator that reports first-seen keys in bounded memory, with no false negatives."
 
 [[rust]]
-num = "018"
+num = "017"
 slug = "expression_evaluator"
 title = "Recursive-descent expression evaluator"
 difficulty = 3
 minutes = 45
 topics = ["parsing", "recursion"]
 modes = ["implement", "tests"]
-prereqs = ["010"]
+prereqs = ["001"]
 summary = "Tokenise and evaluate integer arithmetic with correct `*`/`/` precedence over `+`/`-`, parentheses, unary minus, and strict error reporting."
 
 [[rust]]
-num = "019"
-slug = "threadsafe_counter"
-title = "Thread-safe counters and producer/consumer"
+num = "018"
+slug = "atomic_counter"
+title = "Atomic counter shared across threads"
 difficulty = 3
-minutes = 40
-topics = ["threads", "atomics", "channels"]
+minutes = 30
+topics = ["threads", "atomics"]
 modes = ["implement", "tests"]
-prereqs = ["006"]
-summary = "An atomic counter shared across threads, and a producer/consumer pipeline where many workers drain one shared channel."
+prereqs = ["005"]
+summary = "A lock-free counter built on `AtomicU64`, shared across threads via `Arc` and proven race-free under concurrent adds."
 
 [[rust]]
-num = "020"
+num = "019"
 slug = "blocking_queue"
 title = "Bounded blocking queue"
 difficulty = 3
 minutes = 45
 topics = ["threads", "condvar", "mutex"]
 modes = ["implement", "tests"]
-prereqs = ["019"]
+prereqs = ["018"]
 summary = "A bounded MPMC queue using a `Mutex` and two `Condvar`s, with blocking `push`/`pop` and `close` that wakes every waiter."
 
 [[rust]]
-num = "021"
+num = "020"
 slug = "thread_pool"
 title = "Thread pool with graceful shutdown"
 difficulty = 3
 minutes = 45
 topics = ["threads", "channels", "raii"]
 modes = ["implement", "tests"]
-prereqs = ["020"]
+prereqs = ["019"]
 summary = "A fixed-size pool that runs boxed closure jobs and, on `Drop`, closes the channel and joins every worker so no job is abandoned."
 
 [[rust]]
-num = "022"
-slug = "logging_tracing"
-title = "Thread-safe logging and spans"
+num = "021"
+slug = "sync_primitives"
+title = "OnceLock, RwLock and Barrier"
 difficulty = 3
 minutes = 40
-topics = ["logging", "tracing", "threads"]
+topics = ["sync", "threads"]
 modes = ["implement", "tests"]
-prereqs = ["019"]
-summary = "A levelled logger behind a `Mutex`, safe to share across threads, plus RAII spans that record entry and exit around a block."
+prereqs = ["018"]
+summary = "One-time global init with `OnceLock`, many-reader/one-writer sharing with `RwLock`, and a `Barrier` rendezvous that every thread must reach."
 
 [[rust]]
-num = "023"
-slug = "event_bus_observer"
+num = "022"
+slug = "event_bus"
 title = "Event bus / observer pattern"
 difficulty = 3
 minutes = 35
 topics = ["observer", "closures"]
 modes = ["implement", "tests"]
-prereqs = ["005"]
+prereqs = ["004"]
 summary = "A typed publish/subscribe bus where subscribers are closures, with filtering and per-subscriber transforms."
 
 [[rust]]
-num = "024"
-slug = "scheduler_timers"
-title = "Timer scheduler and debouncer"
+num = "023"
+slug = "timer_scheduler"
+title = "Min-heap timer scheduler"
 difficulty = 3
-minutes = 45
-topics = ["scheduling", "heaps", "debounce"]
+minutes = 40
+topics = ["scheduling", "heaps"]
 modes = ["implement", "tests"]
-prereqs = ["015"]
-summary = "A min-heap timer scheduler that fires due timers in order (and honours cancellation), plus a debouncer that collapses bursts."
+prereqs = ["014"]
+summary = "A min-heap timer scheduler that fires due timers in order at an explicit clock and honours cancellation."
 
 [[rust]]
-num = "025"
-slug = "metrics_collector"
+num = "024"
+slug = "metrics_registry"
 title = "Metrics: counters, gauges, histograms"
 difficulty = 3
 minutes = 40
@@ -289,126 +278,170 @@ prereqs = ["022"]
 summary = "Counters, gauges and histograms in one registry, reducing samples to count/mean/min/max."
 
 [[rust]]
-num = "026"
-slug = "sync_primitives"
-title = "OnceLock, RwLock and Barrier"
+num = "025"
+slug = "logging_and_tracing"
+title = "Thread-safe logging and spans"
 difficulty = 3
 minutes = 40
-topics = ["sync", "threads"]
+topics = ["logging", "tracing", "threads"]
 modes = ["implement", "tests"]
-prereqs = ["019"]
-summary = "One-time global init with `OnceLock`, many-reader/one-writer sharing with `RwLock`, and a `Barrier` rendezvous that every thread must reach."
+prereqs = ["018"]
+summary = "A levelled logger behind a `Mutex`, safe to share across threads, plus RAII spans that record entry and exit around a block."
 
 [[rust]]
-num = "027"
+num = "026"
 slug = "consistent_hashing_ring"
 title = "Consistent hashing ring"
 difficulty = 4
 minutes = 45
 topics = ["hashing", "distributed"]
 modes = ["implement", "tests"]
-prereqs = ["017"]
+prereqs = ["016"]
 summary = "Place nodes at many virtual points on a hash circle and map keys clockwise, so adding a node only remaps a fraction of keys."
 
 [[rust]]
-num = "028"
-slug = "tlv_binary_protocol"
+num = "027"
+slug = "tlv_protocol"
 title = "TLV binary protocol"
 difficulty = 4
-minutes = 45
+minutes = 40
 topics = ["binary", "protocol", "encoding"]
 modes = ["implement", "tests"]
-prereqs = ["018"]
+prereqs = ["017"]
 summary = "Encode and strictly decode Type-Length-Value records, rejecting truncated or oversized input instead of reading past the buffer."
 
 [[rust]]
-num = "029"
-slug = "backup_manifest_diff"
+num = "028"
+slug = "manifest_diff"
 title = "Backup manifest diff"
 difficulty = 4
-minutes = 40
+minutes = 35
 topics = ["diff", "hashing"]
 modes = ["implement", "tests"]
-prereqs = ["017"]
+prereqs = ["016"]
 summary = "Diff two manifests of `(path, hash)` entries into added, removed and modified sets, with order-independent, sorted output."
 
 [[rust]]
-num = "030"
-slug = "tcp_framing_mailbox"
+num = "029"
+slug = "tcp_framing_server"
 title = "Length-prefixed TCP framing"
 difficulty = 4
 minutes = 45
 topics = ["framing", "protocol", "tcp"]
 modes = ["implement", "tests"]
-prereqs = ["028"]
+prereqs = ["027"]
 summary = "Frame a byte stream with a big-endian length prefix, decode every complete frame while tolerating a partial tail, and queue messages in a FIFO mailbox."
 
 [[rust]]
-num = "031"
-slug = "resilience_patterns"
+num = "030"
+slug = "resilience_toolkit"
 title = "Retry, rate limiting and circuit breaker"
 difficulty = 4
 minutes = 50
 topics = ["resilience", "retry", "circuit-breaker"]
 modes = ["implement", "tests"]
-prereqs = ["030"]
+prereqs = ["029"]
 summary = "Exponential-backoff retry with a capped delay, a token-bucket rate limiter, and a three-state circuit breaker, all driven by an explicit clock."
 
 [[rust]]
-num = "032"
-slug = "ffi_and_no_std"
+num = "031"
+slug = "unsafe_and_ffi"
 title = "FFI boundary and safe wrappers over unsafe"
 difficulty = 4
 minutes = 45
 topics = ["ffi", "unsafe", "abi"]
 modes = ["implement", "tests"]
-prereqs = ["006"]
+prereqs = ["005"]
 summary = "Cross a `repr(C)` / `extern \"C\"` boundary, keep every `unsafe` block justified with `// SAFETY:`, and expose only safe functions to callers."
 
 [[rust]]
-num = "033"
-slug = "parallel_and_http"
-title = "Data parallelism and an HTTP client trait"
+num = "032"
+slug = "no_std_allocators"
+title = "no_std with a bump allocator"
 difficulty = 4
-minutes = 50
-topics = ["threads", "parallelism", "http", "traits"]
+minutes = 45
+topics = ["no-std", "allocators", "global-alloc"]
 modes = ["implement", "tests"]
-prereqs = ["019"]
-summary = "Map over data with scoped threads (no `'static`), round-trip a versioned message, and depend on an `HttpClient` trait with a mock instead of a real network."
+prereqs = ["031"]
+summary = "A `#![no_std]` library with a hand-rolled bump allocator implementing `GlobalAlloc` over a fixed arena, plus `alloc::vec::Vec` usage."
+
+[[rust]]
+num = "033"
+slug = "parallel_map"
+title = "Data parallelism with scoped threads"
+difficulty = 4
+minutes = 45
+topics = ["threads", "parallelism"]
+modes = ["implement", "tests"]
+prereqs = ["020"]
+summary = "Map over a slice with `thread::scope` and chunked worker threads, preserving order with no `'static` bounds and no external crate."
 
 [[rust]]
 num = "034"
-slug = "macros_and_advanced_types"
-title = "Declarative macros, const generics and GATs"
-difficulty = 4
-minutes = 50
-topics = ["macros", "const-generics", "gats"]
+slug = "http_client_trait"
+title = "An HTTP client trait and its mock"
+difficulty = 3
+minutes = 35
+topics = ["traits", "testing", "http"]
 modes = ["implement", "tests"]
-prereqs = ["014"]
-summary = "A `macro_rules!` range assertion, a const-generic dot product whose sizes must match, and a trait with a generic associated type that borrows from `self`."
+prereqs = ["003"]
+summary = "Depend on an `HttpClient` trait rather than a concrete client, drive logic through an in-memory `MockClient`, and prove the seam with a second implementation."
 
 [[rust]]
 num = "035"
+slug = "declarative_macros"
+title = "Declarative macros with macro_rules!"
+difficulty = 4
+minutes = 40
+topics = ["macros", "macro-rules"]
+modes = ["implement", "tests"]
+prereqs = ["012"]
+summary = "A `macro_rules!` range assertion with a helpful message, and a variadic `sum!` that folds its arguments while keeping the element type intact."
+
+[[rust]]
+num = "036"
+slug = "proc_macros"
+title = "Derive proc macro and its consumer"
+difficulty = 4
+minutes = 50
+topics = ["macros", "proc-macro", "syn", "quote"]
+modes = ["implement", "tests"]
+prereqs = ["035"]
+summary = "A `#[derive(Describe)]` proc-macro crate built on `syn` and `quote`, consumed by a second workspace member that defines the trait it implements."
+
+[[rust]]
+num = "037"
+slug = "advanced_generics"
+title = "Const generics and GATs"
+difficulty = 4
+minutes = 45
+topics = ["const-generics", "gats", "generics"]
+modes = ["implement", "tests"]
+prereqs = ["012"]
+summary = "A const-generic dot product whose sizes must match at compile time, and a trait with a generic associated type that borrows from `self`."
+
+[[rust]]
+num = "038"
 slug = "async_service"
 title = "Async service on Tokio"
 difficulty = 5
 minutes = 150
 topics = ["async", "tokio", "concurrency", "shutdown"]
 modes = ["implement", "tests"]
-prereqs = ["021"]
+prereqs = ["020"]
 summary = "Bounded concurrency with a `Semaphore`, graceful shutdown via `watch` and `select!`, cooperative cancellation with `timeout`, and an `async fn` trait."
 capstone = true
 
 [[rust]]
-num = "036"
+num = "039"
 slug = "web_service"
-title = "HTTP JSON service in Axum"
+title = "HTTP JSON service: Axum, SQLite and JWT"
 difficulty = 5
-minutes = 150
-topics = ["async", "axum", "http", "web"]
+minutes = 180
+topics = ["async", "axum", "sqlite", "jwt", "http"]
 modes = ["implement", "tests"]
-prereqs = ["033"]
-summary = "A CRUD JSON service in Axum with shared state, exercised end-to-end through `tower`'s `oneshot` \u2014 no sockets, no ports."
+prereqs = ["034"]
+summary = "A CRUD JSON service in Axum over SQLite via `sqlx`, with JWT authentication, a `Repository` trait for dependency injection, auth middleware and request validation, exercised end-to-end through `tower`'s `oneshot`."
 capstone = true
 
 # --- cpp ---------------------------------------------------------
