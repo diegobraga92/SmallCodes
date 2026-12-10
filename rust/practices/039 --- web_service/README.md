@@ -9,15 +9,16 @@ A CRUD JSON service in Axum over SQLite via `sqlx`, with JWT authentication, a `
 
 ## Examples
 
-`cargo test` runs the examples encoded as assertions. Use `cargo test -- --nocapture` when a test prints something useful.
+`cargo test` runs the assertions embedded in `src/main.rs`; `cargo run` starts the service on `127.0.0.1:3000` (set `JWT_SECRET` to override the development signing key).
 
 ## Interface
 
-The public API is in `src/lib.rs`; the tests ship as an inline `#[cfg(test)] mod tests` beside it (capstone and workspace items also carry integration tests under `tests/`).
+`src/main.rs` is the complete program: the `Repository` trait, the SQLite backend, the JWT helpers, the Axum router and handlers, and an inline `#[cfg(test)] mod tests` that drives the router through `tower`'s `oneshot`.
 
 ## Run
 
 ```sh
 cd "rust/practices/039 --- web_service"
 cargo test --offline
+cargo run --offline
 ```
