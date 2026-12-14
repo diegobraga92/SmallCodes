@@ -178,4 +178,23 @@ pub fn add(a: i32, b: i32) -> i32 {
 /// ```no_run
 /// start_server();
 /// ```
+
+
+//// 10. Build scripts (`build.rs`)
+/// Cargo runs `build.rs` before compiling the crate. It prints
+/// `cargo:...=` directives on stdout; it is not part of the library.
+///
+/// ```rust,ignore
+/// // build.rs
+/// fn main() {
+///     println!("cargo:rerun-if-changed=proto/schema.bin");
+///     let path = std::env::var("OUT_DIR").unwrap();
+///     // generate code into OUT_DIR, then `include!(concat!(env!("OUT_DIR"), "/gen.rs"))`
+///     let _ = path;
+/// }
+/// ```
+///
+/// Read generated values with `env!("...")` or `option_env!("...")` at compile time.
+/// Avoid build scripts unless you need code generation, C linking, or cfg flags:
+/// they add a compile step and a host dependency to every build.
 /// 

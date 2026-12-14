@@ -266,3 +266,84 @@ fn process<T: SpecialTrait>(value: T) {
 fn process_special(value: SpecialType) {
     // Different handling for SpecialType
 }
+
+
+//// Operator overloading, `FromStr`, `Deref` and `Cow`
+use std::borrow::Cow;
+use std::ops::Add;
+use std::str::FromStr;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Vec2 {
+    x: f64,
+    y: f64,
+}
+
+impl Add for Vec2 {
+    type Output = Vec2;
+    fn add(self, rhs: Vec2) -> Vec2 {
+        Vec2 { x: self.x + rhs.x, y: self.y + rhs.y }
+    }
+}
+
+#[derive(Debug, PartialEq)]
+struct Port(u16);
+
+impl FromStr for Port {
+    type Err = std::num::ParseIntError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        s.parse::<u16>().map(Port)
+    }
+}
+
+// `Cow` borrows when it can and allocates only when the value must change.
+fn shout(input: &str) -> Cow<'_, str> {
+    if input.chars().any(|c| c.is_uppercase()) {
+        Cow::Owned(input.to_uppercase())
+    } else {
+        Cow::Borrowed(input)
+    }
+}
+
+
+//// GATs and const generics
+// Generic Associated Type: an associated type that is itself generic over a lifetime.
+trait LendingIterator {
+    type Item<'a> where Self: 'a;
+    fn next(&mut self) -> Option<Self::Item<'_>>;
+}
+
+struct Windows<'a> {
+    slice: &'a [i32],
+    pos: usize,
+}
+
+impl<'a> LendingIterator for Windows<'a> {
+    type Item<'b> = &'b [i32] where Self: 'b;
+
+    fn next(&mut self) -> Option<Self::Item<'_>> {
+        if self.pos + 2 > self.slice.len() {
+            return None;
+        }
+        let pair = &self.slice[self.pos..self.pos + 2];
+        self.pos += 1;
+        Some(pair)
+    }
+}
+
+// Const generics make the length part of the type.
+fn sum_fixed<const N: usize>(values: [i32; N]) -> i32 {
+    values.into_iter().sum()
+}
+
+assert_eq!(sum_fixed([1, 2, 3]), 6);
+
+struct Matrix<const R: usize, const C: usize> {
+    cells: [[f64; C]; R],
+}
+
+impl<const R: usize, const C: usize> Matrix<R, C> {
+    fn zeros() -> Self {
+        Matrix { cells: [[0.0; C]; R] }
+    }
+}

@@ -1858,3 +1858,41 @@ void demonstrate_any() {
     }
     
  
+// ============ std::expected (C++23) ============
+
+#include <expected>
+#include <limits>
+#include <cassert>
+
+enum class DivError {
+    DivisionByZero,
+    Overflow,
+};
+
+std::expected<int, DivError> divide_checked(int numerator, int denominator) noexcept {
+    if (denominator == 0) {
+        return std::unexpected(DivError::DivisionByZero);
+    }
+    if (numerator == std::numeric_limits<int>::min() && denominator == -1) {
+        return std::unexpected(DivError::Overflow);
+    }
+    return numerator / denominator;
+}
+
+void demo_expected() {
+    auto ok = divide_checked(10, 2);
+    assert(ok.has_value());
+    assert(*ok == 5);
+
+    auto bad = divide_checked(10, 0);
+    assert(!bad.has_value());
+    assert(bad.error() == DivError::DivisionByZero);
+
+    // Monadic style: fall back without try/catch.
+    int value = divide_checked(1, 0).value_or(-1);
+    assert(value == -1);
+
+    // and_then composes fallible steps; the error type stays the same.
+    auto doubled = divide_checked(10, 2).and_then([](int v) { return divide_checked(v, 5); });
+    assert(doubled.has_value() && *doubled == 1);
+}

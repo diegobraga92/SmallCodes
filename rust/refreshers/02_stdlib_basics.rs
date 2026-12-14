@@ -411,3 +411,18 @@ println!("{:*^10}", "hi");      // "****hi****"
 let value = 1234.5678;
 println!("{:>15.2}", value);    // "        1234.57"
 println!("{:<15.2}", value);    // "1234.57        "
+
+//// Regex with the `regex` crate
+// Regex is not in std: add `regex = "1"` to Cargo.toml. Compile once, reuse the
+// Regex (compilation is the expensive part), capture named groups for readability.
+use regex::Regex;
+
+let re = Regex::new(r"(?P<key>[a-z_]+)=(?P<value>\d+)").unwrap();
+let captures = re.captures("timeout=30").unwrap();
+assert_eq!(&captures["key"], "timeout");
+assert_eq!(&captures["value"], "30");
+
+// split / replace are cheaper when a literal delimiter is enough.
+let parts: Vec<&str> = "a,b,c".split(',').collect();
+assert_eq!(parts, ["a", "b", "c"]);
+assert_eq!("a,b,c".replace(',', ";"), "a;b;c");
