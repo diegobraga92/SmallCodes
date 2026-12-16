@@ -1,6 +1,6 @@
 # Rust interview track
 
-28 single-sitting practice items plus longer projects, refreshers and labs.
+35 single-sitting practice items plus longer projects, refreshers and labs.
 The practices are ordered by difficulty and each fits one interview-style
 sitting. The root of an item is the starter and prompt; `solution/` is the
 reference implementation with its tests.
@@ -49,6 +49,13 @@ reference implementation with its tests.
 | 026 | [CSV parser](<practices/026 --- csv_parser>) | 40 min | parsing, state machines, iterators, error types |
 | 027 | [JWT issuing and verification](<practices/027 --- jwt_auth>) | 40 min | JWT, HS256, serde, expiry, authentication |
 | 028 | [JSON CRUD HTTP endpoint](<practices/028 --- http_json_endpoint>) | 60 min | axum, serde, state, status codes, tower tests |
+| 029 | [SQLite note repository](<practices/029 --- sqlite_repository>) | 60 min | sqlx, sqlite, transactions, unique constraints, pagination |
+| 030 | [Typed API errors](<practices/030 --- typed_api_errors>) | 45 min | error enums, conversion, validation, axum responses |
+| 031 | [Auth middleware and extractor](<practices/031 --- auth_middleware>) | 60 min | axum middleware, extractors, JWT, argon2, RBAC |
+| 032 | [Async timeout and cancellation](<practices/032 --- async_cancellation>) | 45 min | tokio timeout, select, watch, cancellation |
+| 033 | [Cursor pagination](<practices/033 --- cursor_pagination>) | 45 min | pagination, keyset cursors, ordering, validation |
+| 034 | [Idempotency store](<practices/034 --- idempotency_store>) | 45 min | idempotency keys, ttl, fingerprints, retries |
+| 035 | [URL shortener service](<practices/035 --- url_shortener>) | 60 min | axum, state, base62, redirects, api errors |
 
 ## Projects, refreshers and labs
 

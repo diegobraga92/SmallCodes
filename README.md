@@ -8,7 +8,7 @@ items, longer projects, and reference refreshers.
 
 | Path | What lives there |
 |------|------------------|
-| `rust/practices/` | 28 single-sitting Rust interview drills, numbered `001`–`028`. |
+| `rust/practices/` | 35 single-sitting Rust interview drills, numbered `001`–`035`. |
 | `cpp/practices/` | 20 single-sitting C++ interview drills, numbered `001`–`020`. |
 | `rust/projects/` | Multi-file / longer Rust projects (async services, queues, macros, demos). |
 | `cpp/projects/` | Multi-file / longer C++ projects (lock-free queue, coroutines). |
